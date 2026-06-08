@@ -6,7 +6,7 @@ import {
   X,
   ShieldCheck,
   MapPin,
-  Route,
+  Route as RouteIcon,
   Wallet,
   WifiOff,
   Users,
