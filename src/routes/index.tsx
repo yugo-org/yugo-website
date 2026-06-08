@@ -356,7 +356,7 @@ function Features() {
       body: "ESP32 GPS trackers stream real-time bus positions via MQTT. See exactly where your bus is, not a guess.",
     },
     {
-      icon: Route,
+      icon: RouteIcon,
       title: "Multi-Bus Journey Planner",
       body: "A* routing across the full Valley network. Turn-by-turn multi-bus journeys with 3-tier ETA estimates.",
     },
