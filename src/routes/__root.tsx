@@ -10,7 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+
 
 function NotFoundComponent() {
   return (
@@ -38,7 +38,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    console.error("Error boundary caught:", error);
   }, [error]);
 
   return (
@@ -87,8 +87,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Yugo — Smart Fare. Smarter Journeys." },
       { name: "twitter:description", content: "Kathmandu Valley's smart transit platform. Tap in, tap out, move smarter — phone-based fare collection with live GPS tracking and multi-bus journey planning." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c74d34d7-2499-4aa3-ba64-d26cebc29d52/id-preview-2fd30850--13c6dd75-fde9-4c14-9f19-0610cef70368.lovable.app-1780939206243.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c74d34d7-2499-4aa3-ba64-d26cebc29d52/id-preview-2fd30850--13c6dd75-fde9-4c14-9f19-0610cef70368.lovable.app-1780939206243.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -105,11 +103,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
         <Scripts />
       </body>
