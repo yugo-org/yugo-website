@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/brand";
 
 
 function NotFoundComponent() {
@@ -77,19 +78,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Yugo — Smart Fare. Smarter Journeys." },
-      { name: "description", content: "Kathmandu Valley's smart transit platform. Tap in, tap out, move smarter — phone-based fare collection with live GPS tracking and multi-bus journey planning." },
+      { name: "theme-color", content: "#f7f4fb" },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
       { name: "author", content: "Yugo · NCIT" },
-      { property: "og:title", content: "Yugo — Smart Fare. Smarter Journeys." },
-      { property: "og:description", content: "Kathmandu Valley's smart transit platform. Tap in, tap out, move smarter — phone-based fare collection with live GPS tracking and multi-bus journey planning." },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://yugoo.online" },
+      { property: "og:url", content: SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Yugo — Smart Fare. Smarter Journeys." },
-      { name: "twitter:description", content: "Kathmandu Valley's smart transit platform. Tap in, tap out, move smarter — phone-based fare collection with live GPS tracking and multi-bus journey planning." },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" },

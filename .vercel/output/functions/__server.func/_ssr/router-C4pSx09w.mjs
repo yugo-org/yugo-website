@@ -15,7 +15,11 @@ import "crypto";
 import "async_hooks";
 import "stream";
 import "../_libs/isbot.mjs";
-const appCss = "/assets/styles-JRsDlpXe.css";
+const appCss = "/assets/styles-EElLzUSA.css";
+const SITE_NAME = "Yugo";
+const SITE_URL = "https://yugoo.online";
+const SITE_TITLE = `${SITE_NAME} - Smart Fare. Smarter Journeys.`;
+const SITE_DESCRIPTION = "Kathmandu Valley's smart transit platform. Tap in, tap out, move smarter with phone-based fare collection, live GPS tracking, and multi-bus journey planning.";
 function NotFoundComponent() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex min-h-screen items-center justify-center bg-background px-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-md text-center", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-7xl font-bold text-foreground", children: "404" }),
@@ -68,19 +72,25 @@ const Route$1 = createRootRouteWithContext()({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Yugo — Smart Fare. Smarter Journeys." },
-      { name: "description", content: "Kathmandu Valley's smart transit platform. Tap in, tap out, move smarter — phone-based fare collection with live GPS tracking and multi-bus journey planning." },
+      { name: "theme-color", content: "#f7f4fb" },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
       { name: "author", content: "Yugo · NCIT" },
-      { property: "og:title", content: "Yugo — Smart Fare. Smarter Journeys." },
-      { property: "og:description", content: "Kathmandu Valley's smart transit platform. Tap in, tap out, move smarter — phone-based fare collection with live GPS tracking and multi-bus journey planning." },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://yugoo.online" },
+      { property: "og:url", content: SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Yugo — Smart Fare. Smarter Journeys." },
-      { name: "twitter:description", content: "Kathmandu Valley's smart transit platform. Tap in, tap out, move smarter — phone-based fare collection with live GPS tracking and multi-bus journey planning." }
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION }
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" }
@@ -104,20 +114,20 @@ function RootComponent() {
   const { queryClient } = Route$1.useRouteContext();
   return /* @__PURE__ */ jsxRuntimeExports.jsx(QueryClientProvider, { client: queryClient, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Outlet, {}) });
 }
-const $$splitComponentImporter = () => import("./index-BHStGVID.mjs");
+const $$splitComponentImporter = () => import("./index-IcbkGI2A.mjs");
 const Route = createFileRoute("/")({
   head: () => ({
     meta: [{
-      title: "Yugo — Smart Fare. Smarter Journeys."
+      title: SITE_TITLE
     }, {
       name: "description",
-      content: "Kathmandu Valley's smart transit platform. Tap in, tap out — phone-based fare, live GPS, multi-bus journey planning."
+      content: SITE_DESCRIPTION
     }, {
       property: "og:title",
-      content: "Yugo — Smart Fare. Smarter Journeys."
+      content: SITE_TITLE
     }, {
       property: "og:description",
-      content: "Phone-based tap fare for Kathmandu Valley buses. Live GPS, offline-first, Khalti wallet."
+      content: SITE_DESCRIPTION
     }],
     links: [{
       rel: "canonical",

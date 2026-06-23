@@ -36,19 +36,19 @@
 }
 
 :root {
-  --background: #F7F3EE;
-  --foreground: #1A1A2E;
-  --surface: #F7F3EE;
-  --surface-dark: #111118;
-  --ink: #1A1A2E;
-  --primary: #E8440A;
+  --background: #F7F4FB;
+  --foreground: #1F1633;
+  --surface: #FCFBFE;
+  --surface-dark: #E7E1F2;
+  --ink: #1F1633;
+  --primary: #6D4AFF;
   --primary-foreground: #FFFFFF;
-  --accent: #F5C842;
-  --accent-foreground: #1A1A2E;
-  --muted: #EFEAE3;
-  --muted-foreground: #6B6B80;
-  --border: #E2DDD7;
-  --success: #2ECC8A;
+  --accent: #0F766E;
+  --accent-foreground: #FFFFFF;
+  --muted: #EEE8F7;
+  --muted-foreground: #5B556A;
+  --border: #DDD5EA;
+  --success: #0F766E;
 }
 
 @layer base {
@@ -62,13 +62,13 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
     line-height: 1.05;
   }
 }
@@ -100,7 +100,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.05;
+    opacity: 0.03;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
     mix-blend-mode: overlay;
   }
@@ -124,55 +124,58 @@
 @utility btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   background: var(--color-primary);
   color: var(--color-primary-foreground);
-  padding: 0.95rem 1.6rem;
-  border-radius: 999px;
+  padding: 0.875rem 1.35rem;
+  border-radius: 0.875rem;
   font-weight: 600;
   font-size: 0.95rem;
-  letter-spacing: -0.01em;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 8px 24px -8px rgba(232, 68, 10, 0.45);
+  letter-spacing: 0;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 10px 24px -18px rgba(109, 74, 255, 0.42);
   &:hover {
-    transform: scale(1.03);
-    box-shadow: 0 12px 32px -6px rgba(232, 68, 10, 0.65), 0 0 0 4px rgba(245, 200, 66, 0.18);
+    background: #5b35f2;
+    box-shadow: 0 16px 28px -18px rgba(109, 74, 255, 0.5);
   }
 }
 
-@utility btn-ghost {
+@utility btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  background: transparent;
-  color: #fff;
-  padding: 0.9rem 1.55rem;
-  border-radius: 999px;
-  font-weight: 500;
+  background: white;
+  color: var(--color-foreground);
+  padding: 0.875rem 1.35rem;
+  border-radius: 0.875rem;
+  font-weight: 600;
   font-size: 0.95rem;
-  border: 1px solid rgba(255,255,255,0.25);
+  border: 1px solid var(--color-border);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  &:hover {
+    background: var(--color-surface);
+    border-color: #cbd5e1;
+  }
+}
+
+@utility btn-dark-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  padding: 0.875rem 1.35rem;
+  border-radius: 0.875rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   transition: background 0.2s ease, border-color 0.2s ease;
   &:hover {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.5);
-  }
-}
-
-@utility btn-outline-dark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: transparent;
-  color: var(--color-primary);
-  padding: 0.9rem 1.55rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  border: 1.5px solid var(--color-primary);
-  transition: background 0.2s ease, color 0.2s ease;
-  &:hover {
-    background: var(--color-primary);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
   }
 }
 
@@ -180,8 +183,8 @@
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--color-accent);
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
 }
 
 @utility section-pad {
@@ -199,4 +202,11 @@
   max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
+}
+
+@utility status-dot {
+  display: inline-flex;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
 }
