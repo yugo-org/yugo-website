@@ -11,9 +11,7 @@ import {
 } from "lucide-react";
 
 export const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "How It Works", href: "#how" },
-  { label: "For Operators", href: "#operators" },
+  { label: "How It Works", href: "/how-it-works" },
 ];
 
 export const heroWords = ["Tap In.", "Tap Out.", "Move Smarter."];
@@ -107,10 +105,10 @@ export const downloadActions = [
 export const footerColumns = [
   {
     heading: "Product",
-    links: ["Features", "How It Works", "Journey Planner", "Download"],
+    links: ["How It Works", "Download"],
   },
   {
     heading: "For Operators",
-    links: ["Admin Dashboard", "GPS Tracking", "Fare Management"],
+    links: ["Dashboard"],
   },
 ];

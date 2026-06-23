@@ -6,6 +6,7 @@ import liveTrackingPhone from "@/assets/phone-live-tracking.png";
 import phonePlanner from "@/assets/route-planner.png";
 import qrNfcPhone from "@/assets/qr-nfc-screen.png";
 import valleyMap from "@/assets/valley-map.jpg";
+import { RippleButton } from "@/components/ui/ripple-button";
 import {
   downloadActions,
   featureItems,
@@ -62,6 +63,40 @@ function useCountUp(target: number, trigger: boolean, duration = 1400) {
   return value;
 }
 
+export function PhoneStackShowcase() {
+  return (
+    <div className="relative h-100 w-full max-w-190 sm:h-125 lg:h-140">
+      <div className="absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(109,74,255,0.14),transparent_72%)]" />
+
+      <div className="absolute inset-x-0 top-[6%] bottom-0">
+        <img
+          src={qrNfcPhone}
+          alt="Yugo tap to ride screen"
+          width={480}
+          height={960}
+          className="absolute left-[12%] top-[20%] hidden w-[35%] rotate-[-18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
+        />
+
+        <img
+          src={phonePlanner}
+          alt="Yugo live tracking screen"
+          width={580}
+          height={1130}
+          className="absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(31,22,51,0.18)]"
+        />
+
+        <img
+          src={liveTrackingPhone}
+          alt="Yugo route planner screen"
+          width={480}
+          height={960}
+          className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function HeroSection() {
   return (
     <section
@@ -92,10 +127,17 @@ export function HeroSection() {
             className="mt-10 flex flex-wrap gap-4 opacity-0"
             style={{ animation: "word-fade 0.7s 0.65s ease-out forwards" }}
           >
-            <a href="#download" className="btn-primary">
+            <RippleButton
+              rippleColor="rgba(255,255,255,0.35)"
+              className="min-w-[220px] bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(109,74,255,0.72)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_20px_42px_-20px_rgba(109,74,255,0.86)]"
+              onClick={() => {
+                window.location.hash = "download";
+              }}
+            >
               Download App
-            </a>
-            <a href="#how" className="btn-secondary">
+            </RippleButton>
+
+            <a href="/how-it-works" className="btn-secondary">
               See How It Works
             </a>
           </div>
@@ -119,35 +161,28 @@ export function HeroSection() {
         </div>
 
         <div className="relative flex justify-center lg:justify-end">
-          <div className="relative h-[400px] w-full max-w-[760px] sm:h-[500px] lg:h-[560px]">
-            <div className="absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(109,74,255,0.14),transparent_72%)]" />
+          <PhoneStackShowcase />
+        </div>
+      </div>
+    </section>
+  );
+}
 
-            <div className="absolute inset-x-0 top-[6%] bottom-0">
-              <img
-                src={qrNfcPhone}
-                alt="Yugo tap to ride screen"
-                width={480}
-                height={960}
-                className="absolute left-[12%] top-[20%] hidden w-[35%] -rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
-              />
-
-              <img
-                src={phonePlanner}
-                alt="Yugo live tracking screen"
-                width={580}
-                height={1130}
-                className="absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(31,22,51,0.18)]"
-              />
-
-              <img
-                src={liveTrackingPhone}
-                alt="Yugo route planner screen"
-                width={480}
-                height={960}
-                className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
-              />
-            </div>
-          </div>
+export function HowItWorksPageHero() {
+  return (
+    <section className="border-b border-[#ddd5ea] bg-[#f7f4fb] pt-32 pb-18 md:pt-40 md:pb-24">
+      <div className="container-x px-6 md:px-12">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="mt-4 font-display text-4xl font-bold text-slate-950 md:text-6xl">
+            The rider flow, operator view, and core product details in one place.
+          </h1>
+          <p className="mt-6 text-lg leading-8 text-slate-600">
+            This page gathers the detailed product story so the landing page can stay focused while
+            the actual system flow remains fully explained.
+          </p>
+        </div>
+        <div className="mt-12 flex justify-center">
+          <PhoneStackShowcase />
         </div>
       </div>
     </section>
@@ -180,7 +215,6 @@ export function HowItWorksSection() {
     <section id="how" className="section-pad border-b border-[#ddd5ea] bg-[#fcfbfe]">
       <div className="container-x">
         <div data-reveal className="reveal max-w-3xl">
-          <p className="overline">How it works</p>
           <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
             Three taps. Clear flow.
           </h2>
@@ -406,14 +440,28 @@ export function SiteFooter() {
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           {downloadActions.map((action) => (
-            <a
-              key={action.label}
-              href={action.href}
-              className={action.variant === "primary" ? "btn-primary" : "btn-secondary"}
-            >
-              <action.icon className="h-4 w-4" />
-              {action.label}
-            </a>
+            action.variant === "primary" ? (
+              <RippleButton
+                key={action.label}
+                rippleColor="rgba(255,255,255,0.35)"
+                className="min-w-[280px] bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(109,74,255,0.74)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_22px_44px_-20px_rgba(109,74,255,0.88)]"
+                onClick={() => {
+                  window.location.href = action.href;
+                }}
+              >
+                <action.icon className="h-4 w-4" />
+                {action.label}
+              </RippleButton>
+            ) : (
+              <a
+                key={action.label}
+                href={action.href}
+                className="btn-secondary"
+              >
+                <action.icon className="h-4 w-4" />
+                {action.label}
+              </a>
+            )
           ))}
         </div>
       </div>
@@ -439,8 +487,8 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="container-x mt-14 flex flex-col justify-between gap-3 border-t border-[#ddd5ea] pt-8 text-xs text-slate-500 sm:flex-row">
-        <p>© 2025 Yugo · Kathmandu Valley, Nepal</p>
-        <p className="font-mono" color="primary">yugoo.online</p>
+        <p>© 2025 Yugo · Kathmandu, Nepal</p>
+        <p className="font-mono">yugoo.online</p>
       </div>
     </footer>
   );
@@ -457,6 +505,21 @@ export function LandingPageSections() {
       `}</style>
       <HeroSection />
       <ProblemStripSection />
+      <SiteFooter />
+    </main>
+  );
+}
+
+export function HowItWorksPageSections() {
+  useReveal();
+
+  return (
+    <main className="bg-background">
+      <style>{`
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+      `}</style>
+      <HowItWorksPageHero />
       <ScrollShowcase />
       <HowItWorksSection />
       <FeaturesSection />

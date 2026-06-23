@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 import { navLinks } from "@/content/landing";
 import { BrandLogo } from "./BrandLogo";
+import { RippleButton } from "../ui/ripple-button";
 
 function useScrolled(threshold = 24) {
   const [scrolled, setScrolled] = useState(false);
@@ -30,23 +32,32 @@ export function SiteHeader() {
       }`}
     >
       <div className="container-x flex h-18 items-center justify-between px-6 py-4 md:px-12">
-        <a href="#top" aria-label="Yugo home">
+        <Link to="/" aria-label="Yugo home">
           <BrandLogo className="h-8 w-auto md:h-9" />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-950"
+              to={link.href}
+              activeProps={{
+                className:
+                  "text-slate-950 after:scale-x-100 after:opacity-100",
+              }}
+              className="relative text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 focus-visible:text-slate-950 focus-visible:outline-none after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:opacity-0 after:transition-all after:duration-200 hover:after:scale-x-100 hover:after:opacity-70 focus-visible:after:scale-x-100 focus-visible:after:opacity-100"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a href="#download" className="btn-primary">
-            Download App <ArrowRight className="h-4 w-4" />
-          </a>
+            <a href="#download">
+              <RippleButton
+                rippleColor="rgba(255,255,255,0.32)"
+                className="min-w-[188px] bg-primary text-white shadow-[0_16px_34px_-20px_rgba(109,74,255,0.7)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_20px_42px_-20px_rgba(109,74,255,0.82)]"
+              >
+                Download App <ArrowRight className="h-4 w-4" />
+              </RippleButton>
+            </a>
         </nav>
 
         <button
@@ -73,9 +84,15 @@ export function SiteHeader() {
 
           <nav className="mt-16 flex flex-col gap-6 text-2xl font-semibold text-slate-950">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              <Link
+                key={link.href}
+                to={link.href}
+                onClick={() => setOpen(false)}
+                activeProps={{ className: "text-primary underline underline-offset-8" }}
+                className="focus-visible:text-primary focus-visible:underline focus-visible:underline-offset-8 focus-visible:outline-none"
+              >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <a href="#download" onClick={() => setOpen(false)} className="btn-primary mt-4 w-fit">
               Download App

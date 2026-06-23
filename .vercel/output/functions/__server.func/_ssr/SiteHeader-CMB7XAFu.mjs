@@ -1,17 +1,93 @@
-import { j as jsxRuntimeExports, r as reactExports } from "../_libs/react.mjs";
+import { r as reactExports, j as jsxRuntimeExports, R as React } from "../_libs/react.mjs";
+import { L as Link } from "../_libs/tanstack__react-router.mjs";
+import { c as clsx } from "../_libs/clsx.mjs";
+import { t as twMerge } from "../_libs/tailwind-merge.mjs";
 import { A as ArrowRight, M as Menu, X, R as Route, N as Nfc, W as WifiOff, a as Wallet, b as MapPin, S as ShieldCheck, U as Users, C as Check, D as Download, G as Github, B as Bus, F as Footprints, c as RefreshCw, d as ChevronLeft } from "../_libs/lucide-react.mjs";
 import { u as useScroll, a as useTransform, m as motion, b as useReducedMotion, A as AnimatePresence } from "../_libs/framer-motion.mjs";
-import "../_libs/motion-dom.mjs";
-import "../_libs/motion-utils.mjs";
 const adminDashboard = "/assets/admin-dashboard-BnfC1zw7.jpg";
 const liveTrackingPhone = "/assets/phone-live-tracking-BVTKDm3y.png";
 const phonePlanner = "/assets/route-planner-CoGHWelo.png";
 const qrNfcPhone = "/assets/qr-nfc-screen-Bif8VQW9.png";
 const valleyMap = "/assets/valley-map-Cs_brWXk.jpg";
+function cn(...inputs) {
+  return twMerge(clsx(inputs));
+}
+const RippleButton = React.forwardRef(
+  ({
+    className,
+    children,
+    rippleColor = "#ffffff",
+    duration = "600ms",
+    onClick,
+    ...props
+  }, ref) => {
+    const [buttonRipples, setButtonRipples] = reactExports.useState([]);
+    const handleClick = (event) => {
+      createRipple(event);
+      onClick?.(event);
+    };
+    const createRipple = (event) => {
+      const button = event.currentTarget;
+      const rect = button.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
+      const newRipple = { x, y, size, key: Date.now() };
+      setButtonRipples((prevRipples) => [...prevRipples, newRipple]);
+    };
+    reactExports.useEffect(() => {
+      let timeout = null;
+      if (buttonRipples.length > 0) {
+        const lastRipple = buttonRipples[buttonRipples.length - 1];
+        timeout = setTimeout(() => {
+          setButtonRipples(
+            (prevRipples) => prevRipples.filter((ripple) => ripple.key !== lastRipple.key)
+          );
+        }, parseInt(duration));
+      }
+      return () => {
+        if (timeout !== null) {
+          clearTimeout(timeout);
+        }
+      };
+    }, [buttonRipples, duration]);
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        className: cn(
+          "group relative inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-transparent px-5 py-3 text-center font-semibold tracking-normal transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-2 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-60",
+          className
+        ),
+        onClick: handleClick,
+        ref,
+        ...props,
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "pointer-events-none absolute inset-0 bg-gradient-to-b from-white/16 to-transparent opacity-70 transition-opacity duration-200 group-hover:opacity-100" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10 inline-flex items-center gap-2", children }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "pointer-events-none absolute inset-0", children: buttonRipples.map((ripple) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "span",
+            {
+              className: "animate-rippling absolute rounded-full opacity-30",
+              style: {
+                width: `${ripple.size}px`,
+                height: `${ripple.size}px`,
+                top: `${ripple.y}px`,
+                left: `${ripple.x}px`,
+                backgroundColor: rippleColor,
+                transform: `scale(0)`,
+                "--duration": duration
+              }
+            },
+            ripple.key
+          )) })
+        ]
+      }
+    );
+  }
+);
+RippleButton.displayName = "RippleButton";
 const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "How It Works", href: "#how" },
-  { label: "For Operators", href: "#operators" }
+  { label: "How It Works", href: "/how-it-works" }
 ];
 const heroWords = ["Tap In.", "Tap Out.", "Move Smarter."];
 const featureStats = [
@@ -91,20 +167,16 @@ const trustBadges = [
 ];
 const downloadActions = [
   { label: "Google Play - Download", href: "#", icon: Download, variant: "primary" },
-  { label: "View on GitHub", href: "https://github.com", icon: Github, variant: "secondary" }
+  { label: "View on GitHub", href: "https://github.com/mesubash", icon: Github, variant: "secondary" }
 ];
 const footerColumns = [
   {
     heading: "Product",
-    links: ["Features", "How It Works", "Journey Planner", "Download"]
+    links: ["How It Works", "Download"]
   },
   {
     heading: "For Operators",
-    links: ["Admin Dashboard", "GPS Tracking", "Fare Management"]
-  },
-  {
-    heading: "Project",
-    links: ["NCIT / Pokhara University", "GitHub", "Team", "Supervisor: Er. Rudra Nepal"]
+    links: ["Dashboard"]
   }
 ];
 const BG = "#F5F2FA";
@@ -746,6 +818,43 @@ function useCountUp(target, trigger, duration = 1400) {
   }, [duration, target, trigger]);
   return value;
 }
+function PhoneStackShowcase() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-100 w-full max-w-190 sm:h-125 lg:h-140", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(109,74,255,0.14),transparent_72%)]" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute inset-x-0 top-[6%] bottom-0", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "img",
+        {
+          src: qrNfcPhone,
+          alt: "Yugo tap to ride screen",
+          width: 480,
+          height: 960,
+          className: "absolute left-[12%] top-[20%] hidden w-[35%] rotate-[-18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "img",
+        {
+          src: phonePlanner,
+          alt: "Yugo live tracking screen",
+          width: 580,
+          height: 1130,
+          className: "absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(31,22,51,0.18)]"
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "img",
+        {
+          src: liveTrackingPhone,
+          alt: "Yugo route planner screen",
+          width: 480,
+          height: 960,
+          className: "absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
+        }
+      )
+    ] })
+  ] });
+}
 function HeroSection() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
     "section",
@@ -777,8 +886,18 @@ function HeroSection() {
               className: "mt-10 flex flex-wrap gap-4 opacity-0",
               style: { animation: "word-fade 0.7s 0.65s ease-out forwards" },
               children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#download", className: "btn-primary", children: "Download App" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#how", className: "btn-secondary", children: "See How It Works" })
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  RippleButton,
+                  {
+                    rippleColor: "rgba(255,255,255,0.35)",
+                    className: "min-w-[220px] bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(109,74,255,0.72)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_20px_42px_-20px_rgba(109,74,255,0.86)]",
+                    onClick: () => {
+                      window.location.hash = "download";
+                    },
+                    children: "Download App"
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "/how-it-works", className: "btn-secondary", children: "See How It Works" })
               ]
             }
           ),
@@ -804,44 +923,19 @@ function HeroSection() {
             }
           )
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative flex justify-center lg:justify-end", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-[400px] w-full max-w-[760px] sm:h-[500px] lg:h-[560px]", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(109,74,255,0.14),transparent_72%)]" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute inset-x-0 top-[6%] bottom-0", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "img",
-              {
-                src: qrNfcPhone,
-                alt: "Yugo tap to ride screen",
-                width: 480,
-                height: 960,
-                className: "absolute left-[12%] top-[20%] hidden w-[35%] -rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "img",
-              {
-                src: phonePlanner,
-                alt: "Yugo live tracking screen",
-                width: 580,
-                height: 1130,
-                className: "absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(31,22,51,0.18)]"
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "img",
-              {
-                src: liveTrackingPhone,
-                alt: "Yugo route planner screen",
-                width: 480,
-                height: 960,
-                className: "absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
-              }
-            )
-          ] })
-        ] }) })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative flex justify-center lg:justify-end", children: /* @__PURE__ */ jsxRuntimeExports.jsx(PhoneStackShowcase, {}) })
       ] })
     }
   );
+}
+function HowItWorksPageHero() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "border-b border-[#ddd5ea] bg-[#f7f4fb] pt-32 pb-18 md:pt-40 md:pb-24", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x px-6 md:px-12", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-3xl text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "mt-4 font-display text-4xl font-bold text-slate-950 md:text-6xl", children: "The rider flow, operator view, and core product details in one place." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-6 text-lg leading-8 text-slate-600", children: "This page gathers the detailed product story so the landing page can stay focused while the actual system flow remains fully explained." })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-12 flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(PhoneStackShowcase, {}) })
+  ] }) });
 }
 function ProblemStripSection() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "border-b border-[#ddd5ea] bg-[#efebf7] py-14", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x grid grid-cols-1 gap-10 px-6 md:grid-cols-3 md:gap-0 md:px-12", children: featureStats.map((stat, index) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -1021,11 +1115,25 @@ function SiteFooter() {
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x border-b border-[#ddd5ea] pb-16 text-center", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-4xl font-bold text-slate-950 md:text-6xl", children: "Your city. Your ride." }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mx-auto mt-6 max-w-2xl text-lg text-slate-600", children: "Available for Android. Built for Kathmandu Valley's pilot transit workflow with a cleaner rider and operator experience." }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 flex flex-wrap justify-center gap-4", children: downloadActions.map((action) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 flex flex-wrap justify-center gap-4", children: downloadActions.map((action) => action.variant === "primary" ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        RippleButton,
+        {
+          rippleColor: "rgba(255,255,255,0.35)",
+          className: "min-w-[280px] bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(109,74,255,0.74)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_22px_44px_-20px_rgba(109,74,255,0.88)]",
+          onClick: () => {
+            window.location.href = action.href;
+          },
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(action.icon, { className: "h-4 w-4" }),
+            action.label
+          ]
+        },
+        action.label
+      ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(
         "a",
         {
           href: action.href,
-          className: action.variant === "primary" ? "btn-primary" : "btn-secondary",
+          className: "btn-secondary",
           children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(action.icon, { className: "h-4 w-4" }),
             action.label
@@ -1045,7 +1153,7 @@ function SiteFooter() {
       ] }, column.heading))
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x mt-14 flex flex-col justify-between gap-3 border-t border-[#ddd5ea] pt-8 text-xs text-slate-500 sm:flex-row", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "© 2025 Yugo · NCIT, Pokhara University · Kathmandu Valley, Nepal" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "© 2025 Yugo · Kathmandu, Nepal" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-mono", children: "yugoo.online" })
     ] })
   ] });
@@ -1059,6 +1167,17 @@ function LandingPageSections() {
       ` }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(HeroSection, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(ProblemStripSection, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(SiteFooter, {})
+  ] });
+}
+function HowItWorksPageSections() {
+  useReveal();
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: "bg-background", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("style", { children: `
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+      ` }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(HowItWorksPageHero, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(ScrollShowcase, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(HowItWorksSection, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(FeaturesSection, {}),
@@ -1087,21 +1206,31 @@ function SiteHeader() {
       className: `fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${scrolled ? "border-[#ddd5ea]/90 bg-[#fcfbfe]/92 shadow-sm backdrop-blur-md" : "border-transparent bg-[#fcfbfe]/80 backdrop-blur-sm"}`,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x flex h-18 items-center justify-between px-6 py-4 md:px-12", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#top", "aria-label": "Yugo home", children: /* @__PURE__ */ jsxRuntimeExports.jsx(BrandLogo, { className: "h-8 w-auto md:h-9" }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/", "aria-label": "Yugo home", children: /* @__PURE__ */ jsxRuntimeExports.jsx(BrandLogo, { className: "h-8 w-auto md:h-9" }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("nav", { className: "hidden items-center gap-8 md:flex", children: [
             navLinks.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "a",
+              Link,
               {
-                href: link.href,
-                className: "text-sm font-medium text-slate-600 transition-colors hover:text-slate-950",
+                to: link.href,
+                activeProps: {
+                  className: "text-slate-950 after:scale-x-100 after:opacity-100"
+                },
+                className: "relative text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 focus-visible:text-slate-950 focus-visible:outline-none after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:opacity-0 after:transition-all after:duration-200 hover:after:scale-x-100 hover:after:opacity-70 focus-visible:after:scale-x-100 focus-visible:after:opacity-100",
                 children: link.label
               },
               link.href
             )),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "#download", className: "btn-primary", children: [
-              "Download App ",
-              /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
-            ] })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#download", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              RippleButton,
+              {
+                rippleColor: "rgba(255,255,255,0.32)",
+                className: "min-w-[188px] bg-primary text-white shadow-[0_16px_34px_-20px_rgba(109,74,255,0.7)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_20px_42px_-20px_rgba(109,74,255,0.82)]",
+                children: [
+                  "Download App ",
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+                ]
+              }
+            ) })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             "button",
@@ -1127,7 +1256,17 @@ function SiteHeader() {
             )
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("nav", { className: "mt-16 flex flex-col gap-6 text-2xl font-semibold text-slate-950", children: [
-            navLinks.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: link.href, onClick: () => setOpen(false), children: link.label }, link.href)),
+            navLinks.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Link,
+              {
+                to: link.href,
+                onClick: () => setOpen(false),
+                activeProps: { className: "text-primary underline underline-offset-8" },
+                className: "focus-visible:text-primary focus-visible:underline focus-visible:underline-offset-8 focus-visible:outline-none",
+                children: link.label
+              },
+              link.href
+            )),
             /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#download", onClick: () => setOpen(false), className: "btn-primary mt-4 w-fit", children: "Download App" })
           ] })
         ] })
@@ -1135,12 +1274,8 @@ function SiteHeader() {
     }
   );
 }
-function Landing() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx(SiteHeader, {}),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(LandingPageSections, {})
-  ] });
-}
 export {
-  Landing as component
+  HowItWorksPageSections as H,
+  LandingPageSections as L,
+  SiteHeader as S
 };

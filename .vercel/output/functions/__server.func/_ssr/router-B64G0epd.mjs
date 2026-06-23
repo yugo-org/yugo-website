@@ -15,7 +15,7 @@ import "crypto";
 import "async_hooks";
 import "stream";
 import "../_libs/isbot.mjs";
-const appCss = "/assets/styles-EElLzUSA.css";
+const appCss = "/assets/styles-CeGvX6Cz.css";
 const SITE_NAME = "Yugo";
 const SITE_URL = "https://yugoo.online";
 const SITE_TITLE = `${SITE_NAME} - Smart Fare. Smarter Journeys.`;
@@ -67,7 +67,7 @@ function ErrorComponent({ error, reset }) {
     ] })
   ] }) });
 }
-const Route$1 = createRootRouteWithContext()({
+const Route$2 = createRootRouteWithContext()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -111,10 +111,26 @@ function RootShell({ children }) {
   ] });
 }
 function RootComponent() {
-  const { queryClient } = Route$1.useRouteContext();
+  const { queryClient } = Route$2.useRouteContext();
   return /* @__PURE__ */ jsxRuntimeExports.jsx(QueryClientProvider, { client: queryClient, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Outlet, {}) });
 }
-const $$splitComponentImporter = () => import("./index-IcbkGI2A.mjs");
+const $$splitComponentImporter$1 = () => import("./how-it-works-X7dBDk8x.mjs");
+const Route$1 = createFileRoute("/how-it-works")({
+  head: () => ({
+    meta: [{
+      title: `How It Works | ${SITE_TITLE}`
+    }, {
+      name: "description",
+      content: "Detailed overview of the Yugo rider flow, journey planning, live tracking, and operator workflow."
+    }],
+    links: [{
+      rel: "canonical",
+      href: "/how-it-works"
+    }]
+  }),
+  component: lazyRouteComponent($$splitComponentImporter$1, "component")
+});
+const $$splitComponentImporter = () => import("./index-DHmH62id.mjs");
 const Route = createFileRoute("/")({
   head: () => ({
     meta: [{
@@ -136,15 +152,21 @@ const Route = createFileRoute("/")({
   }),
   component: lazyRouteComponent($$splitComponentImporter, "component")
 });
+const HowItWorksRoute = Route$1.update({
+  id: "/how-it-works",
+  path: "/how-it-works",
+  getParentRoute: () => Route$2
+});
 const IndexRoute = Route.update({
   id: "/",
   path: "/",
-  getParentRoute: () => Route$1
+  getParentRoute: () => Route$2
 });
 const rootRouteChildren = {
-  IndexRoute
+  IndexRoute,
+  HowItWorksRoute
 };
-const routeTree = Route$1._addFileChildren(rootRouteChildren)._addFileTypes();
+const routeTree = Route$2._addFileChildren(rootRouteChildren)._addFileTypes();
 const getRouter = () => {
   const queryClient = new QueryClient();
   const router = createRouter({
