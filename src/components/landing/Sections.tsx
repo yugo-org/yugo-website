@@ -3,6 +3,8 @@ import { ArrowRight, Check } from "lucide-react";
 
 import adminDashboard from "@/assets/admin-dashboard.jpg";
 import liveTrackingPhone from "@/assets/phone-live-tracking.png";
+import phoneScreen from "@/assets/phone-screen.png";
+import phoneScreenAndroid from "@/assets/phone-screen-android.png";
 import phonePlanner from "@/assets/route-planner.png";
 import qrNfcPhone from "@/assets/qr-nfc-screen.png";
 import valleyMap from "@/assets/valley-map.jpg";
@@ -10,13 +12,10 @@ import { RippleButton } from "@/components/ui/ripple-button";
 import {
   downloadActions,
   featureItems,
-  featureStats,
   footerColumns,
   heroWords,
-  howItWorksSteps,
   journeyPoints,
   operatorBullets,
-  trustBadges,
 } from "@/content/landing";
 import ScrollShowcase from "@/components/ScrollShowcase";
 import { BrandLogo } from "./BrandLogo";
@@ -141,23 +140,6 @@ export function HeroSection() {
               See How It Works
             </a>
           </div>
-          <div
-            className="mt-10 flex flex-wrap gap-6 text-sm text-slate-500 opacity-0"
-            style={{ animation: "word-fade 0.7s 0.8s ease-out forwards" }}
-          >
-            <span className="inline-flex items-center gap-2">
-              <span className="status-dot bg-accent" />
-              Live GPS tracking
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="status-dot bg-primary/70" />
-              Offline-ready fares
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="status-dot bg-amber-500" />
-              Wallet top-up support
-            </span>
-          </div>
         </div>
 
         <div className="relative flex justify-center lg:justify-end">
@@ -191,20 +173,27 @@ export function HowItWorksPageHero() {
 
 export function ProblemStripSection() {
   return (
-    <section className="border-b border-border bg-[#f2ede6] py-14">
-      <div className="container-x grid grid-cols-1 gap-10 px-6 md:grid-cols-3 md:gap-0 md:px-12">
-        {featureStats.map((stat, index) => (
-          <div
-            key={stat.label}
-            className={`px-6 ${index > 0 ? "md:border-l md:border-border" : ""}`}
-          >
-            <div className="font-display text-4xl font-bold text-slate-950 md:text-5xl">
-              {stat.num}
+    <section className="border-b border-border bg-[#f4f0ea] py-16">
+      <div className="container-x grid gap-8 px-6 md:px-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div data-reveal className="reveal">
+          <p className="overline">Why it matters</p>
+          <div className="mt-4 flex items-end gap-4">
+            <div className="font-display text-6xl font-bold text-slate-950 md:text-7xl">1</div>
+            <div>
+              <div className="text-2xl font-semibold text-slate-950 md:text-3xl">
+                one fare flow across the trip
+              </div>
+              <div className="mt-2 text-sm uppercase tracking-[0.22em] text-slate-500">
+                rider, conductor, operator
+              </div>
             </div>
-            <div className="mt-3 text-base font-semibold text-slate-900">{stat.label}</div>
-            <div className="mt-1 text-sm text-slate-500">{stat.sub}</div>
           </div>
-        ))}
+        </div>
+        <p data-reveal className="reveal max-w-2xl text-lg leading-8 text-slate-600">
+          Remove the clutter. The product should read like a transport system, not a dashboard
+          demo: clear boarding, predictable routing, and a single place where the trip makes
+          sense.
+        </p>
       </div>
     </section>
   );
@@ -215,26 +204,71 @@ export function HowItWorksSection() {
     <section id="how" className="section-pad border-b border-border bg-surface">
       <div className="container-x">
         <div data-reveal className="reveal max-w-3xl">
+          <p className="overline">How it works</p>
           <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
-            Three taps. Clear flow.
+            You board. We charge. You leave.
           </h2>
+          <p className="mt-5 max-w-2xl text-lg text-slate-600">
+            The sequence should feel obvious at a glance. Use one visual center and let the story
+            do the work instead of numbering each step like a spec sheet.
+          </p>
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
-          {howItWorksSteps.map((step, index) => (
-            <div
-              key={step.n}
-              data-reveal
-              className="reveal rounded-2xl border border-border bg-[#f4f0ea] p-8"
-              style={{ transitionDelay: `${index * 90}ms` }}
-            >
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 font-mono text-lg font-semibold text-primary">
-                {step.n}
-              </div>
-              <h3 className="mt-6 text-2xl font-semibold text-slate-950">{step.title}</h3>
-              <p className="mt-3 text-slate-600">{step.body}</p>
+        <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+          <div className="space-y-10">
+            <article data-reveal className="reveal max-w-md">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+                Boarding
+              </p>
+              <h3 className="mt-3 text-3xl font-bold text-slate-950 md:text-4xl">You board.</h3>
+              <p className="mt-4 text-[15px] leading-7 text-slate-600">
+                The tap happens on the conductor device. No extra screens, no guessing, no long
+                checkout flow at the door.
+              </p>
+            </article>
+
+            <article data-reveal className="reveal max-w-md">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+                Fare
+              </p>
+              <h3 className="mt-3 text-3xl font-bold text-slate-950 md:text-4xl">We charge.</h3>
+              <p className="mt-4 text-[15px] leading-7 text-slate-600">
+                The fare is signed, calculated, and settled from the trip context instead of from
+                a static ticket assumption.
+              </p>
+            </article>
+          </div>
+
+          <div className="order-first flex justify-center lg:order-none">
+            <div data-reveal className="reveal">
+              <PhoneStackShowcase />
             </div>
-          ))}
+          </div>
+
+          <div className="space-y-10 lg:text-right">
+            <article data-reveal className="reveal ml-auto max-w-md">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+                Exit
+              </p>
+              <h3 className="mt-3 text-3xl font-bold text-slate-950 md:text-4xl">You leave.</h3>
+              <p className="mt-4 text-[15px] leading-7 text-slate-600">
+                The receipt stays in the app. The trip closes cleanly and the next ride starts
+                without repeating the same friction.
+              </p>
+            </article>
+
+            <div
+              data-reveal
+              className="reveal ml-auto max-w-md rounded-3xl border border-border bg-[#f4f0ea] p-6 shadow-sm"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+                Story arc
+              </p>
+              <p className="mt-3 text-lg leading-8 text-slate-700">
+                One center piece, three moments, and no numbered boxes.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -256,18 +290,18 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {featureItems.map((feature, index) => (
             <div
               key={feature.title}
               data-reveal
-              className="reveal rounded-2xl border border-border bg-surface p-7 shadow-sm"
+              className="reveal rounded-2xl border border-border bg-surface p-8 shadow-sm"
               style={{ transitionDelay: `${index * 60}ms` }}
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <feature.icon className="h-5 w-5" strokeWidth={1.7} />
               </div>
-              <h3 className="mt-5 text-xl font-semibold text-slate-950">{feature.title}</h3>
+              <h3 className="mt-6 text-xl font-semibold text-slate-950">{feature.title}</h3>
               <p className="mt-3 text-[15px] leading-7 text-slate-600">{feature.body}</p>
             </div>
           ))}
@@ -280,45 +314,55 @@ export function FeaturesSection() {
 export function JourneySpotlightSection() {
   return (
     <section className="section-pad border-b border-border bg-background">
-      <div className="container-x grid items-center gap-16 lg:grid-cols-2">
-        <div data-reveal className="reveal order-2 lg:order-1">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-[#f4f0ea] shadow-sm">
-            <img
-              src={valleyMap}
-              alt="Stylized map of Kathmandu Valley bus routes"
-              width={1400}
-              height={1000}
-              loading="lazy"
-              className="w-full"
-            />
-            <img
-              src={phonePlanner}
-              alt="Yugo journey planner showing multi-bus legs"
-              width={300}
-              height={620}
-              loading="lazy"
-              className="absolute -bottom-10 right-6 hidden w-40 drop-shadow-xl sm:block md:w-52"
-            />
-          </div>
+      <div className="container-x">
+        <div data-reveal className="reveal max-w-3xl">
+          <p className="overline">Hero spotlight</p>
+          <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
+            Make the journey planner the part people remember.
+          </h2>
+          <p className="mt-5 max-w-2xl text-lg text-slate-600">
+            This is the clearest trust signal on the page. Put the route model in front of the
+            rider and let the app explain the trip before they commit.
+          </p>
         </div>
 
-        <div data-reveal className="reveal order-1 lg:order-2">
-          <p className="overline">Smart routing</p>
-          <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
-            Know the trip before you start moving.
-          </h2>
-          <p className="mt-6 text-lg leading-8 text-slate-600">
-            Journey planning is one of the clearest places to build trust. Show the route, the
-            transfers, the expected arrival logic, and the total fare before the rider commits.
-          </p>
-          <ul className="mt-8 space-y-4">
-            {journeyPoints.map((point) => (
-              <li key={point} className="flex items-start gap-3">
-                <Check className="mt-1 h-5 w-5 shrink-0 text-accent" />
-                <span className="text-slate-700">{point}</span>
-              </li>
-            ))}
-          </ul>
+        <div
+          data-reveal
+          className="reveal mt-14 overflow-hidden rounded-[2rem] border border-border bg-[#f4f0ea] shadow-[0_20px_50px_-32px_rgba(15,15,15,0.2)]"
+        >
+          <div className="grid gap-10 px-6 py-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-10 lg:py-10">
+            <div className="order-2 lg:order-1">
+              <ul className="space-y-4">
+                {journeyPoints.map((point) => (
+                  <li key={point} className="flex items-start gap-3">
+                    <Check className="mt-1 h-5 w-5 shrink-0 text-accent" />
+                    <span className="text-slate-700">{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="order-1 lg:order-2">
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-border bg-surface">
+                <img
+                  src={valleyMap}
+                  alt="Stylized map of Kathmandu Valley bus routes"
+                  width={1400}
+                  height={1000}
+                  loading="lazy"
+                  className="w-full"
+                />
+                <img
+                  src={phonePlanner}
+                  alt="Yugo journey planner showing multi-bus legs"
+                  width={300}
+                  height={620}
+                  loading="lazy"
+                  className="absolute -bottom-8 right-5 hidden w-44 drop-shadow-xl sm:block md:w-56"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -389,21 +433,14 @@ export function TrustSection() {
     <section ref={ref} className="section-pad border-b border-border bg-surface">
       <div className="container-x">
         <div data-reveal className="reveal max-w-3xl">
-          <p className="overline">Engineering</p>
+          <p className="overline">Built differently</p>
           <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
             Reliability before theater.
           </h2>
-        </div>
-
-        <div className="mt-10 flex flex-wrap gap-3">
-          {trustBadges.map((badge) => (
-            <span
-              key={badge}
-              className="rounded-full border border-border bg-[#f4f0ea] px-4 py-2 text-xs font-medium text-slate-700"
-            >
-              {badge}
-            </span>
-          ))}
+          <p className="mt-5 max-w-2xl text-lg text-slate-600">
+            Signed fare flows, offline verification, and a narrow operational surface. That is the
+            whole story here.
+          </p>
         </div>
 
         <div className="mt-14 grid gap-8 sm:grid-cols-2">
@@ -428,41 +465,97 @@ export function TrustSection() {
 }
 
 export function SiteFooter() {
+  const [platform, setPlatform] = useState<"ios" | "android">("android");
+
   return (
     <footer id="download" className="bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12">
-      <div className="container-x border-b border-border pb-16 text-center">
-        <h2 className="font-display text-4xl font-bold text-slate-950 md:text-6xl">
-          Your city. Your ride.
-        </h2>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600">
-          Available for Android. Built for Kathmandu Valley&apos;s pilot transit workflow with a
-          cleaner rider and operator experience.
-        </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          {downloadActions.map((action) => (
-            action.variant === "primary" ? (
-              <RippleButton
-                key={action.label}
-                rippleColor="rgba(255,255,255,0.35)"
-                className="min-w-[280px] bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(91,33,182,0.74)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_22px_44px_-20px_rgba(91,33,182,0.88)]"
-                onClick={() => {
-                  window.location.href = action.href;
-                }}
-              >
-                <action.icon className="h-4 w-4" />
-                {action.label}
-              </RippleButton>
-            ) : (
-              <a
-                key={action.label}
-                href={action.href}
-                className="btn-secondary"
-              >
-                <action.icon className="h-4 w-4" />
-                {action.label}
-              </a>
-            )
-          ))}
+      <div className="container-x border-b border-border pb-16">
+        <div className="grid items-center gap-10 text-center lg:grid-cols-[1fr_auto] lg:text-left">
+          <div>
+            <h2 className="font-display text-4xl font-bold text-slate-950 md:text-6xl">
+              Your city. Your ride.
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 lg:mx-0">
+              Available for Android. Built for Kathmandu Valley&apos;s pilot transit workflow with a
+              cleaner rider and operator experience.
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-4 lg:justify-start">
+              {downloadActions.map((action) =>
+                action.variant === "primary" ? (
+                  <RippleButton
+                    key={action.label}
+                    rippleColor="rgba(255,255,255,0.35)"
+                    className="min-w-[280px] bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(91,33,182,0.74)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_22px_44px_-20px_rgba(91,33,182,0.88)]"
+                    onClick={() => {
+                      window.location.href = action.href;
+                    }}
+                  >
+                    <action.icon className="h-4 w-4" />
+                    {action.label}
+                  </RippleButton>
+                ) : (
+                  <a key={action.label} href={action.href} className="btn-secondary">
+                    <action.icon className="h-4 w-4" />
+                    {action.label}
+                  </a>
+                ),
+              )}
+            </div>
+          </div>
+
+          <div className="hidden justify-self-end lg:block">
+            <div className="mb-5 flex justify-center lg:justify-end">
+              <div className="relative inline-flex overflow-hidden rounded-full border border-border bg-surface p-1 shadow-[0_10px_28px_-18px_rgba(15,15,15,0.2)]">
+                <span
+                  className={`absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-primary shadow-[0_10px_24px_-14px_rgba(91,33,182,0.9)] transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+                    platform === "android" ? "translate-x-0" : "translate-x-full"
+                  }`}
+                />
+                {(["android", "ios"] as const).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={platform === item}
+                    onClick={() => setPlatform(item)}
+                    className={`relative z-10 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
+                      platform === item
+                        ? "text-white"
+                        : "text-slate-500 hover:text-slate-950"
+                    }`}
+                  >
+                    {item === "android" ? "Android" : "iOS"}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative h-[360px] w-[420px] overflow-hidden xl:h-[420px] xl:w-[500px]">
+              <img
+                src={platform === "android" ? phoneScreenAndroid : phoneScreen}
+                alt={platform === "android" ? "Yugo Android home screen" : "Yugo home screen"}
+                width={540}
+                height={1100}
+                loading="lazy"
+                className={`absolute bottom-[-8px] w-[40%] drop-shadow-[0_24px_50px_rgba(15,15,15,0.16)] transition-all duration-500 ease-out ${
+                  platform === "android"
+                    ? "left-[2%] rotate-[-18deg] opacity-70 scale-95"
+                    : "left-[8%] rotate-[-14deg] opacity-70 scale-95"
+                }`}
+              />
+              <img
+                src={platform === "android" ? phoneScreen : phoneScreenAndroid}
+                alt={platform === "android" ? "Yugo home screen" : "Yugo Android home screen"}
+                width={540}
+                height={1100}
+                loading="lazy"
+                className={`absolute bottom-0 z-10 w-[58%] drop-shadow-[0_30px_64px_rgba(15,15,15,0.2)] transition-all duration-500 ease-out ${
+                  platform === "android"
+                    ? "left-1/2 -translate-x-1/2"
+                    : "right-[0%] rotate-[10deg]"
+                }`}
+              />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -520,10 +613,10 @@ export function HowItWorksPageSections() {
         .reveal.is-visible { opacity: 1; transform: translateY(0); }
       `}</style>
       <HowItWorksPageHero />
+      <JourneySpotlightSection />
       <ScrollShowcase />
       <HowItWorksSection />
       <FeaturesSection />
-      <JourneySpotlightSection />
       <OperatorsSection />
       <TrustSection />
       <SiteFooter />

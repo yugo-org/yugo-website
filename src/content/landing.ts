@@ -1,13 +1,9 @@
 import {
-  Check,
   Download,
   Github,
   MapPin,
   Route as RouteIcon,
   ShieldCheck,
-  Users,
-  Wallet,
-  WifiOff,
 } from "lucide-react";
 
 export const navLinks = [
@@ -15,30 +11,6 @@ export const navLinks = [
 ];
 
 export const heroWords = ["Tap In.", "Tap Out.", "Move Smarter."];
-
-export const featureStats = [
-  { num: "20-30%", label: "Revenue leakage", sub: "common in cash systems" },
-  { num: "No", label: "Unified planner", sub: "for multi-bus routes today" },
-  { num: "Cash only", label: "Boarding delays", sub: "at every stop" },
-];
-
-export const howItWorksSteps = [
-  {
-    n: "01",
-    title: "Tap In",
-    body: "Hold your phone to the conductor device. A signed token is generated on the spot.",
-  },
-  {
-    n: "02",
-    title: "Fare Calculated",
-    body: "Distance-based fare is deducted instantly from your Yugo wallet, even offline.",
-  },
-  {
-    n: "03",
-    title: "Tap Out",
-    body: "Finish the trip, close the fare, and keep the full receipt in the app.",
-  },
-];
 
 export const featureItems = [
   {
@@ -56,21 +28,6 @@ export const featureItems = [
     title: "Multi-Bus Journey Planner",
     body: "Plan complete trips across multiple buses with route-aware leg transitions.",
   },
-  {
-    icon: Wallet,
-    title: "Wallet Integration",
-    body: "Top up once, ride anywhere, and keep a clean payment history in one place.",
-  },
-  {
-    icon: WifiOff,
-    title: "Reliable Offline Queueing",
-    body: "Trips sync automatically when connectivity returns, keeping operations continuous.",
-  },
-  {
-    icon: Users,
-    title: "Fare Class Rules",
-    body: "Support rider categories like students and seniors through controlled fare policies.",
-  },
 ];
 
 export const journeyPoints = [
@@ -86,15 +43,6 @@ export const operatorBullets = [
   "Fare rate configuration",
   "Trip audit logs and revenue reports",
   "Field trial evaluation metrics",
-];
-
-export const trustBadges = [
-  "ECDSA P-256",
-  "TLS 1.3",
-  "PostGIS Routing",
-  "MQTT QoS-1",
-  "JWT Auth",
-  "Docker Deployed",
 ];
 
 export const downloadActions = [

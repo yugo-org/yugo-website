@@ -50,14 +50,14 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
-            <a href="#download">
-          <RippleButton
-            rippleColor="rgba(255,255,255,0.32)"
-            className="min-w-[188px] bg-primary text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.7)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.82)]"
-          >
-            Download App <ArrowRight className="h-4 w-4" />
-          </RippleButton>
-            </a>
+          <a href="#download">
+            <RippleButton
+              rippleColor="rgba(255,255,255,0.32)"
+              className="min-w-[188px] bg-primary text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.7)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.82)]"
+            >
+              Download App <ArrowRight className="h-4 w-4" />
+            </RippleButton>
+          </a>
         </nav>
 
         <button
