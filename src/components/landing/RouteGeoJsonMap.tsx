@@ -131,7 +131,10 @@ export function RouteGeoJsonMap() {
   }, []);
 
   return (
-    <div ref={wrapperRef} className="relative h-full min-h-110 sm:min-h-130">
+    <div
+      ref={wrapperRef}
+      className="relative h-full min-h-110 overflow-hidden rounded-4xl border border-border bg-[#f4f0ea] shadow-sm sm:min-h-140 lg:min-h-160"
+    >
       <div ref={mapRef} className="absolute inset-0 z-0" aria-label="Kathmandu Valley route map" />
       {loadState !== "ready" ? (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-transparent text-sm font-medium text-slate-500">

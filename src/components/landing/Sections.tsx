@@ -7,11 +7,7 @@ import phonePlanner from "@/assets/route-planner.png";
 import qrNfcPhone from "@/assets/qr-nfc-screen.png";
 import { RippleButton } from "@/components/ui/ripple-button";
 import { SiteFooter } from "./SiteFooter";
-import {
-  featureItems,
-  heroWords,
-  journeyPoints,
-} from "@/content/landing";
+import { featureItems, heroWords, journeyPoints } from "@/content/landing";
 import { RouteGeoJsonMap } from "./RouteGeoJsonMap";
 import { TransitMapStory } from "./TransitMapStory";
 
@@ -61,7 +57,9 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
   return (
     <div
       className={`relative w-full ${
-        variant === "quad" ? "h-108 max-w-210 sm:h-130 lg:h-145" : "h-100 max-w-190 sm:h-125 lg:h-140"
+        variant === "quad"
+          ? "h-108 max-w-210 sm:h-130 lg:h-145"
+          : "h-100 max-w-190 sm:h-125 lg:h-140"
       }`}
     >
       <div className="absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(91,33,182,0.14),transparent_72%)]" />
@@ -86,29 +84,29 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
         </div>
       ) : (
         <div className="absolute inset-x-0 top-[6%] bottom-0">
-        <img
-          src={qrNfcPhone}
-          alt="Yugo tap to ride screen"
-          width={480}
-          height={960}
-          className="absolute left-[12%] top-[20%] hidden w-[35%] rotate-[-18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
-        />
+          <img
+            src={qrNfcPhone}
+            alt="Yugo tap to ride screen"
+            width={480}
+            height={960}
+            className="absolute left-[12%] top-[20%] hidden w-[35%] rotate-[-18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
+          />
 
-        <img
-          src={phonePlanner}
-          alt="Yugo live tracking screen"
-          width={580}
-          height={1130}
-          className="absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
-        />
+          <img
+            src={phonePlanner}
+            alt="Yugo live tracking screen"
+            width={580}
+            height={1130}
+            className="absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
+          />
 
-        <img
-          src={liveTrackingPhone}
-          alt="Yugo route planner screen"
-          width={480}
-          height={960}
-          className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-18 opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
-        />
+          <img
+            src={liveTrackingPhone}
+            alt="Yugo route planner screen"
+            width={480}
+            height={960}
+            className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-18 opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
+          />
         </div>
       )}
     </div>
@@ -190,7 +188,6 @@ export function HowItWorksPageHero() {
   );
 }
 
-
 export function FeaturesSection() {
   return (
     <section id="features" className="section-pad border-b border-border bg-[#f4f0ea]">
@@ -230,19 +227,16 @@ export function JourneySpotlightSection() {
   return (
     <section className="section-pad border-b border-border bg-background">
       <div className="container-x">
-        <div data-reveal className="reveal max-w-3xl">
-          <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
-            Make the journey planner the part people remember.
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg text-slate-600">
-            This is the clearest trust signal on the page. Put the route model in front of the
-            rider and let the app explain the trip before they commit.
-          </p>
-        </div>
-
-        <div data-reveal className="reveal mt-14">
-          <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
-            <ul className="space-y-4 pt-2">
+        <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
+          <div data-reveal className="reveal max-w-3xl">
+            <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
+              Make the journey planner the part people remember.
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg text-slate-600">
+              This is the clearest trust signal on the page. Put the route model in front of the
+              rider and let the app explain the trip before they commit.
+            </p>
+            <ul className="mt-12 space-y-4">
               {journeyPoints.map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <span className="mt-2 text-accent">✓</span>
@@ -250,6 +244,9 @@ export function JourneySpotlightSection() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div data-reveal className="reveal lg:w-full lg:max-w-215 lg:justify-self-center">
             <RouteGeoJsonMap />
           </div>
         </div>
@@ -257,7 +254,6 @@ export function JourneySpotlightSection() {
     </section>
   );
 }
-
 
 export function TrustSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -309,7 +305,6 @@ export function TrustSection() {
     </section>
   );
 }
-
 
 export function LandingPageSections() {
   useReveal();

@@ -1,6 +1,13 @@
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  type MotionValue,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { Check, Navigation, Radio, Route, Timer } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 
 import type { Feature, FeatureCollection, Geometry } from "geojson";
@@ -16,32 +23,31 @@ const storySteps = [
   },
   {
     label: "02",
-    title: "Route Discovery",
-    description: "Yugo picks one real route and frames it against the map.",
+    title: "Live Tracking",
+    description: "The bus moves first, and the completed route follows it.",
   },
   {
     label: "03",
-    title: "Live Tracking",
-    description: "The bus marker moves along the selected line as you scroll.",
-  },
-  {
-    label: "04",
-    title: "Approaching Destination",
-    description: "ETA and distance shift as the trip advances.",
-  },
-  {
-    label: "05",
     title: "Arrived",
-    description: "The trip closes cleanly when the route completes.",
+    description: "The full route is completed and visible on the map.",
   },
 ];
 
 type RouteCoordinate = [number, number];
 
 type SelectedRoute = {
+  destinationName: string;
   name: string;
+  originName: string;
   coordinates: RouteCoordinate[];
 };
+
+const ROUTE_PREFERRED_NAMES = [
+  "Purano Bus Park-Thimi",
+  "Purano Bus Park - Thimi",
+  "Ratna Park-Lagankhel",
+  "Ratna Park - Daksinkali",
+];
 
 type LineFeature = Feature<Geometry> & {
   geometry: {
@@ -56,17 +62,6 @@ type LineFeature = Feature<Geometry> & {
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
-}
-
-function sampleIndices(length: number, count: number) {
-  if (length <= 1) return [0];
-  if (length <= count) return Array.from({ length }, (_, index) => index);
-
-  const indices = Array.from({ length: count }, (_, index) =>
-    Math.round((index * (length - 1)) / (count - 1)),
-  );
-
-  return Array.from(new Set(indices));
 }
 
 function cumulativeRanges(items: RouteCoordinate[]) {
@@ -96,12 +91,32 @@ function interpolateRoutePoint(coordinates: RouteCoordinate[], progress: number)
   const end = coordinates[Math.min(index + 1, coordinates.length - 1)];
   const startRange = ranges[index];
   const endRange = ranges[Math.min(index + 1, ranges.length - 1)] || 1;
-  const segmentProgress = endRange === startRange ? 0 : (target - startRange) / (endRange - startRange);
+  const segmentProgress =
+    endRange === startRange ? 0 : (target - startRange) / (endRange - startRange);
 
   return [
     start[0] + (end[0] - start[0]) * segmentProgress,
     start[1] + (end[1] - start[1]) * segmentProgress,
   ] as RouteCoordinate;
+}
+
+function routeSegment(coordinates: RouteCoordinate[], progress: number) {
+  if (!coordinates.length) return [];
+
+  const ranges = cumulativeRanges(coordinates);
+  const target = clamp(progress, 0, 1);
+  const segment = coordinates.filter((_coordinate, index) => ranges[index] <= target);
+
+  return [...segment, interpolateRoutePoint(coordinates, target)];
+}
+
+function routeEndpointNames(routeName: string) {
+  const [from, to] = routeName.split(/\s*-\s*/).map((value) => value.trim());
+
+  return {
+    destinationName: from || "Start",
+    originName: to || "End",
+  };
 }
 
 function selectRoute(routeData: FeatureCollection): SelectedRoute | null {
@@ -111,13 +126,22 @@ function selectRoute(routeData: FeatureCollection): SelectedRoute | null {
 
   if (!lineFeatures.length) return null;
 
-  const selected = lineFeatures.reduce((best, current) =>
-    current.geometry.coordinates.length > best.geometry.coordinates.length ? current : best,
-  );
+  const selected =
+    lineFeatures.find((feature) =>
+      ROUTE_PREFERRED_NAMES.includes(feature.properties?.name ?? ""),
+    ) ??
+    lineFeatures[0] ??
+    lineFeatures.reduce((best, current) =>
+      current.geometry.coordinates.length > best.geometry.coordinates.length ? current : best,
+    );
+
+  const name = selected.properties?.name ?? "Selected route";
+  const endpointNames = routeEndpointNames(name);
 
   return {
-    name: selected.properties?.name ?? "Selected route",
-    coordinates: selected.geometry.coordinates,
+    ...endpointNames,
+    name,
+    coordinates: [...selected.geometry.coordinates].reverse(),
   };
 }
 
@@ -153,25 +177,21 @@ function useSelectedRoute() {
 function createBusIcon(L: typeof import("leaflet")) {
   return L.divIcon({
     className: "",
-    iconAnchor: [18, 18],
-    iconSize: [36, 36],
+    iconAnchor: [16, 16],
+    iconSize: [32, 32],
     html: `
       <div style="
-        width:36px;
-        height:36px;
+        width:32px;
+        height:32px;
         display:flex;
         align-items:center;
         justify-content:center;
         border-radius:9999px;
-        background:rgba(124,58,237,0.16);
-        box-shadow:0 0 0 10px rgba(124,58,237,0.06);
+        background:#ffffff;
+        border:2px solid #7C3AED;
+        box-shadow:0 10px 24px rgba(91,33,182,0.22), 0 0 0 8px rgba(124,58,237,0.12);
       ">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="5" width="20" height="16" rx="4" fill="#7C3AED" stroke="#F5F3FF" stroke-width="1.6"/>
-          <rect x="7" y="8" width="14" height="6" rx="1.5" fill="white" opacity="0.9"/>
-          <circle cx="9" cy="21" r="2" fill="#111827"/>
-          <circle cx="19" cy="21" r="2" fill="#111827"/>
-        </svg>
+        <img src="/bus.svg" alt="" style="width:19px;height:19px;display:block;" />
       </div>
     `,
   });
@@ -179,17 +199,48 @@ function createBusIcon(L: typeof import("leaflet")) {
 
 function RouteStoryMap({
   route,
-  progress,
+  scrollProgress,
 }: {
   route: SelectedRoute;
-  progress: ReturnType<typeof useTransform<number, number>>;
+  scrollProgress: MotionValue<number>;
 }) {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<LeafletMap | null>(null);
-  const routeLineRef = useRef<Polyline | null>(null);
-  const routePathRef = useRef<SVGPathElement | null>(null);
+  const baseLineRef = useRef<Polyline | null>(null);
+  const progressLineRef = useRef<Polyline | null>(null);
   const busMarkerRef = useRef<import("leaflet").Marker | null>(null);
   const [ready, setReady] = useState(false);
+
+  const syncProgress = useCallback(
+    (value: number) => {
+      if (!busMarkerRef.current || !progressLineRef.current) return;
+
+      const busProgress = clamp((value - 0.08) / 0.82, 0, 1);
+      const completedCoordinates = routeSegment(route.coordinates, busProgress);
+
+      const [lng, lat] = interpolateRoutePoint(route.coordinates, busProgress);
+      const latLng: [number, number] = [lat, lng];
+      const completedLatLngs = completedCoordinates.map(
+        ([segmentLng, segmentLat]) => [segmentLat, segmentLng] as [number, number],
+      );
+
+      progressLineRef.current.setLatLngs(completedLatLngs);
+      busMarkerRef.current.setLatLng(latLng);
+      busMarkerRef.current.setOpacity(1);
+
+      if (busProgress > 0.94 && baseLineRef.current) {
+        mapInstanceRef.current?.fitBounds(baseLineRef.current.getBounds(), {
+          animate: false,
+          maxZoom: 13,
+          padding: [56, 56],
+        });
+        return;
+      }
+
+      mapInstanceRef.current?.setView(latLng, 15, { animate: false });
+    },
+    [route.coordinates],
+  );
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -225,22 +276,53 @@ function RouteStoryMap({
       }).addTo(map);
 
       const latLngs = route.coordinates.map(([lng, lat]) => [lat, lng] as [number, number]);
-      const line = L.polyline(latLngs, {
-        className: "yugo-story-route",
-        color: "#7C3AED",
+      const lineOptions = {
         lineCap: "round",
         lineJoin: "round",
+      } satisfies PathOptions;
+
+      const baseLine = L.polyline(latLngs, {
+        ...lineOptions,
+        color: "#c4b5fd",
+        opacity: 0.45,
+        weight: 6,
+      });
+
+      const progressLine = L.polyline([latLngs[0]], {
+        ...lineOptions,
+        className: "yugo-story-route",
+        color: "#7C3AED",
         opacity: 0.95,
         weight: 6,
-      } satisfies PathOptions);
+      });
 
-      routeLineRef.current = line.addTo(map);
-      map.fitBounds(line.getBounds(), { padding: [24, 24], maxZoom: 18 });
+      baseLineRef.current = baseLine.addTo(map);
+      progressLineRef.current = progressLine.addTo(map);
+      map.setView(latLngs[0], 15);
+
+      L.circleMarker(latLngs[0], {
+        color: "#ffffff",
+        fillColor: "#f4b63f",
+        fillOpacity: 1,
+        interactive: false,
+        radius: 6,
+        weight: 3,
+      }).addTo(map);
+
+      L.circleMarker(latLngs[latLngs.length - 1], {
+        color: "#ffffff",
+        fillColor: "#16a34a",
+        fillOpacity: 1,
+        interactive: false,
+        radius: 6,
+        weight: 3,
+      }).addTo(map);
 
       busMarkerRef.current = L.marker(latLngs[0], {
         icon: createBusIcon(L),
         keyboard: false,
         interactive: false,
+        zIndexOffset: 1000,
       }).addTo(map);
 
       window.setTimeout(() => map.invalidateSize({ debounceMoveend: true }), 0);
@@ -249,14 +331,7 @@ function RouteStoryMap({
       });
       resizeObserver.observe(mapRef.current);
 
-      const path = mapRef.current.querySelector<SVGPathElement>("path.yugo-story-route");
-      if (path) {
-        routePathRef.current = path;
-        const length = path.getTotalLength();
-        path.style.strokeDasharray = `${length} ${length}`;
-        path.style.strokeDashoffset = `${length}`;
-      }
-
+      syncProgress(scrollProgress.get());
       setReady(true);
     }
 
@@ -267,52 +342,43 @@ function RouteStoryMap({
       resizeObserver?.disconnect();
       mapInstanceRef.current?.remove();
       mapInstanceRef.current = null;
-      routeLineRef.current = null;
-      routePathRef.current = null;
+      baseLineRef.current = null;
+      progressLineRef.current = null;
       busMarkerRef.current = null;
     };
-  }, [route]);
+  }, [route, scrollProgress, syncProgress]);
 
-  const syncProgress = (value: number) => {
-    if (!routePathRef.current || !busMarkerRef.current) return;
-
-    const drawProgress = clamp((value - 0.12) / 0.8, 0, 1);
-    const busProgress = clamp((value - 0.26) / 0.68, 0, 1);
-    const path = routePathRef.current;
-    const length = path.getTotalLength();
-
-    path.style.strokeDasharray = `${length} ${length}`;
-    path.style.strokeDashoffset = `${length * (1 - drawProgress)}`;
-
-    const [lng, lat] = interpolateRoutePoint(route.coordinates, busProgress);
-    busMarkerRef.current.setLatLng([lat, lng]);
-    busMarkerRef.current.setOpacity(busProgress > 0.02 ? 1 : 0);
-  };
-
-  useMotionValueEvent(progress, "change", (value) => {
+  useMotionValueEvent(scrollProgress, "change", (value) => {
     syncProgress(value);
   });
 
   useEffect(() => {
-    syncProgress(progress.get());
-  }, [progress, ready]);
+    syncProgress(scrollProgress.get());
+  }, [ready, scrollProgress, syncProgress]);
 
   return (
-    <div className="relative h-[82vh] overflow-hidden rounded-4xl border border-border bg-[#f4f0ea] shadow-sm">
+    <div className="relative mx-auto h-[60vh] w-full max-w-165 overflow-hidden rounded-4xl border border-border bg-[#f4f0ea] shadow-sm">
       <div ref={mapRef} className="absolute inset-0" aria-label="Kathmandu Valley route map" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.08),rgba(249,248,247,0.02)_32%,rgba(249,248,247,0.1))]" />
-      <div className="pointer-events-none absolute inset-x-5 top-5 z-20 flex items-center justify-between gap-4 rounded-2xl border border-border bg-white/82 px-4 py-3 text-slate-900 shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl">
-        <div className="min-w-0">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-slate-500">Live route</p>
-          <p className="truncate text-sm font-semibold">{route.name}</p>
-        </div>
-        <div className="flex items-center gap-2 rounded-full bg-emerald-400/12 px-3 py-1.5 text-xs font-semibold text-emerald-700">
-          <Radio className="h-3.5 w-3.5" />
-          Live
+      <div className="pointer-events-none absolute inset-x-5 top-2 z-1000 flex items-center justify-between gap-4 rounded-2xl border border-border bg-white/90 px-4 py-3 text-slate-900 shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl">
+        <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0">
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+              From
+            </p>
+            <p className="mt-1 truncate text-sm font-semibold">{route.originName}</p>
+          </div>
+          <span className="text-sm font-medium text-slate-400">to</span>
+          <div className="min-w-0 text-right">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+              To
+            </p>
+            <p className="mt-1 truncate text-sm font-semibold">{route.destinationName}</p>
+          </div>
         </div>
       </div>
       {!ready ? (
-        <div className="absolute inset-0 z-10 flex items-center justify-center text-sm font-medium text-slate-500">
+        <div className="absolute inset-0 z-1001 flex items-center justify-center text-sm font-medium text-slate-500">
           Loading route story
         </div>
       ) : null}
@@ -330,25 +396,15 @@ export function TransitMapStory() {
     offset: ["start start", "end end"],
   });
 
-  const routeDraw = useTransform(scrollYProgress, [0.12, 0.42, 0.92], [0, 0.42, 1]);
-  const busTravel = useTransform(scrollYProgress, [0.34, 0.72, 0.95], [0, 0.72, 1]);
-  const busOpacity = useTransform(scrollYProgress, [0.28, 0.36], [0, 1]);
-  const infoOpacity = useTransform(scrollYProgress, [0.66, 0.74], [0, 1]);
-  const arrivedOpacity = useTransform(scrollYProgress, [0.88, 0.96], [0, 1]);
-  const routeAheadOpacity = useTransform(scrollYProgress, [0.12, 0.42], [0, 0.35]);
-  const routeGlowOpacity = useTransform(scrollYProgress, [0.86, 0.96], [0.55, 1]);
+  const routeDraw: MotionValue<number> = useTransform(scrollYProgress, [0.08, 0.9], [0, 1]);
+  const infoOpacity = useTransform(scrollYProgress, [0.34, 0.46], [0, 1]);
+  const arrivedOpacity = useTransform(scrollYProgress, [0.78, 0.92], [0, 1]);
   const infoY = useTransform(infoOpacity, [0, 1], [24, 0]);
   const arrivedScale = useTransform(arrivedOpacity, [0, 1], [0.96, 1]);
 
-  const busScale = useSpring(useTransform(busTravel, [0, 1], [0.96, 1]), {
-    stiffness: 90,
-    damping: 24,
-    mass: 0.35,
-  });
-
   if (!route) {
     return (
-      <section className="border-b border-border bg-background">
+      <section ref={sectionRef} className="border-b border-border bg-background">
         <div className="container-x px-6 py-20 md:px-12">
           <p className="text-sm font-medium text-slate-500">Loading route story</p>
         </div>
@@ -375,9 +431,9 @@ export function TransitMapStory() {
           ))}
         </div>
 
-        <div className="sticky top-24 hidden h-screen items-center lg:flex">
+        <div className="sticky top-24 hidden h-screen items-center justify-center lg:flex">
           <div className="relative w-full">
-            <RouteStoryMap route={route} progress={scrollYProgress} />
+            <RouteStoryMap route={route} scrollProgress={scrollYProgress} />
 
             <motion.div
               className="pointer-events-none absolute right-8 bottom-8 grid w-72 gap-3"
@@ -423,10 +479,13 @@ export function TransitMapStory() {
         </div>
 
         <div className="lg:hidden">
-          <RouteStoryMap route={route} progress={scrollYProgress} />
+          <RouteStoryMap route={route} scrollProgress={scrollYProgress} />
           <div className="mt-6 space-y-3">
             <motion.div className="h-2 overflow-hidden rounded-full bg-muted">
-              <motion.div className="h-full rounded-full bg-primary" style={{ scaleX: routeDraw }} />
+              <motion.div
+                className="h-full rounded-full bg-primary"
+                style={{ scaleX: routeDraw }}
+              />
             </motion.div>
             <p className="text-sm text-slate-600">
               Live tracking, ETA updates, and arrival confirmation are shown on the same route map.

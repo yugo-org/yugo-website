@@ -2,12 +2,10 @@ import { r as reactExports, j as jsxRuntimeExports, R as React } from "../_libs/
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { c as clsx } from "../_libs/clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-import { A as ArrowRight, M as Menu, X, T as Timer, N as Navigation, R as Route, C as Check, S as ShieldCheck, a as MapPin, D as Download, G as Github, b as Radio } from "../_libs/lucide-react.mjs";
-import { u as useReducedMotion, a as useScroll, b as useTransform, c as useSpring, m as motion, d as useMotionValueEvent } from "../_libs/framer-motion.mjs";
-const adminDashboard = "/assets/admin-dashboard-BnfC1zw7.jpg";
+import { A as ArrowRight, M as Menu, X, T as Timer, N as Navigation, R as Route, C as Check, S as ShieldCheck, a as MapPin, D as Download, G as Github } from "../_libs/lucide-react.mjs";
+import { u as useReducedMotion, a as useScroll, b as useTransform, m as motion, c as useMotionValueEvent } from "../_libs/framer-motion.mjs";
 const liveTrackingPhone = "/assets/phone-live-tracking-BVTKDm3y.png";
 const phoneScreen = "/assets/phone-screen-BprIGz92.png";
-const phoneScreenAndroid = "/assets/phone-screen-android-DKTHHuxg.png";
 const phonePlanner = "/assets/route-planner-CoGHWelo.png";
 const qrNfcPhone = "/assets/qr-nfc-screen-Bif8VQW9.png";
 function cn(...inputs) {
@@ -114,13 +112,6 @@ const journeyPoints = [
   "Combined fare visibility before starting the trip",
   "Walking transfers included between bus legs"
 ];
-const operatorBullets = [
-  "Real-time fleet GPS positions",
-  "Route and stop management",
-  "Fare rate configuration",
-  "Trip audit logs and revenue reports",
-  "Field trial evaluation metrics"
-];
 const downloadActions = [
   { label: "Google Play - Download", href: "#", icon: Download, variant: "primary" },
   { label: "View on GitHub", href: "https://github.com/mesubash", icon: Github, variant: "secondary" }
@@ -135,11 +126,80 @@ const footerColumns = [
     links: ["Dashboard"]
   }
 ];
+const phoneScreenAndroid = "/assets/phone-screen-android-DKTHHuxg.png";
 function BrandLogo({
   className,
   alt = "Yugo"
 }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: "/logo-full.svg", alt, className });
+}
+function SiteFooter() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { id: "download", className: "bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x border-b border-border pb-16", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid items-center gap-10 text-center lg:grid-cols-[1fr_auto] lg:text-left", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-4xl font-bold text-slate-950 md:text-6xl", children: "Your city. Your ride." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mx-auto mt-6 max-w-2xl text-lg text-slate-600 lg:mx-0", children: "Available for Android. Built for Kathmandu Valley's pilot transit workflow with a cleaner rider and operator experience." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 flex flex-wrap justify-center gap-4 lg:justify-start", children: downloadActions.map(
+          (action) => action.variant === "primary" ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            RippleButton,
+            {
+              rippleColor: "rgba(255,255,255,0.35)",
+              className: "min-w-70 bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(91,33,182,0.74)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_22px_44px_-20px_rgba(91,33,182,0.88)]",
+              onClick: () => {
+                window.location.href = action.href;
+              },
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(action.icon, { className: "h-4 w-4" }),
+                action.label
+              ]
+            },
+            action.label
+          ) : /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: action.href, className: "btn-secondary", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(action.icon, { className: "h-4 w-4" }),
+            action.label
+          ] }, action.label)
+        ) })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hidden justify-self-end lg:block", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-95 w-105 xl:h-112 xl:w-125", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "img",
+          {
+            src: phoneScreenAndroid,
+            alt: "Yugo Android home screen",
+            width: 540,
+            height: 1100,
+            loading: "lazy",
+            className: "absolute bottom-2 left-[18%] w-[42%] rotate-[-13deg] opacity-72 drop-shadow-[0_22px_44px_rgba(15,15,15,0.14)]"
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "img",
+          {
+            src: phoneScreen,
+            alt: "Yugo iOS home screen",
+            width: 540,
+            height: 1100,
+            loading: "lazy",
+            className: "absolute bottom-0 right-[12%] z-10 w-[55%] rotate-[4deg] drop-shadow-[0_30px_64px_rgba(15,15,15,0.2)]"
+          }
+        )
+      ] }) })
+    ] }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x mt-12 grid gap-10 md:grid-cols-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(BrandLogo, { className: "h-9 w-auto" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 max-w-xs text-sm leading-6 text-slate-500", children: "Smart fare collection and journey planning for Kathmandu Valley public transport." })
+      ] }),
+      footerColumns.map((column) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-4 text-sm font-semibold text-slate-900", children: column.heading }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-2.5 text-sm", children: column.links.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { className: "text-slate-500", children: link }, link)) })
+      ] }, column.heading))
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x mt-14 flex flex-col justify-between gap-3 border-t border-[#ddd5ea] pt-8 text-xs text-slate-500 sm:flex-row", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "© 2025 Yugo · Kathmandu, Nepal" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-social ", children: /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "https://yugoo.online", className: "underline hover:text-primary", children: "yugoo.online" }) })
+    ] })
+  ] });
 }
 const ROUTE_DATA_URL$1 = "/routes/public-transport-routes.geojson";
 const ROUTE_COLORS = ["#6d28d9", "#b45309", "#d59f0f", "#2563eb", "#0f766e"];
@@ -248,10 +308,17 @@ function RouteGeoJsonMap() {
       mapCleanup?.();
     };
   }, []);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { ref: wrapperRef, className: "relative h-full min-h-110 sm:min-h-130", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: mapRef, className: "absolute inset-0 z-0", "aria-label": "Kathmandu Valley route map" }),
-    loadState !== "ready" ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-20 flex items-center justify-center bg-transparent text-sm font-medium text-slate-500", children: loadState === "loading" ? "Loading route map" : "Route map unavailable" }) : null
-  ] });
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "div",
+    {
+      ref: wrapperRef,
+      className: "relative h-full min-h-110 overflow-hidden rounded-4xl border border-border bg-[#f4f0ea] shadow-sm sm:min-h-140 lg:min-h-160",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: mapRef, className: "absolute inset-0 z-0", "aria-label": "Kathmandu Valley route map" }),
+        loadState !== "ready" ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-20 flex items-center justify-center bg-transparent text-sm font-medium text-slate-500", children: loadState === "loading" ? "Loading route map" : "Route map unavailable" }) : null
+      ]
+    }
+  );
 }
 const ROUTE_DATA_URL = "/routes/public-transport-routes.geojson";
 const storySteps = [
@@ -262,24 +329,20 @@ const storySteps = [
   },
   {
     label: "02",
-    title: "Route Discovery",
-    description: "Yugo picks one real route and frames it against the map."
+    title: "Live Tracking",
+    description: "The bus moves first, and the completed route follows it."
   },
   {
     label: "03",
-    title: "Live Tracking",
-    description: "The bus marker moves along the selected line as you scroll."
-  },
-  {
-    label: "04",
-    title: "Approaching Destination",
-    description: "ETA and distance shift as the trip advances."
-  },
-  {
-    label: "05",
     title: "Arrived",
-    description: "The trip closes cleanly when the route completes."
+    description: "The full route is completed and visible on the map."
   }
+];
+const ROUTE_PREFERRED_NAMES = [
+  "Purano Bus Park-Thimi",
+  "Purano Bus Park - Thimi",
+  "Ratna Park-Lagankhel",
+  "Ratna Park - Daksinkali"
 ];
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -312,17 +375,36 @@ function interpolateRoutePoint(coordinates, progress) {
     start[1] + (end[1] - start[1]) * segmentProgress
   ];
 }
+function routeSegment(coordinates, progress) {
+  if (!coordinates.length) return [];
+  const ranges = cumulativeRanges(coordinates);
+  const target = clamp(progress, 0, 1);
+  const segment = coordinates.filter((_coordinate, index) => ranges[index] <= target);
+  return [...segment, interpolateRoutePoint(coordinates, target)];
+}
+function routeEndpointNames(routeName) {
+  const [from, to] = routeName.split(/\s*-\s*/).map((value) => value.trim());
+  return {
+    destinationName: from || "Start",
+    originName: to || "End"
+  };
+}
 function selectRoute(routeData) {
   const lineFeatures = routeData.features.filter((feature) => {
     return feature.geometry?.type === "LineString" && feature.geometry.coordinates.length > 1;
   });
   if (!lineFeatures.length) return null;
-  const selected = lineFeatures.reduce(
+  const selected = lineFeatures.find(
+    (feature) => ROUTE_PREFERRED_NAMES.includes(feature.properties?.name ?? "")
+  ) ?? lineFeatures[0] ?? lineFeatures.reduce(
     (best, current) => current.geometry.coordinates.length > best.geometry.coordinates.length ? current : best
   );
+  const name = selected.properties?.name ?? "Selected route";
+  const endpointNames = routeEndpointNames(name);
   return {
-    name: selected.properties?.name ?? "Selected route",
-    coordinates: selected.geometry.coordinates
+    ...endpointNames,
+    name,
+    coordinates: [...selected.geometry.coordinates].reverse()
   };
 }
 function useSelectedRoute() {
@@ -350,39 +432,60 @@ function useSelectedRoute() {
 function createBusIcon(L) {
   return L.divIcon({
     className: "",
-    iconAnchor: [18, 18],
-    iconSize: [36, 36],
+    iconAnchor: [16, 16],
+    iconSize: [32, 32],
     html: `
       <div style="
-        width:36px;
-        height:36px;
+        width:32px;
+        height:32px;
         display:flex;
         align-items:center;
         justify-content:center;
         border-radius:9999px;
-        background:rgba(124,58,237,0.16);
-        box-shadow:0 0 0 10px rgba(124,58,237,0.06);
+        background:#ffffff;
+        border:2px solid #7C3AED;
+        box-shadow:0 10px 24px rgba(91,33,182,0.22), 0 0 0 8px rgba(124,58,237,0.12);
       ">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="5" width="20" height="16" rx="4" fill="#7C3AED" stroke="#F5F3FF" stroke-width="1.6"/>
-          <rect x="7" y="8" width="14" height="6" rx="1.5" fill="white" opacity="0.9"/>
-          <circle cx="9" cy="21" r="2" fill="#111827"/>
-          <circle cx="19" cy="21" r="2" fill="#111827"/>
-        </svg>
+        <img src="/bus.svg" alt="" style="width:19px;height:19px;display:block;" />
       </div>
     `
   });
 }
 function RouteStoryMap({
   route,
-  progress
+  scrollProgress
 }) {
   const mapRef = reactExports.useRef(null);
   const mapInstanceRef = reactExports.useRef(null);
-  const routeLineRef = reactExports.useRef(null);
-  const routePathRef = reactExports.useRef(null);
+  const baseLineRef = reactExports.useRef(null);
+  const progressLineRef = reactExports.useRef(null);
   const busMarkerRef = reactExports.useRef(null);
   const [ready, setReady] = reactExports.useState(false);
+  const syncProgress = reactExports.useCallback(
+    (value) => {
+      if (!busMarkerRef.current || !progressLineRef.current) return;
+      const busProgress = clamp((value - 0.08) / 0.82, 0, 1);
+      const completedCoordinates = routeSegment(route.coordinates, busProgress);
+      const [lng, lat] = interpolateRoutePoint(route.coordinates, busProgress);
+      const latLng = [lat, lng];
+      const completedLatLngs = completedCoordinates.map(
+        ([segmentLng, segmentLat]) => [segmentLat, segmentLng]
+      );
+      progressLineRef.current.setLatLngs(completedLatLngs);
+      busMarkerRef.current.setLatLng(latLng);
+      busMarkerRef.current.setOpacity(1);
+      if (busProgress > 0.94 && baseLineRef.current) {
+        mapInstanceRef.current?.fitBounds(baseLineRef.current.getBounds(), {
+          animate: false,
+          maxZoom: 13,
+          padding: [56, 56]
+        });
+        return;
+      }
+      mapInstanceRef.current?.setView(latLng, 15, { animate: false });
+    },
+    [route.coordinates]
+  );
   reactExports.useEffect(() => {
     if (!mapRef.current) return;
     let mounted = true;
@@ -413,33 +516,54 @@ function RouteStoryMap({
         updateWhenZooming: false
       }).addTo(map);
       const latLngs = route.coordinates.map(([lng, lat]) => [lat, lng]);
-      const line = L.polyline(latLngs, {
+      const lineOptions = {
+        lineCap: "round",
+        lineJoin: "round"
+      };
+      const baseLine = L.polyline(latLngs, {
+        ...lineOptions,
+        color: "#c4b5fd",
+        opacity: 0.45,
+        weight: 6
+      });
+      const progressLine = L.polyline([latLngs[0]], {
+        ...lineOptions,
         className: "yugo-story-route",
         color: "#7C3AED",
-        lineCap: "round",
-        lineJoin: "round",
         opacity: 0.95,
         weight: 6
       });
-      routeLineRef.current = line.addTo(map);
-      map.fitBounds(line.getBounds(), { padding: [24, 24], maxZoom: 18 });
+      baseLineRef.current = baseLine.addTo(map);
+      progressLineRef.current = progressLine.addTo(map);
+      map.setView(latLngs[0], 15);
+      L.circleMarker(latLngs[0], {
+        color: "#ffffff",
+        fillColor: "#f4b63f",
+        fillOpacity: 1,
+        interactive: false,
+        radius: 6,
+        weight: 3
+      }).addTo(map);
+      L.circleMarker(latLngs[latLngs.length - 1], {
+        color: "#ffffff",
+        fillColor: "#16a34a",
+        fillOpacity: 1,
+        interactive: false,
+        radius: 6,
+        weight: 3
+      }).addTo(map);
       busMarkerRef.current = L.marker(latLngs[0], {
         icon: createBusIcon(L),
         keyboard: false,
-        interactive: false
+        interactive: false,
+        zIndexOffset: 1e3
       }).addTo(map);
       window.setTimeout(() => map.invalidateSize({ debounceMoveend: true }), 0);
       resizeObserver = new ResizeObserver(() => {
         map.invalidateSize({ debounceMoveend: true });
       });
       resizeObserver.observe(mapRef.current);
-      const path = mapRef.current.querySelector("path.yugo-story-route");
-      if (path) {
-        routePathRef.current = path;
-        const length = path.getTotalLength();
-        path.style.strokeDasharray = `${length} ${length}`;
-        path.style.strokeDashoffset = `${length}`;
-      }
+      syncProgress(scrollProgress.get());
       setReady(true);
     }
     void setupMap();
@@ -448,43 +572,32 @@ function RouteStoryMap({
       resizeObserver?.disconnect();
       mapInstanceRef.current?.remove();
       mapInstanceRef.current = null;
-      routeLineRef.current = null;
-      routePathRef.current = null;
+      baseLineRef.current = null;
+      progressLineRef.current = null;
       busMarkerRef.current = null;
     };
-  }, [route]);
-  const syncProgress = (value) => {
-    if (!routePathRef.current || !busMarkerRef.current) return;
-    const drawProgress = clamp((value - 0.12) / 0.8, 0, 1);
-    const busProgress = clamp((value - 0.26) / 0.68, 0, 1);
-    const path = routePathRef.current;
-    const length = path.getTotalLength();
-    path.style.strokeDasharray = `${length} ${length}`;
-    path.style.strokeDashoffset = `${length * (1 - drawProgress)}`;
-    const [lng, lat] = interpolateRoutePoint(route.coordinates, busProgress);
-    busMarkerRef.current.setLatLng([lat, lng]);
-    busMarkerRef.current.setOpacity(busProgress > 0.02 ? 1 : 0);
-  };
-  useMotionValueEvent(progress, "change", (value) => {
+  }, [route, scrollProgress, syncProgress]);
+  useMotionValueEvent(scrollProgress, "change", (value) => {
     syncProgress(value);
   });
   reactExports.useEffect(() => {
-    syncProgress(progress.get());
-  }, [progress, ready]);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-[82vh] overflow-hidden rounded-4xl border border-border bg-[#f4f0ea] shadow-sm", children: [
+    syncProgress(scrollProgress.get());
+  }, [ready, scrollProgress, syncProgress]);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative mx-auto h-[60vh] w-full max-w-165 overflow-hidden rounded-4xl border border-border bg-[#f4f0ea] shadow-sm", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: mapRef, className: "absolute inset-0", "aria-label": "Kathmandu Valley route map" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.08),rgba(249,248,247,0.02)_32%,rgba(249,248,247,0.1))]" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pointer-events-none absolute inset-x-5 top-5 z-20 flex items-center justify-between gap-4 rounded-2xl border border-border bg-white/82 px-4 py-3 text-slate-900 shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-x-5 top-2 z-[1000] flex items-center justify-between gap-4 rounded-2xl border border-border bg-white/90 px-4 py-3 text-slate-900 shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] uppercase tracking-[0.22em] text-slate-500", children: "Live route" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "truncate text-sm font-semibold", children: route.name })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500", children: "From" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 truncate text-sm font-semibold", children: route.originName })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 rounded-full bg-emerald-400/12 px-3 py-1.5 text-xs font-semibold text-emerald-700", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Radio, { className: "h-3.5 w-3.5" }),
-        "Live"
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-medium text-slate-400", children: "to" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0 text-right", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500", children: "To" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 truncate text-sm font-semibold", children: route.destinationName })
       ] })
-    ] }),
-    !ready ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-10 flex items-center justify-center text-sm font-medium text-slate-500", children: "Loading route story" }) : null
+    ] }) }),
+    !ready ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-[1001] flex items-center justify-center text-sm font-medium text-slate-500", children: "Loading route story" }) : null
   ] });
 }
 function TransitMapStory() {
@@ -495,22 +608,13 @@ function TransitMapStory() {
     target: sectionRef,
     offset: ["start start", "end end"]
   });
-  const routeDraw = useTransform(scrollYProgress, [0.12, 0.42, 0.92], [0, 0.42, 1]);
-  const busTravel = useTransform(scrollYProgress, [0.34, 0.72, 0.95], [0, 0.72, 1]);
-  useTransform(scrollYProgress, [0.28, 0.36], [0, 1]);
-  const infoOpacity = useTransform(scrollYProgress, [0.66, 0.74], [0, 1]);
-  const arrivedOpacity = useTransform(scrollYProgress, [0.88, 0.96], [0, 1]);
-  useTransform(scrollYProgress, [0.12, 0.42], [0, 0.35]);
-  useTransform(scrollYProgress, [0.86, 0.96], [0.55, 1]);
+  const routeDraw = useTransform(scrollYProgress, [0.08, 0.9], [0, 1]);
+  const infoOpacity = useTransform(scrollYProgress, [0.34, 0.46], [0, 1]);
+  const arrivedOpacity = useTransform(scrollYProgress, [0.78, 0.92], [0, 1]);
   const infoY = useTransform(infoOpacity, [0, 1], [24, 0]);
   const arrivedScale = useTransform(arrivedOpacity, [0, 1], [0.96, 1]);
-  useSpring(useTransform(busTravel, [0, 1], [0.96, 1]), {
-    stiffness: 90,
-    damping: 24,
-    mass: 0.35
-  });
   if (!route) {
-    return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x px-6 py-20 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium text-slate-500", children: "Loading route story" }) }) });
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { ref: sectionRef, className: "border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x px-6 py-20 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium text-slate-500", children: "Loading route story" }) }) });
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { ref: sectionRef, className: "border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-start gap-10 px-6 md:px-12 lg:grid-cols-[0.78fr_1.22fr]", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10", children: storySteps.map((step) => /* @__PURE__ */ jsxRuntimeExports.jsx("article", { className: "flex min-h-screen items-center py-24", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-md", children: [
@@ -518,8 +622,8 @@ function TransitMapStory() {
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-5 font-display text-5xl font-bold text-slate-950 md:text-6xl", children: step.title }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 text-lg leading-8 text-slate-600", children: step.description })
     ] }) }, step.title)) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-24 hidden h-screen items-center lg:flex", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, progress: scrollYProgress }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-24 hidden h-screen items-center justify-center lg:flex", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, scrollProgress: scrollYProgress }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         motion.div,
         {
@@ -561,9 +665,15 @@ function TransitMapStory() {
       )
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "lg:hidden", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, progress: scrollYProgress }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, scrollProgress: scrollYProgress }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 space-y-3", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { className: "h-2 overflow-hidden rounded-full bg-muted", children: /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { className: "h-full rounded-full bg-primary", style: { scaleX: routeDraw } }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { className: "h-2 overflow-hidden rounded-full bg-muted", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          motion.div,
+          {
+            className: "h-full rounded-full bg-primary",
+            style: { scaleX: routeDraw }
+          }
+        ) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-slate-600", children: "Live tracking, ETA updates, and arrival confirmation are shown on the same route map." })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -760,63 +870,6 @@ function HowItWorksPageHero() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-12 flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(PhoneStackShowcase, {}) })
   ] }) });
 }
-function ProblemStripSection() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "border-b border-border bg-[#f4f0ea] py-16", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid gap-8 px-6 md:px-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "overline", children: "Why it matters" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-end gap-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "font-display text-6xl font-bold text-slate-950 md:text-7xl", children: "1" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-2xl font-semibold text-slate-950 md:text-3xl", children: "one fare flow across the trip" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-2 text-sm uppercase tracking-[0.22em] text-slate-500", children: "rider, conductor, operator" })
-        ] })
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { "data-reveal": true, className: "reveal max-w-2xl text-lg leading-8 text-slate-600", children: "Remove the clutter. The product should read like a transport system, not a dashboard demo: clear boarding, predictable routing, and a single place where the trip makes sense." })
-  ] }) });
-}
-function HowItWorksSection() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "how", className: "section-pad border-b border-border bg-surface", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal max-w-3xl", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "overline", children: "How it works" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-4xl font-bold text-slate-950 md:text-5xl", children: "You board. We charge. You leave." }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 max-w-2xl text-lg text-slate-600", children: "The sequence should feel obvious at a glance. Use one visual center and let the story do the work instead of numbering each step like a spec sheet." })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-16 grid gap-10 lg:grid-cols-[1fr_auto_1fr] lg:items-center", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-10", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("article", { "data-reveal": true, className: "reveal max-w-md", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-[0.22em] text-primary", children: "Boarding" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-3 text-3xl font-bold text-slate-950 md:text-4xl", children: "You board." }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 text-[15px] leading-7 text-slate-600", children: "The tap happens on the conductor device. No extra screens, no guessing, no long checkout flow at the door." })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("article", { "data-reveal": true, className: "reveal max-w-md", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-[0.22em] text-primary", children: "Fare" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-3 text-3xl font-bold text-slate-950 md:text-4xl", children: "We charge." }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 text-[15px] leading-7 text-slate-600", children: "The fare is signed, calculated, and settled from the trip context instead of from a static ticket assumption." })
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "order-first flex justify-center lg:order-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal", children: /* @__PURE__ */ jsxRuntimeExports.jsx(PhoneStackShowcase, {}) }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-10 lg:text-right", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("article", { "data-reveal": true, className: "reveal ml-auto max-w-md", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-[0.22em] text-primary", children: "Exit" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-3 text-3xl font-bold text-slate-950 md:text-4xl", children: "You leave." }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 text-[15px] leading-7 text-slate-600", children: "The receipt stays in the app. The trip closes cleanly and the next ride starts without repeating the same friction." })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "div",
-          {
-            "data-reveal": true,
-            className: "reveal ml-auto max-w-md rounded-3xl border border-border bg-[#f4f0ea] p-6 shadow-sm",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold uppercase tracking-[0.22em] text-slate-500", children: "Story arc" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-lg leading-8 text-slate-700", children: "One center piece, three moments, and no numbered boxes." })
-            ]
-          }
-        )
-      ] })
-    ] })
-  ] }) });
-}
 function FeaturesSection() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "features", className: "section-pad border-b border-border bg-[#f4f0ea]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal max-w-3xl", children: [
@@ -840,46 +893,17 @@ function FeaturesSection() {
   ] }) });
 }
 function JourneySpotlightSection() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-pad border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-pad border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-center", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal max-w-3xl", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-4xl font-bold text-slate-950 md:text-5xl", children: "Make the journey planner the part people remember." }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 max-w-2xl text-lg text-slate-600", children: "This is the clearest trust signal on the page. Put the route model in front of the rider and let the app explain the trip before they commit." })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal mt-14", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-4 pt-2", children: journeyPoints.map((point) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-start gap-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 max-w-2xl text-lg text-slate-600", children: "This is the clearest trust signal on the page. Put the route model in front of the rider and let the app explain the trip before they commit." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-12 space-y-4", children: journeyPoints.map((point) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-start gap-3", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-2 text-accent", children: "✓" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-slate-700", children: point })
-      ] }, point)) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(RouteGeoJsonMap, {})
-    ] }) })
-  ] }) });
-}
-function OperatorsSection() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "operators", className: "section-pad border-b border-border bg-[#f4f0ea]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-center gap-16 lg:grid-cols-2", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-4xl font-bold text-slate-950 md:text-5xl", children: "A quieter, clearer operational dashboard." }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-6 text-lg leading-8 text-slate-600", children: "Operators need visibility, not visual noise. The system should surface route activity, fleet status, fare control, and audit information with minimal friction." }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-8 space-y-3", children: operatorBullets.map((bullet) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-start gap-3 text-slate-700", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-2 h-2 w-2 rounded-full bg-accent" }),
-        bullet
-      ] }, bullet)) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "#download", className: "btn-secondary mt-10", children: [
-        "Request a Demo ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
-      ] })
+      ] }, point)) })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-hidden rounded-3xl border border-border bg-surface shadow-sm", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-      "img",
-      {
-        src: adminDashboard,
-        alt: "Yugo admin dashboard with live fleet map and revenue charts",
-        width: 1600,
-        height: 900,
-        loading: "lazy",
-        className: "w-full"
-      }
-    ) }) })
-  ] }) });
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal lg:w-full lg:max-w-215 lg:justify-self-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(RouteGeoJsonMap, {}) })
+  ] }) }) });
 }
 function TrustSection() {
   const ref = reactExports.useRef(null);
@@ -901,7 +925,7 @@ function TrustSection() {
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 max-w-2xl text-lg text-slate-600", children: "Signed fare flows, offline verification, and a narrow operational surface. That is the whole story here." })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-14 grid gap-8 sm:grid-cols-2", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal rounded-3xl border border-border bg-[#f4f0ea] p-10", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal rounded-3xl border border-none bg-[#f4f0ea] p-10", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "font-display text-5xl font-bold text-slate-950", children: [
           "<=",
           " ",
@@ -922,74 +946,6 @@ function TrustSection() {
     ] })
   ] }) });
 }
-function SiteFooter() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { id: "download", className: "bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x border-b border-border pb-16", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid items-center gap-10 text-center lg:grid-cols-[1fr_auto] lg:text-left", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-4xl font-bold text-slate-950 md:text-6xl", children: "Your city. Your ride." }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mx-auto mt-6 max-w-2xl text-lg text-slate-600 lg:mx-0", children: "Available for Android. Built for Kathmandu Valley's pilot transit workflow with a cleaner rider and operator experience." }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 flex flex-wrap justify-center gap-4 lg:justify-start", children: downloadActions.map(
-          (action) => action.variant === "primary" ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            RippleButton,
-            {
-              rippleColor: "rgba(255,255,255,0.35)",
-              className: "min-w-70 bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(91,33,182,0.74)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_22px_44px_-20px_rgba(91,33,182,0.88)]",
-              onClick: () => {
-                window.location.href = action.href;
-              },
-              children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(action.icon, { className: "h-4 w-4" }),
-                action.label
-              ]
-            },
-            action.label
-          ) : /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: action.href, className: "btn-secondary", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(action.icon, { className: "h-4 w-4" }),
-            action.label
-          ] }, action.label)
-        ) })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hidden justify-self-end lg:block", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-95 w-105 xl:h-112 xl:w-125", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "img",
-          {
-            src: phoneScreenAndroid,
-            alt: "Yugo Android home screen",
-            width: 540,
-            height: 1100,
-            loading: "lazy",
-            className: "absolute bottom-2 left-[18%] w-[42%] rotate-[-13deg] opacity-72 drop-shadow-[0_22px_44px_rgba(15,15,15,0.14)]"
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "img",
-          {
-            src: phoneScreen,
-            alt: "Yugo iOS home screen",
-            width: 540,
-            height: 1100,
-            loading: "lazy",
-            className: "absolute bottom-0 right-[12%] z-10 w-[55%] rotate-[4deg] drop-shadow-[0_30px_64px_rgba(15,15,15,0.2)]"
-          }
-        )
-      ] }) })
-    ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x mt-12 grid gap-10 md:grid-cols-4", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(BrandLogo, { className: "h-9 w-auto" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 max-w-xs text-sm leading-6 text-slate-500", children: "Smart fare collection and journey planning for Kathmandu Valley public transport." })
-      ] }),
-      footerColumns.map((column) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-4 text-sm font-semibold text-slate-900", children: column.heading }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-2.5 text-sm", children: column.links.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { className: "text-slate-500", children: link }, link)) })
-      ] }, column.heading))
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x mt-14 flex flex-col justify-between gap-3 border-t border-[#ddd5ea] pt-8 text-xs text-slate-500 sm:flex-row", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "© 2025 Yugo · Kathmandu, Nepal" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-mono", children: "yugoo.online" })
-    ] })
-  ] });
-}
 function LandingPageSections() {
   useReveal();
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: "bg-background", children: [
@@ -998,7 +954,6 @@ function LandingPageSections() {
         .reveal.is-visible { opacity: 1; transform: translateY(0); }
       ` }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(HeroSection, {}),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(ProblemStripSection, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(SiteFooter, {})
   ] });
 }
@@ -1012,9 +967,7 @@ function HowItWorksPageSections() {
     /* @__PURE__ */ jsxRuntimeExports.jsx(HowItWorksPageHero, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(JourneySpotlightSection, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(TransitMapStory, {}),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(HowItWorksSection, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(FeaturesSection, {}),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(OperatorsSection, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(TrustSection, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(SiteFooter, {})
   ] });

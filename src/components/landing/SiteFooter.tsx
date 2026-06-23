@@ -6,6 +6,7 @@ import {
 import phoneScreenAndroid from "@/assets/phone-screen-android.png";
 import phoneScreen from "@/assets/phone-screen.png";
 import { BrandLogo } from "./BrandLogo";
+import { Instagram } from "lucide-react";
 
 
 
@@ -91,7 +92,9 @@ export function SiteFooter() {
       </div>
       <div className="container-x mt-14 flex flex-col justify-between gap-3 border-t border-[#ddd5ea] pt-8 text-xs text-slate-500 sm:flex-row">
         <p>© 2025 Yugo · Kathmandu, Nepal</p>
-        <p className="font-mono">yugoo.online</p>
+        <div className="container-social ">
+            <a href="https://yugoo.online" className="underline hover:text-primary">yugoo.online</a>
+        </div>
       </div>
     </footer>
   );
