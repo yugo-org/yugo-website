@@ -43,7 +43,7 @@ type SelectedRoute = {
 };
 
 const ROUTE_PREFERRED_NAMES = [
-  "Purano Bus Park-Thimi",
+  // "Purano Bus Park-Thimi",
   "Purano Bus Park - Thimi",
   "Ratna Park-Lagankhel",
   "Ratna Park - Daksinkali",
@@ -366,14 +366,14 @@ function RouteStoryMap({
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
               From
             </p>
-            <p className="mt-1 truncate text-sm font-semibold">{route.originName}</p>
+            <p className="mt-1 truncate text-sm font-semibold">{route.destinationName}</p> {/* reverted as map is reverted too. */}
           </div>
           <span className="text-sm font-medium text-slate-400">to</span>
           <div className="min-w-0 text-right">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
               To
             </p>
-            <p className="mt-1 truncate text-sm font-semibold">{route.destinationName}</p>
+            <p className="mt-1 truncate text-sm font-semibold">{route.originName}</p>
           </div>
         </div>
       </div>
@@ -434,99 +434,12 @@ export function TransitMapStory() {
         <div className="sticky top-24 hidden h-screen items-center justify-center lg:flex">
           <div className="relative w-full">
             <RouteStoryMap route={route} scrollProgress={scrollYProgress} />
-
-            <motion.div
-              className="pointer-events-none absolute right-8 bottom-8 grid w-72 gap-3"
-              style={{ opacity: infoOpacity, y: infoY }}
-            >
-              {[
-                { icon: Timer, label: "ETA", value: "8 minutes" },
-                { icon: Navigation, label: "Distance Remaining", value: "3.2 km" },
-                { icon: Route, label: "Current Route", value: route.name },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-border bg-white/85 px-4 py-3 text-slate-900 shadow-[0_14px_34px_-24px_rgba(15,23,42,0.32)] backdrop-blur-xl"
-                >
-                  <div className="flex items-center gap-3">
-                    <item.icon className="h-4 w-4 text-primary" />
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
-                        {item.label}
-                      </p>
-                      <p className="mt-0.5 text-sm font-semibold text-slate-900">{item.value}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-
-            <motion.div
-              className="pointer-events-none absolute left-8 bottom-8 rounded-2xl border border-emerald-300/30 bg-emerald-300/12 px-5 py-4 text-emerald-950 shadow-[0_14px_34px_-24px_rgba(15,23,42,0.25)] backdrop-blur-xl"
-              style={{ opacity: arrivedOpacity, scale: reduceMotion ? 1 : arrivedScale }}
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-300 text-[#07111f]">
-                  <Check className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold">Arrived Successfully</p>
-                  <p className="text-xs text-emerald-900/70">Route reached</p>
-                </div>
-              </div>
-            </motion.div>
           </div>
         </div>
 
         <div className="lg:hidden">
           <RouteStoryMap route={route} scrollProgress={scrollYProgress} />
-          <div className="mt-6 space-y-3">
-            <motion.div className="h-2 overflow-hidden rounded-full bg-muted">
-              <motion.div
-                className="h-full rounded-full bg-primary"
-                style={{ scaleX: routeDraw }}
-              />
-            </motion.div>
-            <p className="text-sm text-slate-600">
-              Live tracking, ETA updates, and arrival confirmation are shown on the same route map.
-            </p>
-          </div>
-          <motion.div
-            className="mt-6 rounded-2xl border border-emerald-300/30 bg-emerald-300/12 px-5 py-4 text-emerald-950 shadow-sm"
-            style={{ opacity: arrivedOpacity, scale: reduceMotion ? 1 : arrivedScale }}
-          >
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-300 text-[#07111f]">
-                <Check className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold">Arrived Successfully</p>
-                <p className="text-xs text-emerald-900/70">Route reached</p>
-              </div>
-            </div>
-          </motion.div>
-          <motion.div className="mt-4 grid gap-3" style={{ opacity: infoOpacity, y: infoY }}>
-            {[
-              { icon: Timer, label: "ETA", value: "8 minutes" },
-              { icon: Navigation, label: "Distance Remaining", value: "3.2 km" },
-              { icon: Route, label: "Current Route", value: route.name },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-border bg-surface px-4 py-3 text-slate-900 shadow-sm"
-              >
-                <div className="flex items-center gap-3">
-                  <item.icon className="h-4 w-4 text-primary" />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
-                      {item.label}
-                    </p>
-                    <p className="mt-0.5 text-sm font-semibold text-slate-900">{item.value}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </motion.div>
+          {/* <div className="mt-6 space-y-3"> */}
         </div>
       </div>
     </section>
