@@ -163,10 +163,10 @@ export {
   Github as G,
   Menu as M,
   Navigation as N,
-  Radio as R,
+  Route as R,
   ShieldCheck as S,
   Timer as T,
   X,
-  Route as a,
-  MapPin as b
+  MapPin as a,
+  Radio as b
 };

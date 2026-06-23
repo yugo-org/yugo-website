@@ -1,0 +1,4 @@
+const tsrStartManifest = () => ((h) => ({ routes: { __root__: { filePath: "/Users/isubash/Developer/yugo/yugo-new/src/routes/__root.tsx", children: ["/", "/how-it-works"], assets: void 0, preloads: ["/assets/index-QULVgxLz.js"] }, "/": { filePath: "/Users/isubash/Developer/yugo/yugo-new/src/routes/index.tsx", children: void 0, assets: [h = { tag: "link", attrs: { rel: "stylesheet", href: "/assets/SiteHeader-CIGW-MKW.css", type: "text/css" } }], preloads: ["/assets/index-CRywDewV.js", "/assets/SiteHeader-D9cMB9pG.js"] }, "/how-it-works": { filePath: "/Users/isubash/Developer/yugo/yugo-new/src/routes/how-it-works.tsx", children: void 0, assets: [h], preloads: ["/assets/how-it-works-X6_w0czb.js", "/assets/SiteHeader-D9cMB9pG.js"] } }, clientEntry: "/assets/index-QULVgxLz.js" }))();
+export {
+  tsrStartManifest
+};

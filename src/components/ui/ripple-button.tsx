@@ -71,7 +71,7 @@ export const RippleButton = React.forwardRef<
         ref={ref}
         {...props}
       >
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/12 to-transparent opacity-70 transition-opacity duration-200 group-hover:opacity-100" />
+        <span className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/12 to-transparent opacity-70 transition-opacity duration-200 group-hover:opacity-100" />
         <div className="relative z-10 inline-flex items-center gap-2">{children}</div>
         <span className="pointer-events-none absolute inset-0">
           {buttonRipples.map((ripple) => (

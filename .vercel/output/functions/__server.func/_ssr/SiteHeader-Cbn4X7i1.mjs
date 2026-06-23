@@ -2,8 +2,8 @@ import { r as reactExports, j as jsxRuntimeExports, R as React } from "../_libs/
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { c as clsx } from "../_libs/clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-import { A as ArrowRight, M as Menu, X, R as Radio, T as Timer, N as Navigation, a as Route, C as Check, S as ShieldCheck, b as MapPin, D as Download, G as Github } from "../_libs/lucide-react.mjs";
-import { u as useReducedMotion, a as useScroll, b as useTransform, c as useSpring, m as motion } from "../_libs/framer-motion.mjs";
+import { A as ArrowRight, M as Menu, X, T as Timer, N as Navigation, R as Route, C as Check, S as ShieldCheck, a as MapPin, D as Download, G as Github, b as Radio } from "../_libs/lucide-react.mjs";
+import { u as useReducedMotion, a as useScroll, b as useTransform, c as useSpring, m as motion, d as useMotionValueEvent } from "../_libs/framer-motion.mjs";
 const adminDashboard = "/assets/admin-dashboard-BnfC1zw7.jpg";
 const liveTrackingPhone = "/assets/phone-live-tracking-BVTKDm3y.png";
 const phoneScreen = "/assets/phone-screen-BprIGz92.png";
@@ -63,7 +63,7 @@ const RippleButton = React.forwardRef(
         ref,
         ...props,
         children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "pointer-events-none absolute inset-0 bg-gradient-to-b from-white/12 to-transparent opacity-70 transition-opacity duration-200 group-hover:opacity-100" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "pointer-events-none absolute inset-0 bg-linear-to-b from-white/12 to-transparent opacity-70 transition-opacity duration-200 group-hover:opacity-100" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10 inline-flex items-center gap-2", children }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "pointer-events-none absolute inset-0", children: buttonRipples.map((ripple) => /* @__PURE__ */ jsxRuntimeExports.jsx(
             "span",
@@ -141,7 +141,7 @@ function BrandLogo({
 }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: "/logo-full.svg", alt, className });
 }
-const ROUTE_DATA_URL = "/routes/public-transport-routes.geojson";
+const ROUTE_DATA_URL$1 = "/routes/public-transport-routes.geojson";
 const ROUTE_COLORS = ["#6d28d9", "#b45309", "#d59f0f", "#2563eb", "#0f766e"];
 function featureColor(feature) {
   const ref = feature?.properties?.ref;
@@ -181,7 +181,7 @@ function RouteGeoJsonMap() {
       try {
         const [L, response] = await Promise.all([import("../_libs/leaflet.mjs").then(function(n) {
           return n.l;
-        }), fetch(ROUTE_DATA_URL)]);
+        }), fetch(ROUTE_DATA_URL$1)]);
         if (!mounted || !mapRef.current) return;
         if (!response.ok) {
           setLoadState("error");
@@ -253,341 +253,291 @@ function RouteGeoJsonMap() {
     loadState !== "ready" ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-20 flex items-center justify-center bg-transparent text-sm font-medium text-slate-500", children: loadState === "loading" ? "Loading route map" : "Route map unavailable" }) : null
   ] });
 }
-const stops = [
-  { name: "Gongabu Bus Park", x: 178, y: 126 },
-  { name: "Balaju", x: 230, y: 188 },
-  { name: "Sorhakhutte", x: 314, y: 234 },
-  { name: "Lainchaur", x: 392, y: 284 },
-  { name: "Putalisadak", x: 486, y: 334 },
-  { name: "New Baneshwor", x: 570, y: 404 },
-  { name: "Koteshwor", x: 662, y: 458 },
-  { name: "Suryabinayak", x: 770, y: 532 }
-];
+const ROUTE_DATA_URL = "/routes/public-transport-routes.geojson";
 const storySteps = [
   {
     label: "01",
     title: "Start Your Journey",
-    description: "Your trip begins at Gongabu Bus Park."
+    description: "The route comes from the same network data that powers the planner."
   },
   {
     label: "02",
     title: "Route Discovery",
-    description: "Yugo identifies the best route."
+    description: "Yugo picks one real route and frames it against the map."
   },
   {
     label: "03",
     title: "Live Tracking",
-    description: "Follow your bus in real time."
+    description: "The bus marker moves along the selected line as you scroll."
   },
   {
     label: "04",
     title: "Approaching Destination",
-    description: "Receive accurate ETA updates."
+    description: "ETA and distance shift as the trip advances."
   },
   {
     label: "05",
     title: "Arrived",
-    description: "Reach your destination with confidence."
+    description: "The trip closes cleanly when the route completes."
   }
 ];
-const particles = [
-  { x: 132, y: 112, d: 0 },
-  { x: 740, y: 118, d: 0.4 },
-  { x: 525, y: 165, d: 0.9 },
-  { x: 284, y: 512, d: 1.2 },
-  { x: 832, y: 382, d: 1.6 },
-  { x: 106, y: 418, d: 2.1 },
-  { x: 638, y: 562, d: 2.4 }
-];
-function routePathFromStops(items) {
-  return items.reduce((path, stop, index) => {
-    if (index === 0) return `M ${stop.x} ${stop.y}`;
-    const previous = items[index - 1];
-    const midX = (previous.x + stop.x) / 2;
-    return `${path} C ${midX} ${previous.y}, ${midX} ${stop.y}, ${stop.x} ${stop.y}`;
-  }, "");
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
 }
 function cumulativeRanges(items) {
-  const distances = items.reduce((acc, stop, index) => {
+  const distances = items.reduce((acc, point, index) => {
     if (index === 0) return [0];
     const previous = items[index - 1];
-    const distance = Math.hypot(stop.x - previous.x, stop.y - previous.y);
+    const distance = Math.hypot(point[0] - previous[0], point[1] - previous[1]);
     acc.push(acc[index - 1] + distance);
     return acc;
   }, []);
   const total = distances[distances.length - 1] || 1;
   return distances.map((distance) => distance / total);
 }
-function TransitNetwork() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("g", { opacity: "0.36", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx(
-      "path",
-      {
-        d: "M 68 156 C 210 104, 338 156, 464 112 S 712 96, 838 168",
-        fill: "none",
-        stroke: "#94A3B8",
-        strokeWidth: "1"
-      }
-    ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(
-      "path",
-      {
-        d: "M 84 484 C 226 410, 310 430, 442 386 S 690 306, 824 244",
-        fill: "none",
-        stroke: "#94A3B8",
-        strokeWidth: "1"
-      }
-    ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(
-      "path",
-      {
-        d: "M 138 72 C 192 260, 188 404, 278 578",
-        fill: "none",
-        stroke: "#475569",
-        strokeWidth: "1"
-      }
-    ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(
-      "path",
-      {
-        d: "M 424 66 C 386 220, 438 360, 404 570",
-        fill: "none",
-        stroke: "#475569",
-        strokeWidth: "1"
-      }
-    ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(
-      "path",
-      {
-        d: "M 728 60 C 636 198, 722 372, 662 590",
-        fill: "none",
-        stroke: "#475569",
-        strokeWidth: "1"
-      }
-    ),
-    [
-      [120, 184],
-      [244, 124],
-      [374, 166],
-      [516, 144],
-      [682, 156],
-      [786, 244],
-      [162, 462],
-      [344, 428],
-      [520, 388],
-      [732, 322]
-    ].map(([x, y]) => /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: x, cy: y, r: "3", fill: "#64748B" }, `${x}-${y}`))
-  ] });
+function interpolateRoutePoint(coordinates, progress) {
+  if (!coordinates.length) return [0, 0];
+  if (coordinates.length === 1) return coordinates[0];
+  const ranges = cumulativeRanges(coordinates);
+  const target = clamp(progress, 0, 1);
+  let index = 0;
+  while (index < ranges.length - 1 && target > ranges[index + 1]) index += 1;
+  const start = coordinates[index];
+  const end = coordinates[Math.min(index + 1, coordinates.length - 1)];
+  const startRange = ranges[index];
+  const endRange = ranges[Math.min(index + 1, ranges.length - 1)] || 1;
+  const segmentProgress = endRange === startRange ? 0 : (target - startRange) / (endRange - startRange);
+  return [
+    start[0] + (end[0] - start[0]) * segmentProgress,
+    start[1] + (end[1] - start[1]) * segmentProgress
+  ];
 }
-function StopNode({ stop, active }) {
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("g", { children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx(
-      motion.circle,
-      {
-        cx: stop.x,
-        cy: stop.y,
-        r: active ? 15 : 9,
-        fill: active ? "rgba(124,58,237,0.28)" : "rgba(148,163,184,0.16)",
-        animate: active ? { scale: [1, 1.3, 1], opacity: [0.8, 0.35, 0.8] } : void 0,
-        transition: { duration: 2.2, repeat: Infinity, ease: "easeInOut" },
-        style: { transformOrigin: `${stop.x}px ${stop.y}px` }
+function selectRoute(routeData) {
+  const lineFeatures = routeData.features.filter((feature) => {
+    return feature.geometry?.type === "LineString" && feature.geometry.coordinates.length > 1;
+  });
+  if (!lineFeatures.length) return null;
+  const selected = lineFeatures.reduce(
+    (best, current) => current.geometry.coordinates.length > best.geometry.coordinates.length ? current : best
+  );
+  return {
+    name: selected.properties?.name ?? "Selected route",
+    coordinates: selected.geometry.coordinates
+  };
+}
+function useSelectedRoute() {
+  const [route, setRoute] = reactExports.useState(null);
+  reactExports.useEffect(() => {
+    let mounted = true;
+    async function loadRoute() {
+      try {
+        const response = await fetch(ROUTE_DATA_URL);
+        if (!response.ok) return;
+        const data = await response.json();
+        const selected = selectRoute(data);
+        if (mounted) setRoute(selected);
+      } catch (error) {
+        console.error("Route story failed to load", error);
       }
-    ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(
-      "circle",
-      {
-        cx: stop.x,
-        cy: stop.y,
-        r: "5.5",
-        fill: active ? "#A78BFA" : "#CBD5E1",
-        stroke: "#0B1020",
-        strokeWidth: "2"
+    }
+    void loadRoute();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+  return route;
+}
+function createBusIcon(L) {
+  return L.divIcon({
+    className: "",
+    iconAnchor: [18, 18],
+    iconSize: [36, 36],
+    html: `
+      <div style="
+        width:36px;
+        height:36px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        border-radius:9999px;
+        background:rgba(124,58,237,0.16);
+        box-shadow:0 0 0 10px rgba(124,58,237,0.06);
+      ">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="5" width="20" height="16" rx="4" fill="#7C3AED" stroke="#F5F3FF" stroke-width="1.6"/>
+          <rect x="7" y="8" width="14" height="6" rx="1.5" fill="white" opacity="0.9"/>
+          <circle cx="9" cy="21" r="2" fill="#111827"/>
+          <circle cx="19" cy="21" r="2" fill="#111827"/>
+        </svg>
+      </div>
+    `
+  });
+}
+function RouteStoryMap({
+  route,
+  progress
+}) {
+  const mapRef = reactExports.useRef(null);
+  const mapInstanceRef = reactExports.useRef(null);
+  const routeLineRef = reactExports.useRef(null);
+  const routePathRef = reactExports.useRef(null);
+  const busMarkerRef = reactExports.useRef(null);
+  const [ready, setReady] = reactExports.useState(false);
+  reactExports.useEffect(() => {
+    if (!mapRef.current) return;
+    let mounted = true;
+    let resizeObserver;
+    async function setupMap() {
+      const L = await import("../_libs/leaflet.mjs").then(function(n) {
+        return n.l;
+      });
+      if (!mounted || !mapRef.current) return;
+      const map = L.map(mapRef.current, {
+        attributionControl: true,
+        boxZoom: false,
+        doubleClickZoom: false,
+        dragging: false,
+        inertia: false,
+        keyboard: false,
+        scrollWheelZoom: false,
+        touchZoom: false,
+        zoom: 12,
+        zoomControl: false
+      });
+      mapInstanceRef.current = map;
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap",
+        keepBuffer: 6,
+        maxZoom: 19,
+        updateWhenIdle: true,
+        updateWhenZooming: false
+      }).addTo(map);
+      const latLngs = route.coordinates.map(([lng, lat]) => [lat, lng]);
+      const line = L.polyline(latLngs, {
+        className: "yugo-story-route",
+        color: "#7C3AED",
+        lineCap: "round",
+        lineJoin: "round",
+        opacity: 0.95,
+        weight: 6
+      });
+      routeLineRef.current = line.addTo(map);
+      map.fitBounds(line.getBounds(), { padding: [24, 24], maxZoom: 18 });
+      busMarkerRef.current = L.marker(latLngs[0], {
+        icon: createBusIcon(L),
+        keyboard: false,
+        interactive: false
+      }).addTo(map);
+      window.setTimeout(() => map.invalidateSize({ debounceMoveend: true }), 0);
+      resizeObserver = new ResizeObserver(() => {
+        map.invalidateSize({ debounceMoveend: true });
+      });
+      resizeObserver.observe(mapRef.current);
+      const path = mapRef.current.querySelector("path.yugo-story-route");
+      if (path) {
+        routePathRef.current = path;
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = `${length} ${length}`;
+        path.style.strokeDashoffset = `${length}`;
       }
-    ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("text", { x: stop.x + 12, y: stop.y - 10, fill: "#E2E8F0", fontSize: "12", fontWeight: "600", children: stop.name })
+      setReady(true);
+    }
+    void setupMap();
+    return () => {
+      mounted = false;
+      resizeObserver?.disconnect();
+      mapInstanceRef.current?.remove();
+      mapInstanceRef.current = null;
+      routeLineRef.current = null;
+      routePathRef.current = null;
+      busMarkerRef.current = null;
+    };
+  }, [route]);
+  const syncProgress = (value) => {
+    if (!routePathRef.current || !busMarkerRef.current) return;
+    const drawProgress = clamp((value - 0.12) / 0.8, 0, 1);
+    const busProgress = clamp((value - 0.26) / 0.68, 0, 1);
+    const path = routePathRef.current;
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = `${length} ${length}`;
+    path.style.strokeDashoffset = `${length * (1 - drawProgress)}`;
+    const [lng, lat] = interpolateRoutePoint(route.coordinates, busProgress);
+    busMarkerRef.current.setLatLng([lat, lng]);
+    busMarkerRef.current.setOpacity(busProgress > 0.02 ? 1 : 0);
+  };
+  useMotionValueEvent(progress, "change", (value) => {
+    syncProgress(value);
+  });
+  reactExports.useEffect(() => {
+    syncProgress(progress.get());
+  }, [progress, ready]);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-[82vh] overflow-hidden rounded-4xl border border-border bg-[#f4f0ea] shadow-sm", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: mapRef, className: "absolute inset-0", "aria-label": "Kathmandu Valley route map" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.08),rgba(249,248,247,0.02)_32%,rgba(249,248,247,0.1))]" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pointer-events-none absolute inset-x-5 top-5 z-20 flex items-center justify-between gap-4 rounded-2xl border border-border bg-white/82 px-4 py-3 text-slate-900 shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] uppercase tracking-[0.22em] text-slate-500", children: "Live route" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "truncate text-sm font-semibold", children: route.name })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 rounded-full bg-emerald-400/12 px-3 py-1.5 text-xs font-semibold text-emerald-700", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Radio, { className: "h-3.5 w-3.5" }),
+        "Live"
+      ] })
+    ] }),
+    !ready ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-10 flex items-center justify-center text-sm font-medium text-slate-500", children: "Loading route story" }) : null
   ] });
 }
 function TransitMapStory() {
   const sectionRef = reactExports.useRef(null);
+  const route = useSelectedRoute();
   const reduceMotion = useReducedMotion();
-  const routePath = reactExports.useMemo(() => routePathFromStops(stops), []);
-  const routeRanges = reactExports.useMemo(() => cumulativeRanges(stops), []);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"]
   });
   const routeDraw = useTransform(scrollYProgress, [0.12, 0.42, 0.92], [0, 0.42, 1]);
   const busTravel = useTransform(scrollYProgress, [0.34, 0.72, 0.95], [0, 0.72, 1]);
-  const busOpacity = useTransform(scrollYProgress, [0.28, 0.36], [0, 1]);
+  useTransform(scrollYProgress, [0.28, 0.36], [0, 1]);
   const infoOpacity = useTransform(scrollYProgress, [0.66, 0.74], [0, 1]);
   const arrivedOpacity = useTransform(scrollYProgress, [0.88, 0.96], [0, 1]);
-  const routeAheadOpacity = useTransform(scrollYProgress, [0.12, 0.42], [0, 0.35]);
-  const routeGlowOpacity = useTransform(scrollYProgress, [0.86, 0.96], [0.55, 1]);
+  useTransform(scrollYProgress, [0.12, 0.42], [0, 0.35]);
+  useTransform(scrollYProgress, [0.86, 0.96], [0.55, 1]);
   const infoY = useTransform(infoOpacity, [0, 1], [24, 0]);
   const arrivedScale = useTransform(arrivedOpacity, [0, 1], [0.96, 1]);
-  const busX = useSpring(useTransform(busTravel, routeRanges, stops.map((stop) => stop.x)), {
+  useSpring(useTransform(busTravel, [0, 1], [0.96, 1]), {
     stiffness: 90,
     damping: 24,
     mass: 0.35
   });
-  const busY = useSpring(useTransform(busTravel, routeRanges, stops.map((stop) => stop.y)), {
-    stiffness: 90,
-    damping: 24,
-    mass: 0.35
-  });
-  const cameraX = useSpring(
-    useTransform(scrollYProgress, [0, 0.24, 0.5, 0.74, 1], [64, 28, -42, -116, -186]),
-    { stiffness: 70, damping: 24, mass: 0.5 }
-  );
-  const cameraY = useSpring(
-    useTransform(scrollYProgress, [0, 0.24, 0.5, 0.74, 1], [44, 22, -18, -68, -112]),
-    { stiffness: 70, damping: 24, mass: 0.5 }
-  );
-  const cameraScale = useSpring(
-    useTransform(scrollYProgress, [0, 0.24, 0.5, 0.74, 1], [1.14, 1.08, 1.03, 1.05, 1.12]),
-    { stiffness: 70, damping: 24, mass: 0.5 }
-  );
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { ref: sectionRef, className: "relative border-b border-border bg-[#070B1A]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-start gap-10 px-6 md:px-12 lg:grid-cols-[0.78fr_1.22fr]", children: [
+  if (!route) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x px-6 py-20 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium text-slate-500", children: "Loading route story" }) }) });
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { ref: sectionRef, className: "border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-start gap-10 px-6 md:px-12 lg:grid-cols-[0.78fr_1.22fr]", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10", children: storySteps.map((step) => /* @__PURE__ */ jsxRuntimeExports.jsx("article", { className: "flex min-h-screen items-center py-24", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-md", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold uppercase tracking-[0.28em] text-violet-300", children: step.label }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-5 font-display text-5xl font-bold text-white md:text-6xl", children: step.title }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 text-lg leading-8 text-slate-300", children: step.description })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold uppercase tracking-[0.28em] text-primary", children: step.label }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-5 font-display text-5xl font-bold text-slate-950 md:text-6xl", children: step.title }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 text-lg leading-8 text-slate-600", children: step.description })
     ] }) }, step.title)) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-0 hidden h-screen items-center lg:flex", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-[82vh] w-full overflow-hidden rounded-[2rem] border border-white/10 bg-[#080D22] shadow-[0_40px_100px_-46px_rgba(0,0,0,0.85)]", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(124,58,237,0.26),transparent_34%),radial-gradient(circle_at_78%_78%,rgba(20,184,166,0.16),transparent_36%)]" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute inset-x-8 top-8 z-10 flex items-center justify-between rounded-2xl border border-white/10 bg-white/8 px-5 py-4 text-white shadow-2xl backdrop-blur-xl", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs uppercase tracking-[0.22em] text-slate-400", children: "Live route" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-sm font-semibold", children: "Gongabu Bus Park to Suryabinayak" })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 rounded-full bg-emerald-400/12 px-3 py-1.5 text-xs font-semibold text-emerald-300", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Radio, { className: "h-3.5 w-3.5" }),
-          "Live"
-        ] })
-      ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-24 hidden h-screen items-center lg:flex", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, progress: scrollYProgress }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         motion.div,
         {
-          className: "absolute inset-0",
-          style: {
-            x: reduceMotion ? 0 : cameraX,
-            y: reduceMotion ? 0 : cameraY,
-            scale: reduceMotion ? 1 : cameraScale
-          },
-          children: /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { viewBox: "0 0 900 620", className: "h-full w-full", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("defs", { children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("filter", { id: "route-glow", x: "-35%", y: "-35%", width: "170%", height: "170%", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("feGaussianBlur", { stdDeviation: "7", result: "blur" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("feMerge", { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("feMergeNode", { in: "blur" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("feMergeNode", { in: "SourceGraphic" })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("linearGradient", { id: "route-gradient", x1: "0", y1: "0", x2: "1", y2: "1", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("stop", { stopColor: "#A78BFA" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("stop", { offset: "0.5", stopColor: "#7C3AED" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("stop", { offset: "1", stopColor: "#14B8A6" })
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { width: "900", height: "620", fill: "transparent" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(TransitNetwork, {}),
-            particles.map((particle) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-              motion.circle,
-              {
-                cx: particle.x,
-                cy: particle.y,
-                r: "2",
-                fill: "#C4B5FD",
-                initial: { opacity: 0.18, y: 0 },
-                animate: { opacity: [0.16, 0.72, 0.16], y: [-8, 8, -8] },
-                transition: {
-                  duration: 4.8,
-                  delay: particle.d,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }
-              },
-              `${particle.x}-${particle.y}`
-            )),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              motion.path,
-              {
-                d: routePath,
-                fill: "none",
-                stroke: "#4338CA",
-                strokeWidth: "9",
-                strokeLinecap: "round",
-                strokeLinejoin: "round",
-                opacity: routeAheadOpacity
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              motion.path,
-              {
-                d: routePath,
-                fill: "none",
-                stroke: "url(#route-gradient)",
-                strokeWidth: "10",
-                strokeLinecap: "round",
-                strokeLinejoin: "round",
-                pathLength: routeDraw,
-                opacity: routeGlowOpacity,
-                filter: "url(#route-glow)"
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              motion.path,
-              {
-                d: routePath,
-                fill: "none",
-                stroke: "#EDE9FE",
-                strokeWidth: "3",
-                strokeLinecap: "round",
-                strokeLinejoin: "round",
-                pathLength: routeDraw,
-                opacity: "0.78"
-              }
-            ),
-            stops.map((stop, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-              StopNode,
-              {
-                stop,
-                active: index === 0 || index === stops.length - 1
-              },
-              stop.name
-            )),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs(motion.g, { style: { x: busX, y: busY, opacity: busOpacity }, children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { r: "18", fill: "rgba(124,58,237,0.24)" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { r: "12", fill: "#7C3AED", stroke: "#EDE9FE", strokeWidth: "2" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "path",
-                {
-                  d: "M -5 -5 H 5 C 7 -5 8 -3 8 -1 V 6 H 5 V 9 H 2 V 6 H -2 V 9 H -5 V 6 H -8 V -1 C -8 -3 -7 -5 -5 -5 Z",
-                  fill: "white"
-                }
-              )
-            ] })
-          ] })
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        motion.div,
-        {
-          className: "absolute right-8 bottom-8 grid w-72 gap-3",
+          className: "pointer-events-none absolute right-8 bottom-8 grid w-72 gap-3",
           style: { opacity: infoOpacity, y: infoY },
           children: [
             { icon: Timer, label: "ETA", value: "8 minutes" },
             { icon: Navigation, label: "Distance Remaining", value: "3.2 km" },
-            { icon: Route, label: "Current Stop", value: "Koteshwor" }
+            { icon: Route, label: "Current Route", value: route.name }
           ].map((item) => /* @__PURE__ */ jsxRuntimeExports.jsx(
             "div",
             {
-              className: "rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-white shadow-2xl backdrop-blur-xl",
+              className: "rounded-2xl border border-border bg-white/85 px-4 py-3 text-slate-900 shadow-[0_14px_34px_-24px_rgba(15,23,42,0.32)] backdrop-blur-xl",
               children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(item.icon, { className: "h-4 w-4 text-violet-200" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(item.icon, { className: "h-4 w-4 text-primary" }),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] uppercase tracking-[0.18em] text-slate-400", children: item.label }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 text-sm font-semibold", children: item.value })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] uppercase tracking-[0.18em] text-slate-500", children: item.label }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 text-sm font-semibold text-slate-900", children: item.value })
                 ] })
               ] })
             },
@@ -598,23 +548,57 @@ function TransitMapStory() {
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         motion.div,
         {
-          className: "absolute left-8 bottom-8 rounded-2xl border border-emerald-300/20 bg-emerald-300/12 px-5 py-4 text-emerald-100 shadow-2xl backdrop-blur-xl",
-          style: { opacity: arrivedOpacity, scale: arrivedScale },
+          className: "pointer-events-none absolute left-8 bottom-8 rounded-2xl border border-emerald-300/30 bg-emerald-300/12 px-5 py-4 text-emerald-950 shadow-[0_14px_34px_-24px_rgba(15,23,42,0.25)] backdrop-blur-xl",
+          style: { opacity: arrivedOpacity, scale: reduceMotion ? 1 : arrivedScale },
           children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "flex h-9 w-9 items-center justify-center rounded-full bg-emerald-300 text-[#07111f]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-5 w-5" }) }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold", children: "Arrived Successfully" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-emerald-100/70", children: "Suryabinayak reached" })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-emerald-900/70", children: "Route reached" })
             ] })
           ] })
         }
       )
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "lg:hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-3xl border border-white/10 bg-[#080D22] p-5 text-white shadow-xl", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold", children: "Gongabu Bus Park to Suryabinayak" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 h-2 overflow-hidden rounded-full bg-white/10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { className: "h-full rounded-full bg-violet-500", style: { scaleX: routeDraw } }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-sm text-slate-300", children: "Live tracking, ETA updates, and arrival confirmation are shown as the route progresses." })
-    ] }) })
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "lg:hidden", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, progress: scrollYProgress }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 space-y-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { className: "h-2 overflow-hidden rounded-full bg-muted", children: /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { className: "h-full rounded-full bg-primary", style: { scaleX: routeDraw } }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-slate-600", children: "Live tracking, ETA updates, and arrival confirmation are shown on the same route map." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        motion.div,
+        {
+          className: "mt-6 rounded-2xl border border-emerald-300/30 bg-emerald-300/12 px-5 py-4 text-emerald-950 shadow-sm",
+          style: { opacity: arrivedOpacity, scale: reduceMotion ? 1 : arrivedScale },
+          children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "flex h-9 w-9 items-center justify-center rounded-full bg-emerald-300 text-[#07111f]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-5 w-5" }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold", children: "Arrived Successfully" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-emerald-900/70", children: "Route reached" })
+            ] })
+          ] })
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { className: "mt-4 grid gap-3", style: { opacity: infoOpacity, y: infoY }, children: [
+        { icon: Timer, label: "ETA", value: "8 minutes" },
+        { icon: Navigation, label: "Distance Remaining", value: "3.2 km" },
+        { icon: Route, label: "Current Route", value: route.name }
+      ].map((item) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "div",
+        {
+          className: "rounded-2xl border border-border bg-surface px-4 py-3 text-slate-900 shadow-sm",
+          children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(item.icon, { className: "h-4 w-4 text-primary" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] uppercase tracking-[0.18em] text-slate-500", children: item.label }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 text-sm font-semibold text-slate-900", children: item.value })
+            ] })
+          ] })
+        },
+        item.label
+      )) })
+    ] })
   ] }) });
 }
 function useReveal() {
@@ -676,7 +660,7 @@ function PhoneStackShowcase({ variant = "trio" }) {
               alt: "Yugo home screen",
               width: 540,
               height: 1100,
-              className: "z-20 w-[43%] max-w-92 -translate-x-5 rotate-[2deg] drop-shadow-[0_34px_58px_rgba(15,15,15,0.19)]"
+              className: "z-20 w-[43%] max-w-92 -translate-x-5 rotate-2 drop-shadow-[0_34px_58px_rgba(15,15,15,0.19)]"
             }
           )
         ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute inset-x-0 top-[6%] bottom-0", children: [
@@ -707,7 +691,7 @@ function PhoneStackShowcase({ variant = "trio" }) {
               alt: "Yugo route planner screen",
               width: 480,
               height: 960,
-              className: "absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
+              className: "absolute right-[12%] top-[20%] hidden w-[35%] rotate-18 opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
             }
           )
         ] })
@@ -1063,7 +1047,7 @@ function SiteHeader() {
                 activeProps: {
                   className: "text-slate-950 after:scale-x-100 after:opacity-100"
                 },
-                className: "relative text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 focus-visible:text-slate-950 focus-visible:outline-none after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:opacity-0 after:transition-all after:duration-200 hover:after:scale-x-100 hover:after:opacity-70 focus-visible:after:scale-x-100 focus-visible:after:opacity-100",
+                className: "relative text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 focus-visible:text-slate-950 focus-visible:outline-none after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:opacity-0 after:transition-all after:duration-200 hover:after:scale-x-100 hover:after:opacity-70 focus-visible:after:scale-x-100 focus-visible:after:opacity-100",
                 children: link.label
               },
               link.href
@@ -1072,7 +1056,7 @@ function SiteHeader() {
               RippleButton,
               {
                 rippleColor: "rgba(255,255,255,0.32)",
-                className: "min-w-[188px] bg-primary text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.7)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.82)]",
+                className: "min-w-47 bg-primary text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.7)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.82)]",
                 children: [
                   "Download App ",
                   /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })

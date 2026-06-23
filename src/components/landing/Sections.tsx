@@ -86,7 +86,7 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
             alt="Yugo home screen"
             width={540}
             height={1100}
-            className="z-20 w-[43%] max-w-92 -translate-x-5 rotate-[2deg] drop-shadow-[0_34px_58px_rgba(15,15,15,0.19)]"
+            className="z-20 w-[43%] max-w-92 -translate-x-5 rotate-2 drop-shadow-[0_34px_58px_rgba(15,15,15,0.19)]"
           />
         </div>
       ) : (
@@ -112,7 +112,7 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
           alt="Yugo route planner screen"
           width={480}
           height={960}
-          className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
+          className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-18 opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
         />
         </div>
       )}

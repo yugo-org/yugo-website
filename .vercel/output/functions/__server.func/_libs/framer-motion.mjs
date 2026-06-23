@@ -1742,6 +1742,9 @@ const featureBundle = {
   ...layout
 };
 const motion = /* @__PURE__ */ createMotionProxy(featureBundle, createDomVisualElement);
+function useMotionValueEvent(value, event, callback) {
+  reactExports.useInsertionEffect(() => value.on(event, callback), [value, event, callback]);
+}
 function canUseNativeTimeline(target) {
   if (typeof window === "undefined")
     return false;
@@ -2376,6 +2379,7 @@ export {
   useScroll as a,
   useTransform as b,
   useSpring as c,
+  useMotionValueEvent as d,
   motion as m,
   useReducedMotion as u
 };
