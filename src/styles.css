@@ -46,18 +46,18 @@
 }
 
 :root {
-  --background: #F7F4FB;
-  --foreground: #1F1633;
-  --surface: #FCFBFE;
-  --surface-dark: #E7E1F2;
-  --ink: #1F1633;
-  --primary: #6D4AFF;
+  --background: #F9F8F7;
+  --foreground: #0F0F0F;
+  --surface: #F9F8F7;
+  --surface-dark: #EAE4DB;
+  --ink: #0F0F0F;
+  --primary: #5B21B6;
   --primary-foreground: #FFFFFF;
-  --accent: #0F766E;
-  --accent-foreground: #FFFFFF;
-  --muted: #EEE8F7;
-  --muted-foreground: #5B556A;
-  --border: #DDD5EA;
+  --accent: #F5C518;
+  --accent-foreground: #0F0F0F;
+  --muted: #EEE9E0;
+  --muted-foreground: #605856;
+  --border: #DDD6CA;
   --success: #0F766E;
 }
 
@@ -144,10 +144,10 @@
   font-size: 0.95rem;
   letter-spacing: 0;
   transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 10px 24px -18px rgba(109, 74, 255, 0.42);
+  box-shadow: 0 10px 24px -18px rgba(91, 33, 182, 0.42);
   &:hover {
-    background: #5b35f2;
-    box-shadow: 0 16px 28px -18px rgba(109, 74, 255, 0.5);
+    background: #4c1d95;
+    box-shadow: 0 16px 28px -18px rgba(91, 33, 182, 0.5);
   }
 }
 
@@ -156,7 +156,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: white;
+  background: var(--color-surface);
   color: var(--color-foreground);
   padding: 0.875rem 1.35rem;
   border-radius: 0.875rem;

@@ -17,13 +17,13 @@ import {
 /* ------------------------------------------------------------------ *
  * Palette — matches the landing page (light / blue / teal)
  * ------------------------------------------------------------------ */
-const BG = "#F5F2FA";
-const SCREEN = "#FFFFFF";
-const PRIMARY = "#6D4AFF";
+const BG = "#F9F8F7";
+const SCREEN = "#FDFCFB";
+const PRIMARY = "#5B21B6";
 const SECONDARY = "#0F766E";
-const AMBER = "#F59E0B";
-const TRACK = "#D8CCE9";
-const MUTED = "#5B556A";
+const AMBER = "#F5C518";
+const TRACK = "#DDD6CA";
+const MUTED = "#605856";
 
 /* ================================================================== *
  * Phone screen mock UIs — styled like the real Yugo app
@@ -66,8 +66,8 @@ function ScreenRoute() {
             key={l.name}
             className="rounded-xl px-3 py-2.5"
             style={{
-              background: "#FFFFFF",
-              border: "1px solid #E2E8F0",
+              background: "#FBFAF8",
+              border: "1px solid #E5DDD3",
             }}
           >
             <div className="flex items-center justify-between">
@@ -114,7 +114,7 @@ function ScreenTap() {
           <div
             className="relative flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-full text-white"
             style={{
-              background: `radial-gradient(circle at 50% 35%, #9F8CFF 0%, ${PRIMARY} 60%, #5B35F2 100%)`,
+              background: `radial-gradient(circle at 50% 35%, #B7A7FF 0%, ${PRIMARY} 60%, #4C1D95 100%)`,
               boxShadow: `0 12px 32px -16px ${PRIMARY}`,
             }}
           >
@@ -139,7 +139,7 @@ function ScreenOffline() {
     <ScreenChrome title="Conductor">
       <div
         className="flex items-center gap-2 rounded-xl px-3 py-2"
-        style={{ background: `${AMBER}12`, border: `1px solid ${AMBER}44` }}
+        style={{ background: `${AMBER}16`, border: `1px solid ${AMBER}55` }}
       >
         <WifiOff className="h-4 w-4" style={{ color: AMBER }} />
         <span className="text-[11px] font-semibold" style={{ color: AMBER }}>
@@ -211,7 +211,7 @@ function ScreenGps() {
     <ScreenChrome title="Live tracking">
       <div
         className="relative h-[72%] overflow-hidden rounded-2xl"
-        style={{ background: "#F4F0FF", border: "1px solid #DDD5EA" }}
+        style={{ background: "#F6F2EA", border: "1px solid #DDD6CA" }}
       >
         <svg className="absolute inset-0 h-full w-full opacity-25">
           {Array.from({ length: 8 }).map((_, i) => (
@@ -221,7 +221,7 @@ function ScreenGps() {
               x2="100%"
               y1={`${i * 14}%`}
               y2={`${i * 14}%`}
-              stroke="#B3A7CB"
+              stroke="#C7BEB2"
               strokeWidth="0.5"
             />
           ))}
@@ -232,7 +232,7 @@ function ScreenGps() {
               y2="100%"
               x1={`${i * 20}%`}
               x2={`${i * 20}%`}
-              stroke="#B3A7CB"
+              stroke="#C7BEB2"
               strokeWidth="0.5"
             />
           ))}
@@ -377,9 +377,9 @@ function PhoneModel({ children, float }: { children: React.ReactNode; float?: bo
         maxWidth: "80vw",
         aspectRatio: "9 / 19.5",
         borderRadius: 44,
-        background: "linear-gradient(160deg, #FCFBFE 0%, #E7E1F2 100%)",
+        background: "linear-gradient(160deg, #FDFCFB 0%, #ECE4D8 100%)",
         padding: 12,
-        boxShadow: `0 0 0 1px #DDD5EA, 0 24px 48px -32px rgba(31,22,51,0.24)`,
+        boxShadow: `0 0 0 1px #DDD6CA, 0 24px 48px -32px rgba(15,15,15,0.22)`,
       }}
     >
       <div
@@ -389,14 +389,14 @@ function PhoneModel({ children, float }: { children: React.ReactNode; float?: bo
         {/* notch */}
         <div
           className="absolute left-1/2 top-0 z-20 h-5 w-28 -translate-x-1/2 rounded-b-2xl"
-          style={{ background: "#E7E1F2" }}
+          style={{ background: "#EAE4DB" }}
         />
         {children}
       </div>
       {/* side buttons */}
-      <span className="absolute -left-[2px] top-24 h-12 w-[3px] rounded-full bg-[#cfc6df]" />
-      <span className="absolute -left-[2px] top-40 h-16 w-[3px] rounded-full bg-[#cfc6df]" />
-      <span className="absolute -right-[2px] top-32 h-20 w-[3px] rounded-full bg-[#cfc6df]" />
+      <span className="absolute -left-[2px] top-24 h-12 w-[3px] rounded-full bg-[#d8d0c3]" />
+      <span className="absolute -left-[2px] top-40 h-16 w-[3px] rounded-full bg-[#d8d0c3]" />
+      <span className="absolute -right-[2px] top-32 h-20 w-[3px] rounded-full bg-[#d8d0c3]" />
     </motion.div>
   );
 }
@@ -475,7 +475,7 @@ function FeaturePanel({
         <div className="flex items-center gap-3">
           <div
             className="flex h-11 w-11 items-center justify-center rounded-xl"
-            style={{ background: "rgba(109,74,255,0.08)", border: "1px solid rgba(109,74,255,0.18)" }}
+            style={{ background: "rgba(91,33,182,0.08)", border: "1px solid rgba(91,33,182,0.18)" }}
           >
             <Icon className="h-5 w-5" style={{ color: PRIMARY }} strokeWidth={1.7} />
           </div>
@@ -505,14 +505,14 @@ function FeaturePanel({
           {panel.tagYellow ? (
             <span
               className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold"
-              style={{ background: "#EEE8F7", color: PRIMARY }}
+              style={{ background: "#F1E8FF", color: PRIMARY }}
             >
               {panel.tag}
             </span>
           ) : (
             <span
               className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold text-slate-700"
-              style={{ background: "#F4F0FF", border: "1px solid #DDD5EA" }}
+              style={{ background: "#F6F2EA", border: "1px solid #DDD6CA" }}
             >
               {panel.liveTag && (
                 <span className="relative flex h-2 w-2">
@@ -565,9 +565,9 @@ function ProgressRail({
                 width: 14,
                 height: 14,
                 transform: "translate(-50%, -50%)",
-                background: i === active ? PRIMARY : "#FFFFFF",
-                border: `2px solid ${i === active ? PRIMARY : "#B3A7CB"}`,
-                boxShadow: i === active ? `0 0 0 4px rgba(109,74,255,0.12)` : "none",
+                background: i === active ? PRIMARY : "#FDFCFB",
+                border: `2px solid ${i === active ? PRIMARY : "#C7BEB2"}`,
+                boxShadow: i === active ? `0 0 0 4px rgba(91,33,182,0.12)` : "none",
                 transition: "background .3s ease, border-color .3s ease, box-shadow .3s ease",
               }}
             />
@@ -603,7 +603,7 @@ export default function ScrollShowcase() {
   const phoneOpacity = useTransform(enterP, [0, 1], [0, 1]);
 
   return (
-    <section ref={sectionRef} className="relative w-full border-b border-[#ddd5ea]" style={{ background: BG }}>
+    <section ref={sectionRef} className="relative w-full border-b border-border" style={{ background: BG }}>
       <style>{`
         @keyframes ss-spin { to { transform: rotate(360deg); } }
         @keyframes ss-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }

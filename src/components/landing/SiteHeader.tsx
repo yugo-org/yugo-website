@@ -27,8 +27,8 @@ export function SiteHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         scrolled
-          ? "border-[#ddd5ea]/90 bg-[#fcfbfe]/92 shadow-sm backdrop-blur-md"
-          : "border-transparent bg-[#fcfbfe]/80 backdrop-blur-sm"
+          ? "border-border/90 bg-background/92 shadow-sm backdrop-blur-md"
+          : "border-transparent bg-background/80 backdrop-blur-sm"
       }`}
     >
       <div className="container-x flex h-18 items-center justify-between px-6 py-4 md:px-12">
@@ -51,12 +51,12 @@ export function SiteHeader() {
             </Link>
           ))}
             <a href="#download">
-              <RippleButton
-                rippleColor="rgba(255,255,255,0.32)"
-                className="min-w-[188px] bg-primary text-white shadow-[0_16px_34px_-20px_rgba(109,74,255,0.7)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_20px_42px_-20px_rgba(109,74,255,0.82)]"
-              >
-                Download App <ArrowRight className="h-4 w-4" />
-              </RippleButton>
+          <RippleButton
+            rippleColor="rgba(255,255,255,0.32)"
+            className="min-w-[188px] bg-primary text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.7)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.82)]"
+          >
+            Download App <ArrowRight className="h-4 w-4" />
+          </RippleButton>
             </a>
         </nav>
 
@@ -70,7 +70,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-white p-6 md:hidden">
+        <div className="fixed inset-0 z-50 bg-background p-6 md:hidden">
           <div className="flex items-center justify-between">
             <BrandLogo className="h-8 w-auto" />
             <button

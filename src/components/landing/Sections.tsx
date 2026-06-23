@@ -66,7 +66,7 @@ function useCountUp(target: number, trigger: boolean, duration = 1400) {
 export function PhoneStackShowcase() {
   return (
     <div className="relative h-100 w-full max-w-190 sm:h-125 lg:h-140">
-      <div className="absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(109,74,255,0.14),transparent_72%)]" />
+      <div className="absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(91,33,182,0.14),transparent_72%)]" />
 
       <div className="absolute inset-x-0 top-[6%] bottom-0">
         <img
@@ -74,7 +74,7 @@ export function PhoneStackShowcase() {
           alt="Yugo tap to ride screen"
           width={480}
           height={960}
-          className="absolute left-[12%] top-[20%] hidden w-[35%] rotate-[-18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
+          className="absolute left-[12%] top-[20%] hidden w-[35%] rotate-[-18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
         />
 
         <img
@@ -82,7 +82,7 @@ export function PhoneStackShowcase() {
           alt="Yugo live tracking screen"
           width={580}
           height={1130}
-          className="absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(31,22,51,0.18)]"
+          className="absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
         />
 
         <img
@@ -90,7 +90,7 @@ export function PhoneStackShowcase() {
           alt="Yugo route planner screen"
           width={480}
           height={960}
-          className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
+          className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
         />
       </div>
     </div>
@@ -101,7 +101,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="border-b border-[#ddd5ea] bg-[#f7f4fb] pt-36 pb-24 md:pt-44 md:pb-28"
+      className="border-b border-border bg-background pt-36 pb-24 md:pt-44 md:pb-28"
     >
       <div className="container-x grid items-bottom gap-14 px-6 md:px-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
@@ -129,7 +129,7 @@ export function HeroSection() {
           >
             <RippleButton
               rippleColor="rgba(255,255,255,0.35)"
-              className="min-w-[220px] bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(109,74,255,0.72)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_20px_42px_-20px_rgba(109,74,255,0.86)]"
+              className="min-w-[220px] bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.72)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.86)]"
               onClick={() => {
                 window.location.hash = "download";
               }}
@@ -170,7 +170,7 @@ export function HeroSection() {
 
 export function HowItWorksPageHero() {
   return (
-    <section className="border-b border-[#ddd5ea] bg-[#f7f4fb] pt-32 pb-18 md:pt-40 md:pb-24">
+    <section className="border-b border-border bg-background pt-32 pb-18 md:pt-40 md:pb-24">
       <div className="container-x px-6 md:px-12">
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="mt-4 font-display text-4xl font-bold text-slate-950 md:text-6xl">
@@ -191,12 +191,12 @@ export function HowItWorksPageHero() {
 
 export function ProblemStripSection() {
   return (
-    <section className="border-b border-[#ddd5ea] bg-[#efebf7] py-14">
+    <section className="border-b border-border bg-[#f2ede6] py-14">
       <div className="container-x grid grid-cols-1 gap-10 px-6 md:grid-cols-3 md:gap-0 md:px-12">
         {featureStats.map((stat, index) => (
           <div
             key={stat.label}
-            className={`px-6 ${index > 0 ? "md:border-l md:border-[#d8d0e6]" : ""}`}
+            className={`px-6 ${index > 0 ? "md:border-l md:border-border" : ""}`}
           >
             <div className="font-display text-4xl font-bold text-slate-950 md:text-5xl">
               {stat.num}
@@ -212,7 +212,7 @@ export function ProblemStripSection() {
 
 export function HowItWorksSection() {
   return (
-    <section id="how" className="section-pad border-b border-[#ddd5ea] bg-[#fcfbfe]">
+    <section id="how" className="section-pad border-b border-border bg-surface">
       <div className="container-x">
         <div data-reveal className="reveal max-w-3xl">
           <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
@@ -225,7 +225,7 @@ export function HowItWorksSection() {
             <div
               key={step.n}
               data-reveal
-              className="reveal rounded-2xl border border-[#ddd5ea] bg-[#f5f2fa] p-8"
+              className="reveal rounded-2xl border border-border bg-[#f4f0ea] p-8"
               style={{ transitionDelay: `${index * 90}ms` }}
             >
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 font-mono text-lg font-semibold text-primary">
@@ -243,7 +243,7 @@ export function HowItWorksSection() {
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="section-pad border-b border-[#ddd5ea] bg-[#f5f2fa]">
+    <section id="features" className="section-pad border-b border-border bg-[#f4f0ea]">
       <div className="container-x">
         <div data-reveal className="reveal max-w-3xl">
           <p className="overline">The product</p>
@@ -261,7 +261,7 @@ export function FeaturesSection() {
             <div
               key={feature.title}
               data-reveal
-              className="reveal rounded-2xl border border-[#ddd5ea] bg-[#fcfbfe] p-7 shadow-sm"
+              className="reveal rounded-2xl border border-border bg-surface p-7 shadow-sm"
               style={{ transitionDelay: `${index * 60}ms` }}
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -279,10 +279,10 @@ export function FeaturesSection() {
 
 export function JourneySpotlightSection() {
   return (
-    <section className="section-pad border-b border-[#ddd5ea] bg-[#fcfbfe]">
+    <section className="section-pad border-b border-border bg-background">
       <div className="container-x grid items-center gap-16 lg:grid-cols-2">
         <div data-reveal className="reveal order-2 lg:order-1">
-          <div className="relative overflow-hidden rounded-3xl border border-[#ddd5ea] bg-[#f5f2fa] shadow-sm">
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-[#f4f0ea] shadow-sm">
             <img
               src={valleyMap}
               alt="Stylized map of Kathmandu Valley bus routes"
@@ -327,7 +327,7 @@ export function JourneySpotlightSection() {
 
 export function OperatorsSection() {
   return (
-    <section id="operators" className="section-pad border-b border-[#ddd5ea] bg-[#f5f2fa]">
+    <section id="operators" className="section-pad border-b border-border bg-[#f4f0ea]">
       <div className="container-x grid items-center gap-16 lg:grid-cols-2">
         <div data-reveal className="reveal">
           <p className="overline">For operators</p>
@@ -352,7 +352,7 @@ export function OperatorsSection() {
         </div>
 
         <div data-reveal className="reveal">
-          <div className="overflow-hidden rounded-3xl border border-[#ddd5ea] bg-[#fcfbfe] shadow-sm">
+          <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-sm">
             <img
               src={adminDashboard}
               alt="Yugo admin dashboard with live fleet map and revenue charts"
@@ -386,7 +386,7 @@ export function TrustSection() {
   const sync = useCountUp(99, trigger);
 
   return (
-    <section ref={ref} className="section-pad border-b border-[#ddd5ea] bg-[#fcfbfe]">
+    <section ref={ref} className="section-pad border-b border-border bg-surface">
       <div className="container-x">
         <div data-reveal className="reveal max-w-3xl">
           <p className="overline">Engineering</p>
@@ -399,7 +399,7 @@ export function TrustSection() {
           {trustBadges.map((badge) => (
             <span
               key={badge}
-              className="rounded-full border border-[#ddd5ea] bg-[#f5f2fa] px-4 py-2 text-xs font-medium text-slate-700"
+              className="rounded-full border border-border bg-[#f4f0ea] px-4 py-2 text-xs font-medium text-slate-700"
             >
               {badge}
             </span>
@@ -407,14 +407,14 @@ export function TrustSection() {
         </div>
 
         <div className="mt-14 grid gap-8 sm:grid-cols-2">
-          <div data-reveal className="reveal rounded-3xl border border-[#ddd5ea] bg-[#f5f2fa] p-10">
+          <div data-reveal className="reveal rounded-3xl border border-border bg-[#f4f0ea] p-10">
             <div className="font-display text-5xl font-bold text-slate-950">
               {"<="} <span className="font-mono">{latency}</span>
               <span className="ml-1 text-2xl align-top">ms</span>
             </div>
             <div className="mt-4 text-slate-600">NFC tap end-to-end latency (p95)</div>
           </div>
-          <div data-reveal className="reveal rounded-3xl border border-accent/20 bg-accent/[0.08] p-10">
+          <div data-reveal className="reveal rounded-3xl border border-accent/20 bg-accent/[0.12] p-10">
             <div className="font-display text-5xl font-bold text-slate-950">
               {">="} <span className="font-mono">{sync}</span>
               <span className="ml-1 text-2xl align-top">%</span>
@@ -429,8 +429,8 @@ export function TrustSection() {
 
 export function SiteFooter() {
   return (
-    <footer id="download" className="bg-[#efebf7] px-6 pt-18 pb-10 text-slate-600 md:px-12">
-      <div className="container-x border-b border-[#ddd5ea] pb-16 text-center">
+    <footer id="download" className="bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12">
+      <div className="container-x border-b border-border pb-16 text-center">
         <h2 className="font-display text-4xl font-bold text-slate-950 md:text-6xl">
           Your city. Your ride.
         </h2>
@@ -444,7 +444,7 @@ export function SiteFooter() {
               <RippleButton
                 key={action.label}
                 rippleColor="rgba(255,255,255,0.35)"
-                className="min-w-[280px] bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(109,74,255,0.74)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_22px_44px_-20px_rgba(109,74,255,0.88)]"
+                className="min-w-[280px] bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(91,33,182,0.74)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_22px_44px_-20px_rgba(91,33,182,0.88)]"
                 onClick={() => {
                   window.location.href = action.href;
                 }}

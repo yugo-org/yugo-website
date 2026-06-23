@@ -62,7 +62,7 @@ const RippleButton = React.forwardRef(
         ref,
         ...props,
         children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "pointer-events-none absolute inset-0 bg-gradient-to-b from-white/16 to-transparent opacity-70 transition-opacity duration-200 group-hover:opacity-100" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "pointer-events-none absolute inset-0 bg-gradient-to-b from-white/12 to-transparent opacity-70 transition-opacity duration-200 group-hover:opacity-100" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10 inline-flex items-center gap-2", children }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "pointer-events-none absolute inset-0", children: buttonRipples.map((ripple) => /* @__PURE__ */ jsxRuntimeExports.jsx(
             "span",
@@ -179,13 +179,13 @@ const footerColumns = [
     links: ["Dashboard"]
   }
 ];
-const BG = "#F5F2FA";
-const SCREEN = "#FFFFFF";
-const PRIMARY = "#6D4AFF";
+const BG = "#F9F8F7";
+const SCREEN = "#FDFCFB";
+const PRIMARY = "#5B21B6";
 const SECONDARY = "#0F766E";
-const AMBER = "#F59E0B";
-const TRACK = "#D8CCE9";
-const MUTED = "#5B556A";
+const AMBER = "#F5C518";
+const TRACK = "#DDD6CA";
+const MUTED = "#605856";
 function ScreenChrome({ title, children }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute inset-0 flex flex-col", style: { background: SCREEN }, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between px-5 pt-6 pb-1 text-[10px] text-slate-500", children: [
@@ -219,8 +219,8 @@ function ScreenRoute() {
       {
         className: "rounded-xl px-3 py-2.5",
         style: {
-          background: "#FFFFFF",
-          border: "1px solid #E2E8F0"
+          background: "#FBFAF8",
+          border: "1px solid #E5DDD3"
         },
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
@@ -271,7 +271,7 @@ function ScreenTap() {
         {
           className: "relative flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-full text-white",
           style: {
-            background: `radial-gradient(circle at 50% 35%, #9F8CFF 0%, ${PRIMARY} 60%, #5B35F2 100%)`,
+            background: `radial-gradient(circle at 50% 35%, #B7A7FF 0%, ${PRIMARY} 60%, #4C1D95 100%)`,
             boxShadow: `0 12px 32px -16px ${PRIMARY}`
           },
           children: [
@@ -300,7 +300,7 @@ function ScreenOffline() {
       "div",
       {
         className: "flex items-center gap-2 rounded-xl px-3 py-2",
-        style: { background: `${AMBER}12`, border: `1px solid ${AMBER}44` },
+        style: { background: `${AMBER}16`, border: `1px solid ${AMBER}55` },
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(WifiOff, { className: "h-4 w-4", style: { color: AMBER } }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[11px] font-semibold", style: { color: AMBER }, children: "Offline mode active" })
@@ -373,7 +373,7 @@ function ScreenGps() {
       "div",
       {
         className: "relative h-[72%] overflow-hidden rounded-2xl",
-        style: { background: "#F4F0FF", border: "1px solid #DDD5EA" },
+        style: { background: "#F6F2EA", border: "1px solid #DDD6CA" },
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { className: "absolute inset-0 h-full w-full opacity-25", children: [
             Array.from({ length: 8 }).map((_, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -383,7 +383,7 @@ function ScreenGps() {
                 x2: "100%",
                 y1: `${i * 14}%`,
                 y2: `${i * 14}%`,
-                stroke: "#B3A7CB",
+                stroke: "#C7BEB2",
                 strokeWidth: "0.5"
               },
               `h${i}`
@@ -395,7 +395,7 @@ function ScreenGps() {
                 y2: "100%",
                 x1: `${i * 20}%`,
                 x2: `${i * 20}%`,
-                stroke: "#B3A7CB",
+                stroke: "#C7BEB2",
                 strokeWidth: "0.5"
               },
               `v${i}`
@@ -537,9 +537,9 @@ function PhoneModel({ children, float }) {
         maxWidth: "80vw",
         aspectRatio: "9 / 19.5",
         borderRadius: 44,
-        background: "linear-gradient(160deg, #FCFBFE 0%, #E7E1F2 100%)",
+        background: "linear-gradient(160deg, #FDFCFB 0%, #ECE4D8 100%)",
         padding: 12,
-        boxShadow: `0 0 0 1px #DDD5EA, 0 24px 48px -32px rgba(31,22,51,0.24)`
+        boxShadow: `0 0 0 1px #DDD6CA, 0 24px 48px -32px rgba(15,15,15,0.22)`
       },
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -552,16 +552,16 @@ function PhoneModel({ children, float }) {
                 "div",
                 {
                   className: "absolute left-1/2 top-0 z-20 h-5 w-28 -translate-x-1/2 rounded-b-2xl",
-                  style: { background: "#E7E1F2" }
+                  style: { background: "#EAE4DB" }
                 }
               ),
               children
             ]
           }
         ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute -left-[2px] top-24 h-12 w-[3px] rounded-full bg-[#cfc6df]" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute -left-[2px] top-40 h-16 w-[3px] rounded-full bg-[#cfc6df]" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute -right-[2px] top-32 h-20 w-[3px] rounded-full bg-[#cfc6df]" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute -left-[2px] top-24 h-12 w-[3px] rounded-full bg-[#d8d0c3]" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute -left-[2px] top-40 h-16 w-[3px] rounded-full bg-[#d8d0c3]" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute -right-[2px] top-32 h-20 w-[3px] rounded-full bg-[#d8d0c3]" })
       ]
     }
   );
@@ -623,7 +623,7 @@ function FeaturePanel({
               "div",
               {
                 className: "flex h-11 w-11 items-center justify-center rounded-xl",
-                style: { background: "rgba(109,74,255,0.08)", border: "1px solid rgba(109,74,255,0.18)" },
+                style: { background: "rgba(91,33,182,0.08)", border: "1px solid rgba(91,33,182,0.18)" },
                 children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { className: "h-5 w-5", style: { color: PRIMARY }, strokeWidth: 1.7 })
               }
             ),
@@ -652,14 +652,14 @@ function FeaturePanel({
             "span",
             {
               className: "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold",
-              style: { background: "#EEE8F7", color: PRIMARY },
+              style: { background: "#F1E8FF", color: PRIMARY },
               children: panel.tag
             }
           ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(
             "span",
             {
               className: "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold text-slate-700",
-              style: { background: "#F4F0FF", border: "1px solid #DDD5EA" },
+              style: { background: "#F6F2EA", border: "1px solid #DDD6CA" },
               children: [
                 panel.liveTag && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "relative flex h-2 w-2", children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -710,9 +710,9 @@ function ProgressRail({
           width: 14,
           height: 14,
           transform: "translate(-50%, -50%)",
-          background: i === active ? PRIMARY : "#FFFFFF",
-          border: `2px solid ${i === active ? PRIMARY : "#B3A7CB"}`,
-          boxShadow: i === active ? `0 0 0 4px rgba(109,74,255,0.12)` : "none",
+          background: i === active ? PRIMARY : "#FDFCFB",
+          border: `2px solid ${i === active ? PRIMARY : "#C7BEB2"}`,
+          boxShadow: i === active ? `0 0 0 4px rgba(91,33,182,0.12)` : "none",
           transition: "background .3s ease, border-color .3s ease, box-shadow .3s ease"
         }
       },
@@ -736,7 +736,7 @@ function ScrollShowcase() {
   const phoneY = useTransform(enterP, [0, 1], [110, 0]);
   const phoneScale = useTransform(enterP, [0, 1], [0.88, 1]);
   const phoneOpacity = useTransform(enterP, [0, 1], [0, 1]);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { ref: sectionRef, className: "relative w-full border-b border-[#ddd5ea]", style: { background: BG }, children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { ref: sectionRef, className: "relative w-full border-b border-border", style: { background: BG }, children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("style", { children: `
         @keyframes ss-spin { to { transform: rotate(360deg); } }
         @keyframes ss-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
@@ -820,7 +820,7 @@ function useCountUp(target, trigger, duration = 1400) {
 }
 function PhoneStackShowcase() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-100 w-full max-w-190 sm:h-125 lg:h-140", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(109,74,255,0.14),transparent_72%)]" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(91,33,182,0.14),transparent_72%)]" }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute inset-x-0 top-[6%] bottom-0", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         "img",
@@ -829,7 +829,7 @@ function PhoneStackShowcase() {
           alt: "Yugo tap to ride screen",
           width: 480,
           height: 960,
-          className: "absolute left-[12%] top-[20%] hidden w-[35%] rotate-[-18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
+          className: "absolute left-[12%] top-[20%] hidden w-[35%] rotate-[-18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
         }
       ),
       /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -839,7 +839,7 @@ function PhoneStackShowcase() {
           alt: "Yugo live tracking screen",
           width: 580,
           height: 1130,
-          className: "absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(31,22,51,0.18)]"
+          className: "absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
         }
       ),
       /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -849,7 +849,7 @@ function PhoneStackShowcase() {
           alt: "Yugo route planner screen",
           width: 480,
           height: 960,
-          className: "absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(31,22,51,0.14)] md:block"
+          className: "absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
         }
       )
     ] })
@@ -860,7 +860,7 @@ function HeroSection() {
     "section",
     {
       id: "top",
-      className: "border-b border-[#ddd5ea] bg-[#f7f4fb] pt-36 pb-24 md:pt-44 md:pb-28",
+      className: "border-b border-border bg-background pt-36 pb-24 md:pt-44 md:pb-28",
       children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-bottom gap-14 px-6 md:px-12 lg:grid-cols-[1.05fr_0.95fr]", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "word-stagger font-display text-5xl font-bold text-slate-950 sm:text-6xl lg:text-7xl", children: heroWords.map((word, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -890,7 +890,7 @@ function HeroSection() {
                   RippleButton,
                   {
                     rippleColor: "rgba(255,255,255,0.35)",
-                    className: "min-w-[220px] bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(109,74,255,0.72)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_20px_42px_-20px_rgba(109,74,255,0.86)]",
+                    className: "min-w-[220px] bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.72)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.86)]",
                     onClick: () => {
                       window.location.hash = "download";
                     },
@@ -929,7 +929,7 @@ function HeroSection() {
   );
 }
 function HowItWorksPageHero() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "border-b border-[#ddd5ea] bg-[#f7f4fb] pt-32 pb-18 md:pt-40 md:pb-24", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x px-6 md:px-12", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "border-b border-border bg-background pt-32 pb-18 md:pt-40 md:pb-24", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x px-6 md:px-12", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-3xl text-center", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "mt-4 font-display text-4xl font-bold text-slate-950 md:text-6xl", children: "The rider flow, operator view, and core product details in one place." }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-6 text-lg leading-8 text-slate-600", children: "This page gathers the detailed product story so the landing page can stay focused while the actual system flow remains fully explained." })
@@ -938,10 +938,10 @@ function HowItWorksPageHero() {
   ] }) });
 }
 function ProblemStripSection() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "border-b border-[#ddd5ea] bg-[#efebf7] py-14", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x grid grid-cols-1 gap-10 px-6 md:grid-cols-3 md:gap-0 md:px-12", children: featureStats.map((stat, index) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "border-b border-border bg-[#f2ede6] py-14", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x grid grid-cols-1 gap-10 px-6 md:grid-cols-3 md:gap-0 md:px-12", children: featureStats.map((stat, index) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "div",
     {
-      className: `px-6 ${index > 0 ? "md:border-l md:border-[#d8d0e6]" : ""}`,
+      className: `px-6 ${index > 0 ? "md:border-l md:border-border" : ""}`,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "font-display text-4xl font-bold text-slate-950 md:text-5xl", children: stat.num }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 text-base font-semibold text-slate-900", children: stat.label }),
@@ -952,16 +952,13 @@ function ProblemStripSection() {
   )) }) });
 }
 function HowItWorksSection() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "how", className: "section-pad border-b border-[#ddd5ea] bg-[#fcfbfe]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal max-w-3xl", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "overline", children: "How it works" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-4xl font-bold text-slate-950 md:text-5xl", children: "Three taps. Clear flow." })
-    ] }),
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "how", className: "section-pad border-b border-border bg-surface", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal max-w-3xl", children: /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-4xl font-bold text-slate-950 md:text-5xl", children: "Three taps. Clear flow." }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-16 grid gap-8 md:grid-cols-3", children: howItWorksSteps.map((step, index) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
       "div",
       {
         "data-reveal": true,
-        className: "reveal rounded-2xl border border-[#ddd5ea] bg-[#f5f2fa] p-8",
+        className: "reveal rounded-2xl border border-border bg-[#f4f0ea] p-8",
         style: { transitionDelay: `${index * 90}ms` },
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 font-mono text-lg font-semibold text-primary", children: step.n }),
@@ -974,7 +971,7 @@ function HowItWorksSection() {
   ] }) });
 }
 function FeaturesSection() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "features", className: "section-pad border-b border-[#ddd5ea] bg-[#f5f2fa]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "features", className: "section-pad border-b border-border bg-[#f4f0ea]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal max-w-3xl", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "overline", children: "The product" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-4xl font-bold text-slate-950 md:text-5xl", children: "Built for the actual transit workflow." }),
@@ -984,7 +981,7 @@ function FeaturesSection() {
       "div",
       {
         "data-reveal": true,
-        className: "reveal rounded-2xl border border-[#ddd5ea] bg-[#fcfbfe] p-7 shadow-sm",
+        className: "reveal rounded-2xl border border-border bg-surface p-7 shadow-sm",
         style: { transitionDelay: `${index * 60}ms` },
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary", children: /* @__PURE__ */ jsxRuntimeExports.jsx(feature.icon, { className: "h-5 w-5", strokeWidth: 1.7 }) }),
@@ -997,8 +994,8 @@ function FeaturesSection() {
   ] }) });
 }
 function JourneySpotlightSection() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-pad border-b border-[#ddd5ea] bg-[#fcfbfe]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-center gap-16 lg:grid-cols-2", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal order-2 lg:order-1", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden rounded-3xl border border-[#ddd5ea] bg-[#f5f2fa] shadow-sm", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-pad border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-center gap-16 lg:grid-cols-2", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal order-2 lg:order-1", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden rounded-3xl border border-border bg-[#f4f0ea] shadow-sm", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         "img",
         {
@@ -1034,7 +1031,7 @@ function JourneySpotlightSection() {
   ] }) });
 }
 function OperatorsSection() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "operators", className: "section-pad border-b border-[#ddd5ea] bg-[#f5f2fa]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-center gap-16 lg:grid-cols-2", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "operators", className: "section-pad border-b border-border bg-[#f4f0ea]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-center gap-16 lg:grid-cols-2", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "overline", children: "For operators" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-4xl font-bold text-slate-950 md:text-5xl", children: "A quieter, clearer operational dashboard." }),
@@ -1048,7 +1045,7 @@ function OperatorsSection() {
         /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
       ] })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-hidden rounded-3xl border border-[#ddd5ea] bg-[#fcfbfe] shadow-sm", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-hidden rounded-3xl border border-border bg-surface shadow-sm", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
       "img",
       {
         src: adminDashboard,
@@ -1075,7 +1072,7 @@ function TrustSection() {
   }, []);
   const latency = useCountUp(800, trigger);
   const sync = useCountUp(99, trigger);
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { ref, className: "section-pad border-b border-[#ddd5ea] bg-[#fcfbfe]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { ref, className: "section-pad border-b border-border bg-surface", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal max-w-3xl", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "overline", children: "Engineering" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-4xl font-bold text-slate-950 md:text-5xl", children: "Reliability before theater." })
@@ -1083,13 +1080,13 @@ function TrustSection() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 flex flex-wrap gap-3", children: trustBadges.map((badge) => /* @__PURE__ */ jsxRuntimeExports.jsx(
       "span",
       {
-        className: "rounded-full border border-[#ddd5ea] bg-[#f5f2fa] px-4 py-2 text-xs font-medium text-slate-700",
+        className: "rounded-full border border-border bg-[#f4f0ea] px-4 py-2 text-xs font-medium text-slate-700",
         children: badge
       },
       badge
     )) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-14 grid gap-8 sm:grid-cols-2", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal rounded-3xl border border-[#ddd5ea] bg-[#f5f2fa] p-10", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal rounded-3xl border border-border bg-[#f4f0ea] p-10", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "font-display text-5xl font-bold text-slate-950", children: [
           "<=",
           " ",
@@ -1098,7 +1095,7 @@ function TrustSection() {
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 text-slate-600", children: "NFC tap end-to-end latency (p95)" })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal rounded-3xl border border-accent/20 bg-accent/[0.08] p-10", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { "data-reveal": true, className: "reveal rounded-3xl border border-accent/20 bg-accent/[0.12] p-10", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "font-display text-5xl font-bold text-slate-950", children: [
           ">=",
           " ",
@@ -1111,15 +1108,15 @@ function TrustSection() {
   ] }) });
 }
 function SiteFooter() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { id: "download", className: "bg-[#efebf7] px-6 pt-18 pb-10 text-slate-600 md:px-12", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x border-b border-[#ddd5ea] pb-16 text-center", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { id: "download", className: "bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x border-b border-border pb-16 text-center", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-4xl font-bold text-slate-950 md:text-6xl", children: "Your city. Your ride." }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mx-auto mt-6 max-w-2xl text-lg text-slate-600", children: "Available for Android. Built for Kathmandu Valley's pilot transit workflow with a cleaner rider and operator experience." }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 flex flex-wrap justify-center gap-4", children: downloadActions.map((action) => action.variant === "primary" ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
         RippleButton,
         {
           rippleColor: "rgba(255,255,255,0.35)",
-          className: "min-w-[280px] bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(109,74,255,0.74)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_22px_44px_-20px_rgba(109,74,255,0.88)]",
+          className: "min-w-[280px] bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(91,33,182,0.74)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_22px_44px_-20px_rgba(91,33,182,0.88)]",
           onClick: () => {
             window.location.href = action.href;
           },
@@ -1203,7 +1200,7 @@ function SiteHeader() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "header",
     {
-      className: `fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${scrolled ? "border-[#ddd5ea]/90 bg-[#fcfbfe]/92 shadow-sm backdrop-blur-md" : "border-transparent bg-[#fcfbfe]/80 backdrop-blur-sm"}`,
+      className: `fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${scrolled ? "border-border/90 bg-background/92 shadow-sm backdrop-blur-md" : "border-transparent bg-background/80 backdrop-blur-sm"}`,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x flex h-18 items-center justify-between px-6 py-4 md:px-12", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/", "aria-label": "Yugo home", children: /* @__PURE__ */ jsxRuntimeExports.jsx(BrandLogo, { className: "h-8 w-auto md:h-9" }) }),
@@ -1224,7 +1221,7 @@ function SiteHeader() {
               RippleButton,
               {
                 rippleColor: "rgba(255,255,255,0.32)",
-                className: "min-w-[188px] bg-primary text-white shadow-[0_16px_34px_-20px_rgba(109,74,255,0.7)] hover:-translate-y-0.5 hover:bg-[#5f3df1] hover:shadow-[0_20px_42px_-20px_rgba(109,74,255,0.82)]",
+                className: "min-w-[188px] bg-primary text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.7)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.82)]",
                 children: [
                   "Download App ",
                   /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
@@ -1242,7 +1239,7 @@ function SiteHeader() {
             }
           )
         ] }),
-        open && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "fixed inset-0 z-50 bg-white p-6 md:hidden", children: [
+        open && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "fixed inset-0 z-50 bg-background p-6 md:hidden", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(BrandLogo, { className: "h-8 w-auto" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(
