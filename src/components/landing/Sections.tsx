@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import adminDashboard from "@/assets/admin-dashboard.jpg";
 import liveTrackingPhone from "@/assets/phone-live-tracking.png";
@@ -7,7 +7,6 @@ import phoneScreen from "@/assets/phone-screen.png";
 import phoneScreenAndroid from "@/assets/phone-screen-android.png";
 import phonePlanner from "@/assets/route-planner.png";
 import qrNfcPhone from "@/assets/qr-nfc-screen.png";
-import valleyMap from "@/assets/valley-map.jpg";
 import { RippleButton } from "@/components/ui/ripple-button";
 import {
   downloadActions,
@@ -17,8 +16,9 @@ import {
   journeyPoints,
   operatorBullets,
 } from "@/content/landing";
-import ScrollShowcase from "@/components/ScrollShowcase";
 import { BrandLogo } from "./BrandLogo";
+import { RouteGeoJsonMap } from "./RouteGeoJsonMap";
+import { TransitMapStory } from "./TransitMapStory";
 
 function useReveal() {
   useEffect(() => {
@@ -62,12 +62,35 @@ function useCountUp(target: number, trigger: boolean, duration = 1400) {
   return value;
 }
 
-export function PhoneStackShowcase() {
+export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "quad" }) {
   return (
-    <div className="relative h-100 w-full max-w-190 sm:h-125 lg:h-140">
+    <div
+      className={`relative w-full ${
+        variant === "quad" ? "h-108 max-w-210 sm:h-130 lg:h-145" : "h-100 max-w-190 sm:h-125 lg:h-140"
+      }`}
+    >
       <div className="absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(91,33,182,0.14),transparent_72%)]" />
 
-      <div className="absolute inset-x-0 top-[6%] bottom-0">
+      {variant === "quad" ? (
+        <div className="absolute inset-x-0 top-[3%] bottom-0 flex items-start justify-center gap-0">
+          <img
+            src={liveTrackingPhone}
+            alt="Yugo live tracking screen"
+            width={480}
+            height={960}
+            className="z-10 mt-4 w-[40%] max-w-88 translate-x-5 rotate-[-7deg] opacity-95 drop-shadow-[0_28px_48px_rgba(15,15,15,0.15)]"
+          />
+
+          <img
+            src={phoneScreen}
+            alt="Yugo home screen"
+            width={540}
+            height={1100}
+            className="z-20 w-[43%] max-w-92 -translate-x-5 rotate-[2deg] drop-shadow-[0_34px_58px_rgba(15,15,15,0.19)]"
+          />
+        </div>
+      ) : (
+        <div className="absolute inset-x-0 top-[6%] bottom-0">
         <img
           src={qrNfcPhone}
           alt="Yugo tap to ride screen"
@@ -91,7 +114,8 @@ export function PhoneStackShowcase() {
           height={960}
           className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-[18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
         />
-      </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -128,7 +152,7 @@ export function HeroSection() {
           >
             <RippleButton
               rippleColor="rgba(255,255,255,0.35)"
-              className="min-w-[220px] bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.72)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.86)]"
+              className="min-w-55 bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.72)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.86)]"
               onClick={() => {
                 window.location.hash = "download";
               }}
@@ -239,7 +263,7 @@ export function HowItWorksSection() {
             </article>
           </div>
 
-          <div className="order-first flex justify-center lg:order-none">
+          <div className="order-first flex justify-center lg:order-0">
             <div data-reveal className="reveal">
               <PhoneStackShowcase />
             </div>
@@ -280,7 +304,6 @@ export function FeaturesSection() {
     <section id="features" className="section-pad border-b border-border bg-[#f4f0ea]">
       <div className="container-x">
         <div data-reveal className="reveal max-w-3xl">
-          <p className="overline">The product</p>
           <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
             Built for the actual transit workflow.
           </h2>
@@ -316,7 +339,6 @@ export function JourneySpotlightSection() {
     <section className="section-pad border-b border-border bg-background">
       <div className="container-x">
         <div data-reveal className="reveal max-w-3xl">
-          <p className="overline">Hero spotlight</p>
           <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
             Make the journey planner the part people remember.
           </h2>
@@ -326,42 +348,17 @@ export function JourneySpotlightSection() {
           </p>
         </div>
 
-        <div
-          data-reveal
-          className="reveal mt-14 overflow-hidden rounded-[2rem] border border-border bg-[#f4f0ea] shadow-[0_20px_50px_-32px_rgba(15,15,15,0.2)]"
-        >
-          <div className="grid gap-10 px-6 py-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-10 lg:py-10">
-            <div className="order-2 lg:order-1">
-              <ul className="space-y-4">
-                {journeyPoints.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <Check className="mt-1 h-5 w-5 shrink-0 text-accent" />
-                    <span className="text-slate-700">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="order-1 lg:order-2">
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-border bg-surface">
-                <img
-                  src={valleyMap}
-                  alt="Stylized map of Kathmandu Valley bus routes"
-                  width={1400}
-                  height={1000}
-                  loading="lazy"
-                  className="w-full"
-                />
-                <img
-                  src={phonePlanner}
-                  alt="Yugo journey planner showing multi-bus legs"
-                  width={300}
-                  height={620}
-                  loading="lazy"
-                  className="absolute -bottom-8 right-5 hidden w-44 drop-shadow-xl sm:block md:w-56"
-                />
-              </div>
-            </div>
+        <div data-reveal className="reveal mt-14">
+          <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+            <ul className="space-y-4 pt-2">
+              {journeyPoints.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <span className="mt-2 text-accent">✓</span>
+                  <span className="text-slate-700">{point}</span>
+                </li>
+              ))}
+            </ul>
+            <RouteGeoJsonMap />
           </div>
         </div>
       </div>
@@ -374,7 +371,6 @@ export function OperatorsSection() {
     <section id="operators" className="section-pad border-b border-border bg-[#f4f0ea]">
       <div className="container-x grid items-center gap-16 lg:grid-cols-2">
         <div data-reveal className="reveal">
-          <p className="overline">For operators</p>
           <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
             A quieter, clearer operational dashboard.
           </h2>
@@ -433,7 +429,6 @@ export function TrustSection() {
     <section ref={ref} className="section-pad border-b border-border bg-surface">
       <div className="container-x">
         <div data-reveal className="reveal max-w-3xl">
-          <p className="overline">Built differently</p>
           <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
             Reliability before theater.
           </h2>
@@ -451,7 +446,7 @@ export function TrustSection() {
             </div>
             <div className="mt-4 text-slate-600">NFC tap end-to-end latency (p95)</div>
           </div>
-          <div data-reveal className="reveal rounded-3xl border border-accent/20 bg-accent/[0.12] p-10">
+          <div data-reveal className="reveal rounded-3xl border border-accent/20 bg-accent/12 p-10">
             <div className="font-display text-5xl font-bold text-slate-950">
               {">="} <span className="font-mono">{sync}</span>
               <span className="ml-1 text-2xl align-top">%</span>
@@ -465,8 +460,6 @@ export function TrustSection() {
 }
 
 export function SiteFooter() {
-  const [platform, setPlatform] = useState<"ios" | "android">("android");
-
   return (
     <footer id="download" className="bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12">
       <div className="container-x border-b border-border pb-16">
@@ -485,7 +478,7 @@ export function SiteFooter() {
                   <RippleButton
                     key={action.label}
                     rippleColor="rgba(255,255,255,0.35)"
-                    className="min-w-[280px] bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(91,33,182,0.74)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_22px_44px_-20px_rgba(91,33,182,0.88)]"
+                    className="min-w-70 bg-primary px-7 py-4 text-base text-white shadow-[0_18px_38px_-22px_rgba(91,33,182,0.74)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_22px_44px_-20px_rgba(91,33,182,0.88)]"
                     onClick={() => {
                       window.location.href = action.href;
                     }}
@@ -504,55 +497,22 @@ export function SiteFooter() {
           </div>
 
           <div className="hidden justify-self-end lg:block">
-            <div className="mb-5 flex justify-center lg:justify-end">
-              <div className="relative inline-flex overflow-hidden rounded-full border border-border bg-surface p-1 shadow-[0_10px_28px_-18px_rgba(15,15,15,0.2)]">
-                <span
-                  className={`absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-primary shadow-[0_10px_24px_-14px_rgba(91,33,182,0.9)] transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-                    platform === "android" ? "translate-x-0" : "translate-x-full"
-                  }`}
-                />
-                {(["android", "ios"] as const).map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    aria-pressed={platform === item}
-                    onClick={() => setPlatform(item)}
-                    className={`relative z-10 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
-                      platform === item
-                        ? "text-white"
-                        : "text-slate-500 hover:text-slate-950"
-                    }`}
-                  >
-                    {item === "android" ? "Android" : "iOS"}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative h-[360px] w-[420px] overflow-hidden xl:h-[420px] xl:w-[500px]">
+            <div className="relative h-95 w-105 xl:h-112 xl:w-125">
               <img
-                src={platform === "android" ? phoneScreenAndroid : phoneScreen}
-                alt={platform === "android" ? "Yugo Android home screen" : "Yugo home screen"}
+                src={phoneScreenAndroid}
+                alt="Yugo Android home screen"
                 width={540}
                 height={1100}
                 loading="lazy"
-                className={`absolute bottom-[-8px] w-[40%] drop-shadow-[0_24px_50px_rgba(15,15,15,0.16)] transition-all duration-500 ease-out ${
-                  platform === "android"
-                    ? "left-[2%] rotate-[-18deg] opacity-70 scale-95"
-                    : "left-[8%] rotate-[-14deg] opacity-70 scale-95"
-                }`}
+                className="absolute bottom-2 left-[18%] w-[42%] rotate-[-13deg] opacity-72 drop-shadow-[0_22px_44px_rgba(15,15,15,0.14)]"
               />
               <img
-                src={platform === "android" ? phoneScreen : phoneScreenAndroid}
-                alt={platform === "android" ? "Yugo home screen" : "Yugo Android home screen"}
+                src={phoneScreen}
+                alt="Yugo iOS home screen"
                 width={540}
                 height={1100}
                 loading="lazy"
-                className={`absolute bottom-0 z-10 w-[58%] drop-shadow-[0_30px_64px_rgba(15,15,15,0.2)] transition-all duration-500 ease-out ${
-                  platform === "android"
-                    ? "left-1/2 -translate-x-1/2"
-                    : "right-[0%] rotate-[10deg]"
-                }`}
+                className="absolute bottom-0 right-[12%] z-10 w-[55%] rotate-[4deg] drop-shadow-[0_30px_64px_rgba(15,15,15,0.2)]"
               />
             </div>
           </div>
@@ -614,7 +574,7 @@ export function HowItWorksPageSections() {
       `}</style>
       <HowItWorksPageHero />
       <JourneySpotlightSection />
-      <ScrollShowcase />
+      <TransitMapStory />
       <HowItWorksSection />
       <FeaturesSection />
       <OperatorsSection />

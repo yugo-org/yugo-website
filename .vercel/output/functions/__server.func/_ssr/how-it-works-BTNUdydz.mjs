@@ -1,5 +1,5 @@
 import { j as jsxRuntimeExports } from "../_libs/react.mjs";
-import { S as SiteHeader, H as HowItWorksPageSections } from "./SiteHeader-G-0ZoHkj.mjs";
+import { S as SiteHeader, H as HowItWorksPageSections } from "./SiteHeader-CV17A4vv.mjs";
 import "../_libs/tanstack__react-router.mjs";
 import "../_libs/tanstack__router-core.mjs";
 import "../_libs/tanstack__history.mjs";
