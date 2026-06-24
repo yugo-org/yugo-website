@@ -3,7 +3,6 @@ import {
   type MotionValue,
   useMotionValueEvent,
   useScroll,
-  useSpring,
   useTransform,
 } from "framer-motion";
 import Lenis from "lenis";
@@ -62,8 +61,6 @@ const storySteps = [
     accent: "#EC4899",
   },
 ];
-
-const ORBIT_STEP = 360 / storySteps.length;
 
 type RouteCoordinate = [number, number];
 
@@ -283,91 +280,95 @@ function createBusIcon(L: typeof import("leaflet")) {
   });
 }
 
-function shortestDelta(a: number, b: number) {
-  return ((((a - b) % 360) + 540) % 360) - 180;
-}
-
-function OrbitPhoneCard({ index, rotation }: { index: number; rotation: MotionValue<number> }) {
+function OrbitPhoneCard({ activeIndex, index }: { activeIndex: number; index: number }) {
   const step = storySteps[index];
-  const baseAngle = index * ORBIT_STEP;
-  const theta = useTransform(rotation, (value) => (((baseAngle + value) % 360) + 360) % 360);
-  const delta = useTransform(theta, (value) => shortestDelta(value, 180));
-  const absDelta = useTransform(delta, Math.abs);
-
-  const translate = useTransform(theta, (value) => {
-    const radians = (value * Math.PI) / 180;
-    const radius = 44;
-    return `translate3d(calc(${Math.cos(radians) * radius}vh), calc(${
-      Math.sin(radians) * radius
-    }vh), 0)`;
-  });
-
-  const onLeftArc = useTransform(theta, (value) => (value > 70 && value < 290 ? 1 : 0));
-  const baseOpacity = useTransform(absDelta, [0, 45, 85, 125, 180], [0.92, 0.72, 0.42, 0.2, 0]);
-  const opacity = useTransform([baseOpacity, onLeftArc], ([base, visible]) => base * visible);
-  const scale = useTransform(absDelta, [0, 55, 105, 160], [1, 0.72, 0.48, 0.36]);
-  const blur = useTransform(absDelta, [0, 55, 105, 160], [0.1, 2.8, 7, 11]);
-  const filter = useTransform(blur, (value) => `blur(${value}px)`);
-  const height = useTransform(absDelta, [0, 55, 105, 160], [38, 34, 28, 24]);
-  const ratio = useTransform(absDelta, [0, 38, 78], [1.62, 1.28, 0.72]);
-  const width = useTransform([height, ratio], ([cardHeight, cardRatio]) => cardHeight * cardRatio);
-  const zIndex = useTransform(absDelta, (value) => {
-    if (value < 28) return 30;
-    if (value < 80) return 20;
-    return 10;
-  });
-  const shadow = useTransform(absDelta, [0, 72, 130], [0.2, 0.1, 0.04]);
+  const offset = index - activeIndex;
+  const position =
+    offset === 0
+      ? {
+          filter: "blur(0px)",
+          height: "72vh",
+          opacity: 0.98,
+          transform: "translate3d(-50%, -50%, 0) scale(1)",
+          width: "36vh",
+          zIndex: 40,
+        }
+      : offset === -1
+        ? {
+            filter: "blur(3px)",
+            height: "28vh",
+            opacity: 0.32,
+            transform: "translate3d(calc(-50% - 22vh), calc(-50% - 3vh), 0) scale(0.78)",
+            width: "14vh",
+            zIndex: 16,
+          }
+        : offset === 1
+          ? {
+              filter: "blur(3px)",
+              height: "28vh",
+              opacity: 0.32,
+              transform: "translate3d(calc(-50% + 22vh), calc(-50% - 2vh), 0) scale(0.78)",
+              width: "14vh",
+              zIndex: 16,
+            }
+          : Math.abs(offset) === 2
+            ? {
+                filter: "blur(4.5px)",
+                height: "24vh",
+                opacity: 0.18,
+                transform: `translate3d(calc(-50% + ${offset < 0 ? "-6vh" : "7vh"}), calc(-50% - 23vh), 0) scale(0.66)`,
+                width: "12vh",
+                zIndex: 10,
+              }
+            : {
+                filter: "blur(7px)",
+                height: "20vh",
+                opacity: 0,
+                transform: "translate3d(-50%, calc(-50% + 26vh), 0) scale(0.5)",
+                width: "10vh",
+                zIndex: 0,
+              };
 
   return (
     <motion.div
-      className="absolute top-[61%] left-[111%]"
-      style={{ filter, opacity, transform: translate, zIndex }}
+      animate={position}
+      className="absolute top-[72%] left-1/2"
+      initial={false}
+      transition={{ duration: 0.86, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.div
-        className="relative overflow-hidden rounded-[1.7rem] bg-white/18"
+      <motion.img
+        src={step.image}
+        alt={step.imageAlt}
+        className="block h-full w-full object-contain"
+        draggable={false}
         style={{
-          boxShadow: useTransform(shadow, (value) => `0 28px 54px rgba(15,23,42,${value})`),
-          height: useTransform(height, (value) => `${value}vh`),
-          scale,
-          width: useTransform(width, (value) => `${value}vh`),
-          x: "-50%",
-          y: "-50%",
+          filter: "drop-shadow(0 28px 54px rgba(15,23,42,0.2))",
         }}
-      >
-        <img
-          src={step.image}
-          alt={step.imageAlt}
-          className="absolute top-1/2 left-1/2 h-[150%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 -rotate-90 object-contain"
-          draggable={false}
-        />
-      </motion.div>
+      />
     </motion.div>
   );
 }
 
 function PhoneOrbitLayer({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
-  const rawRotation = useTransform(
-    scrollProgress,
-    [0, 1],
-    [180, 180 - storySteps.length * ORBIT_STEP],
-  );
-  const rotation = useSpring(rawRotation, {
-    damping: 24,
-    mass: 0.9,
-    stiffness: 82,
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useMotionValueEvent(scrollProgress, "change", (value) => {
+    setActiveIndex(
+      Math.min(storySteps.length - 1, Math.max(0, Math.floor(value * storySteps.length))),
+    );
   });
 
   return (
     <>
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-[650] hidden w-[47%] overflow-hidden lg:block">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-650 hidden w-[47%] overflow-hidden lg:block">
         <div className="absolute inset-0 bg-[#f9f8f7]/42 backdrop-blur-[1.5px]" />
         <div className="absolute inset-y-0 right-0 w-28 bg-linear-to-r from-transparent to-[#f9f8f7]/76" />
         {storySteps.map((step, index) => (
-          <OrbitPhoneCard key={step.title} index={index} rotation={rotation} />
+          <OrbitPhoneCard key={step.title} activeIndex={activeIndex} index={index} />
         ))}
       </div>
 
-      <div className="pointer-events-none absolute inset-0 z-600 overflow-hidden lg:hidden">
+      <div className="pointer-events-none absolute inset-0 z-600 hidden overflow-hidden lg:hidden">
         {storySteps.map((step, index) => (
           <MobileOrbitPhone
             key={step.title}
@@ -530,7 +531,7 @@ function StepTextStack({ scrollProgress }: { scrollProgress: MotionValue<number>
                 </div>
                 <h2
                   data-step-item
-                  className="mt-5 max-w-[11ch] font-display text-4xl font-bold leading-[0.95] text-slate-950 sm:text-5xl md:text-6xl xl:text-[4.8rem]"
+                  className="mt-5 max-w-[11ch] font-display text-4xl font-bold leading-[0.95] text-slate-950 sm:text-5xl md:text-6xl lg:text-6xl xl:text-[4.8rem]"
                 >
                   {step.title}
                 </h2>
@@ -711,10 +712,10 @@ function RouteStoryMap({
   }, [ready, scrollProgress, syncProgress]);
 
   return (
-    <div className="relative h-[calc(100svh-4.5rem)] min-h-140 w-full overflow-hidden bg-[#f4f0ea] lg:min-h-170">
+    <div className="relative h-[calc(100svh-4.5rem)] min-h-0 w-full overflow-hidden bg-[#f4f0ea] lg:min-h-170">
       <div ref={mapRef} className="absolute inset-0" aria-label="Kathmandu Valley route map" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.22),rgba(249,248,247,0.1)_42%,rgba(249,248,247,0.24))] lg:bg-[linear-gradient(90deg,rgba(249,248,247,0.96),rgba(249,248,247,0.78)_39%,rgba(249,248,247,0.08)_54%,rgba(249,248,247,0)_72%),linear-gradient(180deg,rgba(249,248,247,0.06),rgba(249,248,247,0.02)_42%,rgba(249,248,247,0.12))]" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-500 w-full bg-[#f9f8f7]/48 backdrop-blur-[3px] lg:w-[47%] lg:bg-[#f9f8f7]/78 lg:backdrop-blur-sm" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-500 w-full bg-[#f9f8f7]/34 backdrop-blur-[1.5px] lg:w-[47%] lg:bg-[#f9f8f7]/78 lg:backdrop-blur-sm" />
       <PhoneOrbitLayer scrollProgress={scrollProgress} />
       <div className="pointer-events-none absolute top-5 left-1/2 z-1000 hidden max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/75 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_16px_44px_-30px_rgba(15,23,42,0.48)] backdrop-blur-xl sm:flex sm:px-5 sm:py-3 lg:left-[73.5%]">
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />

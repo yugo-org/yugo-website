@@ -73,6 +73,7 @@ export function RouteGeoJsonMap() {
           touchZoom: false,
           zoom: 12,
           zoomControl: false,
+          zoomSnap: 0.25,
         });
 
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -101,7 +102,7 @@ export function RouteGeoJsonMap() {
           map.fitBounds(bounds, { padding: [0, 0], maxZoom: 21 });
           fitTimeoutRef.current = window.setTimeout(() => {
             if (!mounted) return;
-            map.setZoom(Math.min(map.getZoom() + 3, 21));
+            map.setZoom(Math.min(map.getZoom() + 4.25, 21));
           }, 0);
         }
 
