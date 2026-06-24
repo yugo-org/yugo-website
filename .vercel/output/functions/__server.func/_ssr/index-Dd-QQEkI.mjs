@@ -1,5 +1,5 @@
 import { j as jsxRuntimeExports } from "../_libs/react.mjs";
-import { S as SiteHeader, L as LandingPageSections } from "./SiteHeader-DjDCt7a6.mjs";
+import { S as SiteHeader, L as LandingPageSections } from "./SiteHeader-j9wHNQdT.mjs";
 import "../_libs/lenis.mjs";
 import "../_libs/tanstack__react-router.mjs";
 import "../_libs/tanstack__router-core.mjs";

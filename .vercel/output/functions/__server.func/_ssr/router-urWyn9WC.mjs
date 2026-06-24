@@ -15,7 +15,7 @@ import "crypto";
 import "async_hooks";
 import "stream";
 import "../_libs/isbot.mjs";
-const appCss = "/assets/styles-D2tCxlHo.css";
+const appCss = "/assets/styles-nTsk-PYy.css";
 const SITE_NAME = "Yugo";
 const SITE_URL = "https://yugoo.online";
 const SITE_TITLE = `${SITE_NAME} - Smart Fare. Smarter Journeys.`;
@@ -114,7 +114,7 @@ function RootComponent() {
   const { queryClient } = Route$2.useRouteContext();
   return /* @__PURE__ */ jsxRuntimeExports.jsx(QueryClientProvider, { client: queryClient, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Outlet, {}) });
 }
-const $$splitComponentImporter$1 = () => import("./how-it-works-iWvijzGN.mjs");
+const $$splitComponentImporter$1 = () => import("./how-it-works-Ysp92_Jl.mjs");
 const Route$1 = createFileRoute("/how-it-works")({
   head: () => ({
     meta: [{
@@ -130,7 +130,7 @@ const Route$1 = createFileRoute("/how-it-works")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-const $$splitComponentImporter = () => import("./index-x-9no1ex.mjs");
+const $$splitComponentImporter = () => import("./index-Dd-QQEkI.mjs");
 const Route = createFileRoute("/")({
   head: () => ({
     meta: [{

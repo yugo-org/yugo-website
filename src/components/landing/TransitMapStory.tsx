@@ -378,18 +378,18 @@ function RouteStoryMap({
   }, [ready, scrollProgress, syncProgress]);
 
   return (
-    <div className="relative h-[calc(100svh-4.5rem)] min-h-[560px] w-full overflow-hidden bg-[#f4f0ea] lg:min-h-[680px]">
+    <div className="relative h-[calc(100svh-4.5rem)] min-h-140 w-full overflow-hidden bg-[#f4f0ea] lg:min-h-170">
       <div ref={mapRef} className="absolute inset-0" aria-label="Kathmandu Valley route map" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.22),rgba(249,248,247,0.1)_42%,rgba(249,248,247,0.24))] lg:bg-[linear-gradient(90deg,rgba(249,248,247,0.96),rgba(249,248,247,0.78)_39%,rgba(249,248,247,0.08)_54%,rgba(249,248,247,0)_72%),linear-gradient(180deg,rgba(249,248,247,0.06),rgba(249,248,247,0.02)_42%,rgba(249,248,247,0.12))]" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-[500] w-full bg-[#f9f8f7]/48 backdrop-blur-[3px] lg:w-[47%] lg:bg-[#f9f8f7]/78 lg:backdrop-blur-[8px]" />
-      <div className="pointer-events-none absolute top-5 left-1/2 z-[1000] hidden max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/75 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_16px_44px_-30px_rgba(15,23,42,0.48)] backdrop-blur-xl sm:flex sm:px-5 sm:py-3 lg:left-[73.5%]">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-500 w-full bg-[#f9f8f7]/48 backdrop-blur-[3px] lg:w-[47%] lg:bg-[#f9f8f7]/78 lg:backdrop-blur-sm" />
+      <div className="pointer-events-none absolute top-5 left-1/2 z-1000 hidden max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/75 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_16px_44px_-30px_rgba(15,23,42,0.48)] backdrop-blur-xl sm:flex sm:px-5 sm:py-3 lg:left-[73.5%]">
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
         <span className="max-w-28 truncate sm:max-w-36">{route.destinationName}</span>
         <span className="text-base text-slate-400">→</span>
         <span className="max-w-28 truncate sm:max-w-36">{route.originName}</span>
       </div>
       {!ready ? (
-        <div className="absolute inset-0 z-[1001] flex items-center justify-center text-sm font-medium text-slate-500">
+        <div className="absolute inset-0 z-1001 flex items-center justify-center text-sm font-medium text-slate-500">
           Loading route story
         </div>
       ) : null}
@@ -424,7 +424,7 @@ export function TransitMapStory() {
       </div>
 
       <div className="relative z-10 -mt-[calc(100svh-4.5rem)] px-6 md:px-12">
-        <div className="flex min-h-[300vh] w-full max-w-[38rem] flex-col justify-around py-[14vh] sm:py-[18vh] lg:w-[43vw] lg:max-w-none lg:pl-[max(0px,calc((100vw-1280px)/2))]">
+        <div className="flex min-h-[300vh] w-full max-w-152 flex-col justify-around py-[14vh] sm:py-[18vh] lg:w-[43vw] lg:max-w-none lg:pl-[max(0px,calc((100vw-1280px)/2))]">
           {storySteps.map((step) => (
             <article key={step.title} className="text-slate-950">
               <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary">

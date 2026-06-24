@@ -89,7 +89,7 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
             alt="Yugo tap to ride screen"
             width={480}
             height={960}
-            className="absolute left-[12%] top-[20%] hidden w-[35%] rotate-[-18deg] opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
+            className="absolute left-[2%] top-[27%] block w-[38%] rotate-[-16deg] opacity-92 drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] sm:left-[7%] sm:w-[36%] md:left-[12%] md:top-[20%] md:w-[35%] md:rotate-[-18deg] md:opacity-95 md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
           />
 
           <img
@@ -97,7 +97,7 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
             alt="Yugo live tracking screen"
             width={580}
             height={1130}
-            className="absolute left-1/2 top-[1%] z-10 w-[51%] -translate-x-1/2 drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
+            className="absolute left-1/2 top-[6%] z-10 w-[58%] -translate-x-1/2 drop-shadow-[0_24px_38px_rgba(15,15,15,0.15)] sm:top-[3%] sm:w-[54%] md:top-[1%] md:w-[51%] md:drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
           />
 
           <img
@@ -105,7 +105,7 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
             alt="Yugo route planner screen"
             width={480}
             height={960}
-            className="absolute right-[12%] top-[20%] hidden w-[35%] rotate-18 opacity-95 drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)] md:block"
+            className="absolute top-[27%] right-[2%] block w-[38%] rotate-16 opacity-92 drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] sm:right-[7%] sm:w-[36%] md:top-[20%] md:right-[12%] md:w-[35%] md:rotate-18 md:opacity-95 md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
           />
         </div>
       )}
