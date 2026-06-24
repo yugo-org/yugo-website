@@ -56,7 +56,7 @@ const storySteps = [
     label: "05",
     title: "Arrived",
     description: "The full route is completed and visible on the map.",
-    image: phoneScreenAndroid,
+    image: phoneScreen,
     imageAlt: "Yugo Android screen",
     accent: "#EC4899",
   },
@@ -524,9 +524,9 @@ function StepTextStack({ scrollProgress }: { scrollProgress: MotionValue<number>
                 className="w-full py-6"
               >
                 <div data-step-item className="flex items-center gap-3">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: step.accent }} />
+                  {/* <span className="h-2.5 w-2.5 rounded-full" style={{ background: step.accent }} /> */}
                   <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary">
-                    {step.label}
+                    _{step.label}
                   </p>
                 </div>
                 <h2
