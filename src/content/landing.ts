@@ -1,14 +1,6 @@
-import {
-  Download,
-  Github,
-  MapPin,
-  Route as RouteIcon,
-  ShieldCheck,
-} from "lucide-react";
+import { Download, Github, MapPin, Route as RouteIcon, ShieldCheck } from "lucide-react";
 
-export const navLinks = [
-  { label: "How It Works", href: "/how-it-works" },
-];
+export const navLinks = [{ label: "How It Works", href: "/how-it-works" }];
 
 export const heroWords = ["Tap In.", "Tap Out.", "Move Smarter."];
 
@@ -46,17 +38,30 @@ export const operatorBullets = [
 ];
 
 export const downloadActions = [
-  { label: "Google Play - Download", href: "#", icon: Download, variant: "primary" as const },
-  { label: "View on GitHub", href: "https://github.com/mesubash", icon: Github, variant: "secondary" as const },
+  {
+    label: "Google Play - Download",
+    href: "https://github.com/mesubash",
+    icon: Download,
+    variant: "primary" as const,
+  },
+  {
+    label: "View on GitHub",
+    href: "https://github.com/mesubash",
+    icon: Github,
+    variant: "secondary" as const,
+  },
 ];
 
 export const footerColumns = [
   {
     heading: "Product",
-    links: ["How It Works", "Download"],
+    links: [
+      { label: "How It Works", href: "/how-it-works" },
+      { label: "Download", href: downloadActions[0].href },
+    ],
   },
   {
     heading: "For Operators",
-    links: ["Dashboard"],
+    links: [{ label: "Dashboard", href: "/how-it-works#operators" }],
   },
 ];

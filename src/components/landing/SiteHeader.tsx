@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
-import { navLinks } from "@/content/landing";
+import { downloadActions, navLinks } from "@/content/landing";
 import { BrandLogo } from "./BrandLogo";
 import { RippleButton } from "../ui/ripple-button";
 
@@ -42,15 +42,14 @@ export function SiteHeader() {
               key={link.href}
               to={link.href}
               activeProps={{
-                className:
-                  "text-slate-950 after:scale-x-100 after:opacity-100",
+                className: "text-slate-950 after:scale-x-100 after:opacity-100",
               }}
               className="relative text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 focus-visible:text-slate-950 focus-visible:outline-none after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:opacity-0 after:transition-all after:duration-200 hover:after:scale-x-100 hover:after:opacity-70 focus-visible:after:scale-x-100 focus-visible:after:opacity-100"
             >
               {link.label}
             </Link>
           ))}
-          <a href="#download">
+          <a href={downloadActions[0].href}>
             <RippleButton
               rippleColor="rgba(255,255,255,0.32)"
               className="min-w-47 bg-primary text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.7)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.82)]"
@@ -94,7 +93,11 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <a href="#download" onClick={() => setOpen(false)} className="btn-primary mt-4 w-fit">
+            <a
+              href={downloadActions[0].href}
+              onClick={() => setOpen(false)}
+              className="btn-primary mt-4 w-fit"
+            >
               Download App
             </a>
           </nav>

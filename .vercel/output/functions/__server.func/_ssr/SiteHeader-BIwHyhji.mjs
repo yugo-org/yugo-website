@@ -3,7 +3,7 @@ import { L as Lenis } from "../_libs/lenis.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { c as clsx } from "../_libs/clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-import { A as ArrowRight, M as Menu, X, S as ShieldCheck, a as MapPin, R as Route, D as Download, G as Github } from "../_libs/lucide-react.mjs";
+import { D as Download, G as Github, A as ArrowRight, M as Menu, X, S as ShieldCheck, a as MapPin, R as Route } from "../_libs/lucide-react.mjs";
 import { u as useScroll, a as useMotionValueEvent } from "../_libs/framer-motion.mjs";
 const liveTrackingPhone = "/assets/phone-live-tracking-BVTKDm3y.png";
 const phoneScreen = "/assets/phone-screen-BprIGz92.png";
@@ -86,9 +86,7 @@ const RippleButton = React.forwardRef(
   }
 );
 RippleButton.displayName = "RippleButton";
-const navLinks = [
-  { label: "How It Works", href: "/how-it-works" }
-];
+const navLinks = [{ label: "How It Works", href: "/how-it-works" }];
 const heroWords = ["Tap In.", "Tap Out.", "Move Smarter."];
 const featureItems = [
   {
@@ -114,17 +112,30 @@ const journeyPoints = [
   "Walking transfers included between bus legs"
 ];
 const downloadActions = [
-  { label: "Google Play - Download", href: "#", icon: Download, variant: "primary" },
-  { label: "View on GitHub", href: "https://github.com/mesubash", icon: Github, variant: "secondary" }
+  {
+    label: "Google Play - Download",
+    href: "https://github.com/mesubash",
+    icon: Download,
+    variant: "primary"
+  },
+  {
+    label: "View on GitHub",
+    href: "https://github.com/mesubash",
+    icon: Github,
+    variant: "secondary"
+  }
 ];
 const footerColumns = [
   {
     heading: "Product",
-    links: ["How It Works", "Download"]
+    links: [
+      { label: "How It Works", href: "/how-it-works" },
+      { label: "Download", href: downloadActions[0].href }
+    ]
   },
   {
     heading: "For Operators",
-    links: ["Dashboard"]
+    links: [{ label: "Dashboard", href: "/how-it-works#operators" }]
   }
 ];
 const phoneScreenAndroid = "/assets/phone-screen-android-DKTHHuxg.png";
@@ -135,7 +146,7 @@ function BrandLogo({
   return /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: "/logo-full.svg", alt, className });
 }
 function SiteFooter() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { id: "download", className: "bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { className: "bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x border-b border-border pb-16", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid items-center gap-10 text-center lg:grid-cols-[1fr_auto] lg:text-left", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-4xl font-bold text-slate-950 md:text-6xl", children: "Your city. Your ride." }),
@@ -193,7 +204,14 @@ function SiteFooter() {
       ] }),
       footerColumns.map((column) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-4 text-sm font-semibold text-slate-900", children: column.heading }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-2.5 text-sm", children: column.links.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { className: "text-slate-500", children: link }, link)) })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-2.5 text-sm", children: column.links.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "a",
+          {
+            href: link.href,
+            className: "relative inline-flex text-slate-500 transition-colors hover:text-slate-950 focus-visible:text-slate-950 focus-visible:outline-none after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:opacity-0 after:transition-all after:duration-200 hover:after:scale-x-100 hover:after:opacity-70 focus-visible:after:scale-x-100 focus-visible:after:opacity-100",
+            children: link.label
+          }
+        ) }, link.label)) })
       ] }, column.heading))
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x mt-14 flex flex-col justify-between gap-3 border-t border-[#ddd5ea] pt-8 text-xs text-slate-500 sm:flex-row", children: [
@@ -606,17 +624,17 @@ function RouteStoryMap({
   reactExports.useEffect(() => {
     syncProgress(scrollProgress.get());
   }, [ready, scrollProgress, syncProgress]);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-[calc(100svh-4.5rem)] min-h-[560px] w-full overflow-hidden bg-[#f4f0ea] lg:min-h-[680px]", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-[calc(100svh-4.5rem)] min-h-140 w-full overflow-hidden bg-[#f4f0ea] lg:min-h-170", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: mapRef, className: "absolute inset-0", "aria-label": "Kathmandu Valley route map" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.22),rgba(249,248,247,0.1)_42%,rgba(249,248,247,0.24))] lg:bg-[linear-gradient(90deg,rgba(249,248,247,0.96),rgba(249,248,247,0.78)_39%,rgba(249,248,247,0.08)_54%,rgba(249,248,247,0)_72%),linear-gradient(180deg,rgba(249,248,247,0.06),rgba(249,248,247,0.02)_42%,rgba(249,248,247,0.12))]" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-y-0 left-0 z-[500] w-full bg-[#f9f8f7]/48 backdrop-blur-[3px] lg:w-[47%] lg:bg-[#f9f8f7]/78 lg:backdrop-blur-[8px]" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pointer-events-none absolute top-5 left-1/2 z-[1000] hidden max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/75 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_16px_44px_-30px_rgba(15,23,42,0.48)] backdrop-blur-xl sm:flex sm:px-5 sm:py-3 lg:left-[73.5%]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-y-0 left-0 z-500 w-full bg-[#f9f8f7]/48 backdrop-blur-[3px] lg:w-[47%] lg:bg-[#f9f8f7]/78 lg:backdrop-blur-sm" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pointer-events-none absolute top-5 left-1/2 z-1000 hidden max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/75 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_16px_44px_-30px_rgba(15,23,42,0.48)] backdrop-blur-xl sm:flex sm:px-5 sm:py-3 lg:left-[73.5%]", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-2.5 w-2.5 shrink-0 rounded-full bg-primary" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "max-w-28 truncate sm:max-w-36", children: route.destinationName }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-base text-slate-400", children: "→" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "max-w-28 truncate sm:max-w-36", children: route.originName })
     ] }),
-    !ready ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-[1001] flex items-center justify-center text-sm font-medium text-slate-500", children: "Loading route story" }) : null
+    !ready ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-1001 flex items-center justify-center text-sm font-medium text-slate-500", children: "Loading route story" }) : null
   ] });
 }
 function TransitMapStory() {
@@ -632,7 +650,7 @@ function TransitMapStory() {
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { ref: sectionRef, className: "relative border-b border-border bg-background", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-18 h-[calc(100svh-4.5rem)] overflow-hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, scrollProgress: scrollYProgress }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10 -mt-[calc(100svh-4.5rem)] px-6 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex min-h-[300vh] w-full max-w-[38rem] flex-col justify-around py-[14vh] sm:py-[18vh] lg:w-[43vw] lg:max-w-none lg:pl-[max(0px,calc((100vw-1280px)/2))]", children: storySteps.map((step) => /* @__PURE__ */ jsxRuntimeExports.jsxs("article", { className: "text-slate-950", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10 -mt-[calc(100svh-4.5rem)] px-6 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex min-h-[300vh] w-full max-w-152 flex-col justify-around py-[14vh] sm:py-[18vh] lg:w-[43vw] lg:max-w-none lg:pl-[max(0px,calc((100vw-1280px)/2))]", children: storySteps.map((step) => /* @__PURE__ */ jsxRuntimeExports.jsxs("article", { className: "text-slate-950", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold uppercase tracking-[0.28em] text-primary", children: step.label }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-5 max-w-[10ch] font-display text-4xl font-bold sm:text-5xl md:text-6xl xl:text-7xl", children: step.title }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 max-w-md text-lg leading-8 text-slate-600", children: step.description })
@@ -774,7 +792,7 @@ function HeroSection() {
                     rippleColor: "rgba(255,255,255,0.35)",
                     className: "min-w-55 bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.72)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.86)]",
                     onClick: () => {
-                      window.location.hash = "download";
+                      window.location.href = downloadActions[0].href;
                     },
                     children: "Download App"
                   }
@@ -933,7 +951,7 @@ function SiteHeader() {
               },
               link.href
             )),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#download", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: downloadActions[0].href, children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
               RippleButton,
               {
                 rippleColor: "rgba(255,255,255,0.32)",
@@ -980,7 +998,15 @@ function SiteHeader() {
               },
               link.href
             )),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#download", onClick: () => setOpen(false), className: "btn-primary mt-4 w-fit", children: "Download App" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "a",
+              {
+                href: downloadActions[0].href,
+                onClick: () => setOpen(false),
+                className: "btn-primary mt-4 w-fit",
+                children: "Download App"
+              }
+            )
           ] })
         ] })
       ]

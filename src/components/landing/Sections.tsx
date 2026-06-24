@@ -7,7 +7,7 @@ import phonePlanner from "@/assets/route-planner.png";
 import qrNfcPhone from "@/assets/qr-nfc-screen.png";
 import { RippleButton } from "@/components/ui/ripple-button";
 import { SiteFooter } from "./SiteFooter";
-import { featureItems, heroWords, journeyPoints } from "@/content/landing";
+import { downloadActions, featureItems, heroWords, journeyPoints } from "@/content/landing";
 import { RouteGeoJsonMap } from "./RouteGeoJsonMap";
 import { TransitMapStory } from "./TransitMapStory";
 
@@ -147,7 +147,7 @@ export function HeroSection() {
               rippleColor="rgba(255,255,255,0.35)"
               className="min-w-55 bg-primary px-6 py-3 text-base text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.72)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.86)]"
               onClick={() => {
-                window.location.hash = "download";
+                window.location.href = downloadActions[0].href;
               }}
             >
               Download App

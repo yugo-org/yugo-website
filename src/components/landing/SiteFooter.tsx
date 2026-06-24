@@ -1,18 +1,12 @@
 import { RippleButton } from "../ui/ripple-button";
-import {
-  downloadActions,
-  footerColumns,
-} from "@/content/landing";
+import { downloadActions, footerColumns } from "@/content/landing";
 import phoneScreenAndroid from "@/assets/phone-screen-android.png";
 import phoneScreen from "@/assets/phone-screen.png";
 import { BrandLogo } from "./BrandLogo";
-import { Instagram } from "lucide-react";
-
-
 
 export function SiteFooter() {
   return (
-    <footer id="download" className="bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12">
+    <footer className="bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12">
       <div className="container-x border-b border-border pb-16">
         <div className="grid items-center gap-10 text-center lg:grid-cols-[1fr_auto] lg:text-left">
           <div>
@@ -82,8 +76,13 @@ export function SiteFooter() {
             <div className="mb-4 text-sm font-semibold text-slate-900">{column.heading}</div>
             <ul className="space-y-2.5 text-sm">
               {column.links.map((link) => (
-                <li key={link} className="text-slate-500">
-                  {link}
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="relative inline-flex text-slate-500 transition-colors hover:text-slate-950 focus-visible:text-slate-950 focus-visible:outline-none after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:opacity-0 after:transition-all after:duration-200 hover:after:scale-x-100 hover:after:opacity-70 focus-visible:after:scale-x-100 focus-visible:after:opacity-100"
+                  >
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -93,7 +92,9 @@ export function SiteFooter() {
       <div className="container-x mt-14 flex flex-col justify-between gap-3 border-t border-[#ddd5ea] pt-8 text-xs text-slate-500 sm:flex-row">
         <p>© 2025 Yugo · Kathmandu, Nepal</p>
         <div className="container-social ">
-            <a href="https://yugoo.online" className="underline hover:text-primary">yugoo.online</a>
+          <a href="https://yugoo.online" className="underline hover:text-primary">
+            yugoo.online
+          </a>
         </div>
       </div>
     </footer>
