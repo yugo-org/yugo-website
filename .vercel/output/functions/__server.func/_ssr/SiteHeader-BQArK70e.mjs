@@ -4,7 +4,7 @@ import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { c as clsx } from "../_libs/clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
 import { D as Download, G as Github, A as ArrowRight, M as Menu, X, S as ShieldCheck, a as MapPin, R as Route } from "../_libs/lucide-react.mjs";
-import { u as useScroll, a as useMotionValueEvent } from "../_libs/framer-motion.mjs";
+import { u as useScroll, a as useMotionValueEvent, b as useTransform, c as useSpring, m as motion } from "../_libs/framer-motion.mjs";
 const liveTrackingPhone = "/assets/phone-live-tracking-BVTKDm3y.png";
 const phoneScreen = "/assets/phone-screen-BprIGz92.png";
 const phonePlanner = "/assets/route-planner-CoGHWelo.png";
@@ -344,19 +344,45 @@ const storySteps = [
   {
     label: "01",
     title: "Start Your Journey",
-    description: "The route comes from the same network data that powers the planner."
+    description: "The route comes from the same network data that powers the planner.",
+    image: phonePlanner,
+    imageAlt: "Yugo route planner screen",
+    accent: "#7C3AED"
   },
   {
     label: "02",
-    title: "Live Tracking",
-    description: "The bus moves first, and the completed route follows it."
+    title: "Choose How To Ride",
+    description: "Tap, route, and fare context stay visible before the trip begins.",
+    image: qrNfcPhone,
+    imageAlt: "Yugo tap to ride screen",
+    accent: "#F4B63F"
   },
   {
     label: "03",
+    title: "Live Tracking",
+    description: "The bus moves first, and the completed route follows it.",
+    image: liveTrackingPhone,
+    imageAlt: "Yugo live tracking screen",
+    accent: "#16A34A"
+  },
+  {
+    label: "04",
+    title: "Stay In Sync",
+    description: "The app keeps the active trip readable while the map carries the route.",
+    image: phoneScreen,
+    imageAlt: "Yugo home screen",
+    accent: "#2563EB"
+  },
+  {
+    label: "05",
     title: "Arrived",
-    description: "The full route is completed and visible on the map."
+    description: "The full route is completed and visible on the map.",
+    image: phoneScreenAndroid,
+    imageAlt: "Yugo Android screen",
+    accent: "#EC4899"
   }
 ];
+const ORBIT_STEP = 360 / storySteps.length;
 const ROUTE_PREFERRED_NAMES = [
   // "Purano Bus Park-Thimi",
   "Purano Bus Park - Thimi",
@@ -421,6 +447,23 @@ function routeSegment(coordinates, progress) {
   const target = clamp(progress, 0, 1);
   const segment = coordinates.filter((_coordinate, index) => ranges[index] <= target);
   return [...segment, interpolateRoutePoint(coordinates, target)];
+}
+function smoothStep(value) {
+  const target = clamp(value, 0, 1);
+  return target * target * (3 - 2 * target);
+}
+function mapRange(value, inputStart, inputEnd, outputStart, outputEnd) {
+  const progress = smoothStep((value - inputStart) / (inputEnd - inputStart));
+  return outputStart + (outputEnd - outputStart) * progress;
+}
+function storyScrollToBusProgress(value) {
+  const progress = clamp(value, 0, 1);
+  const stepSize = 1 / storySteps.length;
+  if (progress < stepSize) return mapRange(progress, 0, stepSize, 0, 0.06);
+  if (progress < stepSize * 2) return mapRange(progress, stepSize, stepSize * 2, 0.06, 0.14);
+  if (progress < stepSize * 3) return mapRange(progress, stepSize * 2, stepSize * 3, 0.14, 0.76);
+  if (progress < stepSize * 4) return mapRange(progress, stepSize * 3, stepSize * 4, 0.76, 0.92);
+  return mapRange(progress, stepSize * 4, 1, 0.92, 1);
 }
 function routeEndpointNames(routeName) {
   const [from, to] = routeName.split(/\s*-\s*/).map((value) => value.trim());
@@ -491,6 +534,184 @@ function createBusIcon(L) {
     `
   });
 }
+function shortestDelta(a, b) {
+  return ((a - b) % 360 + 540) % 360 - 180;
+}
+function OrbitPhoneCard({ index, rotation }) {
+  const step = storySteps[index];
+  const baseAngle = index * ORBIT_STEP;
+  const theta = useTransform(rotation, (value) => ((baseAngle + value) % 360 + 360) % 360);
+  const delta = useTransform(theta, (value) => shortestDelta(value, 180));
+  const absDelta = useTransform(delta, Math.abs);
+  const translate = useTransform(theta, (value) => {
+    const radians = value * Math.PI / 180;
+    const radius = 40;
+    return `translate3d(calc(${Math.cos(radians) * radius}vh), calc(${Math.sin(radians) * radius}vh), 0)`;
+  });
+  const onLeftArc = useTransform(theta, (value) => value > 70 && value < 290 ? 1 : 0);
+  const baseOpacity = useTransform(absDelta, [0, 34, 72, 118, 180], [1, 0.82, 0.48, 0.22, 0]);
+  const opacity = useTransform([baseOpacity, onLeftArc], ([base, visible]) => base * visible);
+  const scale = useTransform(absDelta, [0, 34, 72, 130], [1, 0.78, 0.56, 0.42]);
+  const blur = useTransform(absDelta, [0, 34, 72, 130], [0, 1.8, 5.5, 9]);
+  const filter = useTransform(blur, (value) => `blur(${value}px)`);
+  const height = useTransform(absDelta, [0, 28, 55, 110], [31, 30, 26, 22]);
+  const ratio = useTransform(absDelta, [0, 22, 42, 70], [1.62, 1.55, 0.94, 0.58]);
+  const width = useTransform([height, ratio], ([cardHeight, cardRatio]) => cardHeight * cardRatio);
+  const zIndex = useTransform(absDelta, (value) => {
+    if (value < 28) return 30;
+    if (value < 80) return 20;
+    return 10;
+  });
+  const shadow = useTransform(
+    absDelta,
+    (value) => value < 28 ? "0 28px 76px rgba(15,23,42,0.18), 0 10px 24px rgba(15,23,42,0.08)" : "0 18px 44px rgba(15,23,42,0.12)"
+  );
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    motion.div,
+    {
+      className: "absolute top-1/2 left-[112%]",
+      style: { filter, opacity, transform: translate, zIndex },
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        motion.div,
+        {
+          className: "relative overflow-hidden rounded-[1.55rem] border border-white/70 bg-white/82 p-2 backdrop-blur-xl",
+          style: {
+            boxShadow: shadow,
+            height: useTransform(height, (value) => `${value}vh`),
+            scale,
+            width: useTransform(width, (value) => `${value}vh`),
+            x: "-50%",
+            y: "-50%"
+          },
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 opacity-15", style: { background: step.accent } }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "img",
+              {
+                src: step.image,
+                alt: step.imageAlt,
+                className: "relative h-full w-full rounded-[1.15rem] object-contain",
+                draggable: false
+              }
+            )
+          ]
+        }
+      )
+    }
+  );
+}
+function PhoneOrbitLayer({ scrollProgress }) {
+  const rawRotation = useTransform(
+    scrollProgress,
+    [0, 1],
+    [180, 180 - storySteps.length * ORBIT_STEP]
+  );
+  const rotation = useSpring(rawRotation, {
+    damping: 24,
+    mass: 0.9,
+    stiffness: 82
+  });
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pointer-events-none absolute inset-y-0 left-0 z-600 hidden w-[47%] overflow-hidden lg:block", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 bg-[#f9f8f7]/64 backdrop-blur-sm" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-y-0 right-0 w-28 bg-gradient-to-r from-transparent to-[#f9f8f7]/78" }),
+      storySteps.map((step, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(OrbitPhoneCard, { index, rotation }, step.title))
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-0 z-600 overflow-hidden lg:hidden", children: storySteps.map((step, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+      MobileOrbitPhone,
+      {
+        image: step.image,
+        index,
+        scrollProgress
+      },
+      step.title
+    )) })
+  ] });
+}
+function MobileOrbitPhone({
+  image,
+  index,
+  scrollProgress
+}) {
+  const stepStart = index / storySteps.length;
+  const stepMiddle = (index + 0.5) / storySteps.length;
+  const stepEnd = (index + 1) / storySteps.length;
+  const opacity = useTransform(scrollProgress, [stepStart, stepMiddle, stepEnd], [0, 0.16, 0]);
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    motion.img,
+    {
+      src: image,
+      alt: "",
+      className: "absolute right-[-14%] bottom-[8%] h-[48vh] max-h-110 opacity-0 blur-[1px]",
+      draggable: false,
+      style: { opacity }
+    }
+  );
+}
+function StepTextStack({ scrollProgress }) {
+  const cardRefs = reactExports.useRef([]);
+  const activeIndexRef = reactExports.useRef(-1);
+  const gsapRef = reactExports.useRef(null);
+  reactExports.useEffect(() => {
+    let mounted = true;
+    async function loadGsap() {
+      const { default: gsap } = await import("../_libs/gsap.mjs");
+      if (!mounted) return;
+      gsapRef.current = gsap;
+      activeIndexRef.current = -1;
+      applyStack(scrollProgress.get());
+    }
+    void loadGsap();
+    return () => {
+      mounted = false;
+      gsapRef.current = null;
+    };
+  }, [scrollProgress]);
+  function applyStack(value) {
+    const gsap = gsapRef.current;
+    if (!gsap) return;
+    const activeIndex = Math.min(
+      storySteps.length - 1,
+      Math.max(0, Math.round(value * (storySteps.length - 1)))
+    );
+    if (activeIndex === activeIndexRef.current) return;
+    activeIndexRef.current = activeIndex;
+    cardRefs.current.forEach((card, index) => {
+      if (!card) return;
+      const distance = index - activeIndex;
+      const isActive = distance === 0;
+      const isNear = Math.abs(distance) === 1;
+      gsap.to(card, {
+        autoAlpha: isActive ? 1 : isNear ? 0.24 : 0,
+        duration: 0.58,
+        ease: "power3.out",
+        filter: isActive ? "blur(0px)" : isNear ? "blur(3px)" : "blur(8px)",
+        scale: isActive ? 1 : isNear ? 0.94 : 0.88,
+        y: distance * 34,
+        zIndex: storySteps.length - Math.abs(distance)
+      });
+    });
+  }
+  useMotionValueEvent(scrollProgress, "change", applyStack);
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-18 flex h-[calc(100svh-4.5rem)] w-full items-center lg:w-[43vw] lg:max-w-none lg:pl-[max(0px,calc((100vw-1280px)/2))]", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative h-100 w-full max-w-150", children: storySteps.map((step, index) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "article",
+    {
+      ref: (element) => {
+        cardRefs.current[index] = element;
+      },
+      className: "invisible absolute top-1/2 left-0 w-full -translate-y-1/2 rounded-[2rem] border border-white/55 bg-white/36 p-8 opacity-0 shadow-[0_30px_90px_-60px_rgba(15,23,42,0.72)] backdrop-blur-md sm:p-10",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-2.5 w-2.5 rounded-full", style: { background: step.accent } }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold uppercase tracking-[0.28em] text-primary", children: step.label })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-6 max-w-[10ch] font-display text-4xl font-bold text-slate-950 sm:text-5xl md:text-6xl xl:text-7xl", children: step.title }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 max-w-md text-lg leading-8 text-slate-600", children: step.description })
+      ]
+    },
+    step.title
+  )) }) });
+}
 function RouteStoryMap({
   route,
   scrollProgress
@@ -513,7 +734,7 @@ function RouteStoryMap({
   const syncProgress = reactExports.useCallback(
     (value) => {
       if (!busMarkerRef.current || !progressLineRef.current) return;
-      const busProgress = clamp((value - 0.08) / 0.82, 0, 1);
+      const busProgress = storyScrollToBusProgress(value);
       const completedCoordinates = routeSegment(route.coordinates, busProgress);
       const [lng, lat] = interpolateRoutePoint(route.coordinates, busProgress);
       const latLng = [lat, lng];
@@ -628,6 +849,7 @@ function RouteStoryMap({
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: mapRef, className: "absolute inset-0", "aria-label": "Kathmandu Valley route map" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.22),rgba(249,248,247,0.1)_42%,rgba(249,248,247,0.24))] lg:bg-[linear-gradient(90deg,rgba(249,248,247,0.96),rgba(249,248,247,0.78)_39%,rgba(249,248,247,0.08)_54%,rgba(249,248,247,0)_72%),linear-gradient(180deg,rgba(249,248,247,0.06),rgba(249,248,247,0.02)_42%,rgba(249,248,247,0.12))]" }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-y-0 left-0 z-500 w-full bg-[#f9f8f7]/48 backdrop-blur-[3px] lg:w-[47%] lg:bg-[#f9f8f7]/78 lg:backdrop-blur-sm" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(PhoneOrbitLayer, { scrollProgress }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pointer-events-none absolute top-5 left-1/2 z-1000 hidden max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/75 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_16px_44px_-30px_rgba(15,23,42,0.48)] backdrop-blur-xl sm:flex sm:px-5 sm:py-3 lg:left-[73.5%]", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-2.5 w-2.5 shrink-0 rounded-full bg-primary" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "max-w-28 truncate sm:max-w-36", children: route.destinationName }),
@@ -650,11 +872,14 @@ function TransitMapStory() {
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { ref: sectionRef, className: "relative border-b border-border bg-background", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-18 h-[calc(100svh-4.5rem)] overflow-hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, scrollProgress: scrollYProgress }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10 -mt-[calc(100svh-4.5rem)] px-6 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex min-h-[300vh] w-full max-w-152 flex-col justify-around py-[14vh] sm:py-[18vh] lg:w-[43vw] lg:max-w-none lg:pl-[max(0px,calc((100vw-1280px)/2))]", children: storySteps.map((step) => /* @__PURE__ */ jsxRuntimeExports.jsxs("article", { className: "text-slate-950", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold uppercase tracking-[0.28em] text-primary", children: step.label }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-5 max-w-[10ch] font-display text-4xl font-bold sm:text-5xl md:text-6xl xl:text-7xl", children: step.title }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 max-w-md text-lg leading-8 text-slate-600", children: step.description })
-    ] }, step.title)) }) })
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "div",
+      {
+        className: "relative z-700 -mt-[calc(100svh-4.5rem)] px-6 md:px-12",
+        style: { minHeight: `${storySteps.length * 100}vh` },
+        children: /* @__PURE__ */ jsxRuntimeExports.jsx(StepTextStack, { scrollProgress: scrollYProgress })
+      }
+    )
   ] });
 }
 function useReveal() {
