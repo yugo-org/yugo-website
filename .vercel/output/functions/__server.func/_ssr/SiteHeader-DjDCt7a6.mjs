@@ -1,9 +1,10 @@
 import { r as reactExports, j as jsxRuntimeExports, R as React } from "../_libs/react.mjs";
+import { L as Lenis } from "../_libs/lenis.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { c as clsx } from "../_libs/clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-import { A as ArrowRight, M as Menu, X, T as Timer, N as Navigation, R as Route, C as Check, S as ShieldCheck, a as MapPin, D as Download, G as Github } from "../_libs/lucide-react.mjs";
-import { u as useReducedMotion, a as useScroll, b as useTransform, m as motion, c as useMotionValueEvent } from "../_libs/framer-motion.mjs";
+import { A as ArrowRight, M as Menu, X, S as ShieldCheck, a as MapPin, R as Route, D as Download, G as Github } from "../_libs/lucide-react.mjs";
+import { u as useScroll, a as useMotionValueEvent } from "../_libs/framer-motion.mjs";
 const liveTrackingPhone = "/assets/phone-live-tracking-BVTKDm3y.png";
 const phoneScreen = "/assets/phone-screen-BprIGz92.png";
 const phonePlanner = "/assets/route-planner-CoGHWelo.png";
@@ -339,11 +340,32 @@ const storySteps = [
   }
 ];
 const ROUTE_PREFERRED_NAMES = [
-  "Purano Bus Park-Thimi",
+  // "Purano Bus Park-Thimi",
   "Purano Bus Park - Thimi",
   "Ratna Park-Lagankhel",
   "Ratna Park - Daksinkali"
 ];
+function useLenisScroll(enabled) {
+  reactExports.useEffect(() => {
+    if (!enabled) return;
+    const lenis = new Lenis({
+      lerp: 0.08,
+      smoothWheel: true,
+      touchMultiplier: 1.2,
+      wheelMultiplier: 0.85
+    });
+    let frameId = 0;
+    function raf(time) {
+      lenis.raf(time);
+      frameId = requestAnimationFrame(raf);
+    }
+    frameId = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(frameId);
+      lenis.destroy();
+    };
+  }, [enabled]);
+}
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
@@ -461,6 +483,15 @@ function RouteStoryMap({
   const progressLineRef = reactExports.useRef(null);
   const busMarkerRef = reactExports.useRef(null);
   const [ready, setReady] = reactExports.useState(false);
+  const focusRoutePoint = reactExports.useCallback((latLng) => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+    map.setView(latLng, 15, { animate: false });
+    const mapWidth = map.getSize().x;
+    if (mapWidth >= 1024) {
+      map.panBy([-mapWidth * 0.24, 0], { animate: false });
+    }
+  }, []);
   const syncProgress = reactExports.useCallback(
     (value) => {
       if (!busMarkerRef.current || !progressLineRef.current) return;
@@ -474,17 +505,9 @@ function RouteStoryMap({
       progressLineRef.current.setLatLngs(completedLatLngs);
       busMarkerRef.current.setLatLng(latLng);
       busMarkerRef.current.setOpacity(1);
-      if (busProgress > 0.94 && baseLineRef.current) {
-        mapInstanceRef.current?.fitBounds(baseLineRef.current.getBounds(), {
-          animate: false,
-          maxZoom: 13,
-          padding: [56, 56]
-        });
-        return;
-      }
-      mapInstanceRef.current?.setView(latLng, 15, { animate: false });
+      focusRoutePoint(latLng);
     },
-    [route.coordinates]
+    [focusRoutePoint, route.coordinates]
   );
   reactExports.useEffect(() => {
     if (!mapRef.current) return;
@@ -535,7 +558,7 @@ function RouteStoryMap({
       });
       baseLineRef.current = baseLine.addTo(map);
       progressLineRef.current = progressLine.addTo(map);
-      map.setView(latLngs[0], 15);
+      map.setView(latLngs[0], 15, { animate: false });
       L.circleMarker(latLngs[0], {
         color: "#ffffff",
         fillColor: "#f4b63f",
@@ -583,121 +606,38 @@ function RouteStoryMap({
   reactExports.useEffect(() => {
     syncProgress(scrollProgress.get());
   }, [ready, scrollProgress, syncProgress]);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative mx-auto h-[60vh] w-full max-w-165 overflow-hidden rounded-[28px] border border-border bg-[#f4f0ea] shadow-sm", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative h-[calc(100svh-4.5rem)] min-h-[560px] w-full overflow-hidden bg-[#f4f0ea] lg:min-h-[680px]", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: mapRef, className: "absolute inset-0", "aria-label": "Kathmandu Valley route map" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.08),rgba(249,248,247,0.02)_32%,rgba(249,248,247,0.1))]" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-x-5 top-2 z-[1000] flex items-center justify-between gap-4 rounded-2xl border border-border bg-white/90 px-4 py-3 text-slate-900 shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500", children: "From" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 truncate text-sm font-semibold", children: route.originName })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-medium text-slate-400", children: "to" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0 text-right", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500", children: "To" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 truncate text-sm font-semibold", children: route.destinationName })
-      ] })
-    ] }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.22),rgba(249,248,247,0.1)_42%,rgba(249,248,247,0.24))] lg:bg-[linear-gradient(90deg,rgba(249,248,247,0.96),rgba(249,248,247,0.78)_39%,rgba(249,248,247,0.08)_54%,rgba(249,248,247,0)_72%),linear-gradient(180deg,rgba(249,248,247,0.06),rgba(249,248,247,0.02)_42%,rgba(249,248,247,0.12))]" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute inset-y-0 left-0 z-[500] w-full bg-[#f9f8f7]/48 backdrop-blur-[3px] lg:w-[47%] lg:bg-[#f9f8f7]/78 lg:backdrop-blur-[8px]" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pointer-events-none absolute top-5 left-1/2 z-[1000] hidden max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/75 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_16px_44px_-30px_rgba(15,23,42,0.48)] backdrop-blur-xl sm:flex sm:px-5 sm:py-3 lg:left-[73.5%]", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-2.5 w-2.5 shrink-0 rounded-full bg-primary" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "max-w-28 truncate sm:max-w-36", children: route.destinationName }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-base text-slate-400", children: "→" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "max-w-28 truncate sm:max-w-36", children: route.originName })
+    ] }),
     !ready ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-[1001] flex items-center justify-center text-sm font-medium text-slate-500", children: "Loading route story" }) : null
   ] });
 }
 function TransitMapStory() {
   const sectionRef = reactExports.useRef(null);
   const route = useSelectedRoute();
-  const reduceMotion = useReducedMotion();
+  useLenisScroll(Boolean(route));
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"]
   });
-  const routeDraw = useTransform(scrollYProgress, [0.08, 0.9], [0, 1]);
-  const infoOpacity = useTransform(scrollYProgress, [0.34, 0.46], [0, 1]);
-  const arrivedOpacity = useTransform(scrollYProgress, [0.78, 0.92], [0, 1]);
-  const infoY = useTransform(infoOpacity, [0, 1], [24, 0]);
-  const arrivedScale = useTransform(arrivedOpacity, [0, 1], [0.96, 1]);
   if (!route) {
     return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { ref: sectionRef, className: "border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x px-6 py-20 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium text-slate-500", children: "Loading route story" }) }) });
   }
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { ref: sectionRef, className: "border-b border-border bg-background py-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x px-6 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid items-start gap-10 rounded-[40px] border border-border bg-[#f7f2ec] p-6 shadow-[0_26px_70px_-54px_rgba(15,23,42,0.38)] md:p-10 lg:grid-cols-[0.78fr_1.22fr]", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10", children: storySteps.map((step) => /* @__PURE__ */ jsxRuntimeExports.jsx("article", { className: "flex min-h-screen items-center py-18", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-md", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { ref: sectionRef, className: "relative border-b border-border bg-background", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-18 h-[calc(100svh-4.5rem)] overflow-hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, scrollProgress: scrollYProgress }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative z-10 -mt-[calc(100svh-4.5rem)] px-6 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex min-h-[300vh] w-full max-w-[38rem] flex-col justify-around py-[14vh] sm:py-[18vh] lg:w-[43vw] lg:max-w-none lg:pl-[max(0px,calc((100vw-1280px)/2))]", children: storySteps.map((step) => /* @__PURE__ */ jsxRuntimeExports.jsxs("article", { className: "text-slate-950", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold uppercase tracking-[0.28em] text-primary", children: step.label }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-5 font-display text-5xl font-bold text-slate-950 md:text-6xl", children: step.title }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 text-lg leading-8 text-slate-600", children: step.description })
-    ] }) }, step.title)) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-24 hidden h-screen items-center justify-center lg:flex", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, scrollProgress: scrollYProgress }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        motion.div,
-        {
-          className: "pointer-events-none absolute right-8 bottom-8 grid w-72 gap-3",
-          style: { opacity: infoOpacity, y: infoY },
-          children: [
-            { icon: Timer, label: "ETA", value: "8 minutes" },
-            { icon: Navigation, label: "Distance Remaining", value: "3.2 km" },
-            { icon: Route, label: "Current Route", value: route.name }
-          ].map((item) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "div",
-            {
-              className: "rounded-2xl border border-border bg-white/85 px-4 py-3 text-slate-900 shadow-[0_14px_34px_-24px_rgba(15,23,42,0.32)] backdrop-blur-xl",
-              children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(item.icon, { className: "h-4 w-4 text-primary" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] uppercase tracking-[0.18em] text-slate-500", children: item.label }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 text-sm font-semibold text-slate-900", children: item.value })
-                ] })
-              ] })
-            },
-            item.label
-          ))
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        motion.div,
-        {
-          className: "pointer-events-none absolute left-8 bottom-8 rounded-2xl border border-emerald-300/30 bg-emerald-300/12 px-5 py-4 text-emerald-950 shadow-[0_14px_34px_-24px_rgba(15,23,42,0.25)] backdrop-blur-xl",
-          style: { opacity: arrivedOpacity, scale: reduceMotion ? 1 : arrivedScale },
-          children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "flex h-9 w-9 items-center justify-center rounded-full bg-emerald-300 text-[#07111f]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-5 w-5" }) }) })
-        }
-      )
-    ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "lg:hidden", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, scrollProgress: scrollYProgress }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 space-y-3", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { className: "h-2 overflow-hidden rounded-full bg-muted", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          motion.div,
-          {
-            className: "h-full rounded-full bg-primary",
-            style: { scaleX: routeDraw }
-          }
-        ) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-slate-600", children: "Live tracking, ETA updates, and arrival confirmation are shown on the same route map." })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        motion.div,
-        {
-          className: "mt-6 rounded-2xl border border-emerald-300/30 bg-emerald-300/12 px-5 py-4 text-emerald-950 shadow-sm",
-          style: { opacity: arrivedOpacity, scale: reduceMotion ? 1 : arrivedScale },
-          children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "flex h-9 w-9 items-center justify-center rounded-full bg-emerald-300 text-[#07111f]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-5 w-5" }) }) })
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { className: "mt-4 grid gap-3", style: { opacity: infoOpacity, y: infoY }, children: [
-        { icon: Timer, label: "ETA", value: "8 minutes" },
-        { icon: Navigation, label: "Distance Remaining", value: "3.2 km" },
-        { icon: Route, label: "Current Route", value: route.name }
-      ].map((item) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "div",
-        {
-          className: "rounded-2xl border border-border bg-surface px-4 py-3 text-slate-900 shadow-sm",
-          children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(item.icon, { className: "h-4 w-4 text-primary" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] uppercase tracking-[0.18em] text-slate-500", children: item.label }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 text-sm font-semibold text-slate-900", children: item.value })
-            ] })
-          ] })
-        },
-        item.label
-      )) })
-    ] })
-  ] }) }) });
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-5 max-w-[10ch] font-display text-4xl font-bold sm:text-5xl md:text-6xl xl:text-7xl", children: step.title }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 max-w-md text-lg leading-8 text-slate-600", children: step.description })
+    ] }, step.title)) }) })
+  ] });
 }
 function useReveal() {
   reactExports.useEffect(() => {

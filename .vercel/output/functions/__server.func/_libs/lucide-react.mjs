@@ -75,20 +75,18 @@ const createLucideIcon = (iconName, iconNode) => {
   Component.displayName = toPascalCase(iconName);
   return Component;
 };
-const __iconNode$a = [
+const __iconNode$7 = [
   ["path", { d: "M5 12h14", key: "1ays0h" }],
   ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
 ];
-const ArrowRight = createLucideIcon("arrow-right", __iconNode$a);
-const __iconNode$9 = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
-const Check = createLucideIcon("check", __iconNode$9);
-const __iconNode$8 = [
+const ArrowRight = createLucideIcon("arrow-right", __iconNode$7);
+const __iconNode$6 = [
   ["path", { d: "M12 15V3", key: "m9g1x1" }],
   ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
   ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
 ];
-const Download = createLucideIcon("download", __iconNode$8);
-const __iconNode$7 = [
+const Download = createLucideIcon("download", __iconNode$6);
+const __iconNode$5 = [
   [
     "path",
     {
@@ -98,8 +96,8 @@ const __iconNode$7 = [
   ],
   ["path", { d: "M9 18c-4.51 2-5-2-7-2", key: "9comsn" }]
 ];
-const Github = createLucideIcon("github", __iconNode$7);
-const __iconNode$6 = [
+const Github = createLucideIcon("github", __iconNode$5);
+const __iconNode$4 = [
   [
     "path",
     {
@@ -109,24 +107,20 @@ const __iconNode$6 = [
   ],
   ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
 ];
-const MapPin = createLucideIcon("map-pin", __iconNode$6);
-const __iconNode$5 = [
+const MapPin = createLucideIcon("map-pin", __iconNode$4);
+const __iconNode$3 = [
   ["path", { d: "M4 5h16", key: "1tepv9" }],
   ["path", { d: "M4 12h16", key: "1lakjw" }],
   ["path", { d: "M4 19h16", key: "1djgab" }]
 ];
-const Menu = createLucideIcon("menu", __iconNode$5);
-const __iconNode$4 = [
-  ["polygon", { points: "3 11 22 2 13 21 11 13 3 11", key: "1ltx0t" }]
-];
-const Navigation = createLucideIcon("navigation", __iconNode$4);
-const __iconNode$3 = [
+const Menu = createLucideIcon("menu", __iconNode$3);
+const __iconNode$2 = [
   ["circle", { cx: "6", cy: "19", r: "3", key: "1kj8tv" }],
   ["path", { d: "M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15", key: "1d8sl" }],
   ["circle", { cx: "18", cy: "5", r: "3", key: "gq8acd" }]
 ];
-const Route = createLucideIcon("route", __iconNode$3);
-const __iconNode$2 = [
+const Route = createLucideIcon("route", __iconNode$2);
+const __iconNode$1 = [
   [
     "path",
     {
@@ -136,13 +130,7 @@ const __iconNode$2 = [
   ],
   ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
 ];
-const ShieldCheck = createLucideIcon("shield-check", __iconNode$2);
-const __iconNode$1 = [
-  ["line", { x1: "10", x2: "14", y1: "2", y2: "2", key: "14vaq8" }],
-  ["line", { x1: "12", x2: "15", y1: "14", y2: "11", key: "17fdiu" }],
-  ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
-];
-const Timer = createLucideIcon("timer", __iconNode$1);
+const ShieldCheck = createLucideIcon("shield-check", __iconNode$1);
 const __iconNode = [
   ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
@@ -150,14 +138,11 @@ const __iconNode = [
 const X = createLucideIcon("x", __iconNode);
 export {
   ArrowRight as A,
-  Check as C,
   Download as D,
   Github as G,
   Menu as M,
-  Navigation as N,
   Route as R,
   ShieldCheck as S,
-  Timer as T,
   X,
   MapPin as a
 };

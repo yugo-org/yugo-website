@@ -1,12 +1,5 @@
-import {
-  type MotionValue,
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import { Check, Navigation, Radio, Route, Timer } from "lucide-react";
+import { type MotionValue, useMotionValueEvent, useScroll } from "framer-motion";
+import Lenis from "lenis";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 
@@ -48,6 +41,32 @@ const ROUTE_PREFERRED_NAMES = [
   "Ratna Park-Lagankhel",
   "Ratna Park - Daksinkali",
 ];
+
+function useLenisScroll(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return;
+
+    const lenis = new Lenis({
+      lerp: 0.08,
+      smoothWheel: true,
+      touchMultiplier: 1.2,
+      wheelMultiplier: 0.85,
+    });
+    let frameId = 0;
+
+    function raf(time: number) {
+      lenis.raf(time);
+      frameId = requestAnimationFrame(raf);
+    }
+
+    frameId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      lenis.destroy();
+    };
+  }, [enabled]);
+}
 
 type LineFeature = Feature<Geometry> & {
   geometry: {
@@ -211,6 +230,17 @@ function RouteStoryMap({
   const busMarkerRef = useRef<import("leaflet").Marker | null>(null);
   const [ready, setReady] = useState(false);
 
+  const focusRoutePoint = useCallback((latLng: [number, number]) => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    map.setView(latLng, 15, { animate: false });
+    const mapWidth = map.getSize().x;
+    if (mapWidth >= 1024) {
+      map.panBy([-mapWidth * 0.24, 0], { animate: false });
+    }
+  }, []);
+
   const syncProgress = useCallback(
     (value: number) => {
       if (!busMarkerRef.current || !progressLineRef.current) return;
@@ -228,18 +258,9 @@ function RouteStoryMap({
       busMarkerRef.current.setLatLng(latLng);
       busMarkerRef.current.setOpacity(1);
 
-      if (busProgress > 0.94 && baseLineRef.current) {
-        mapInstanceRef.current?.fitBounds(baseLineRef.current.getBounds(), {
-          animate: false,
-          maxZoom: 13,
-          padding: [56, 56],
-        });
-        return;
-      }
-
-      mapInstanceRef.current?.setView(latLng, 15, { animate: false });
+      focusRoutePoint(latLng);
     },
-    [route.coordinates],
+    [focusRoutePoint, route.coordinates],
   );
 
   useEffect(() => {
@@ -298,7 +319,7 @@ function RouteStoryMap({
 
       baseLineRef.current = baseLine.addTo(map);
       progressLineRef.current = progressLine.addTo(map);
-      map.setView(latLngs[0], 15);
+      map.setView(latLngs[0], 15, { animate: false });
 
       L.circleMarker(latLngs[0], {
         color: "#ffffff",
@@ -357,28 +378,18 @@ function RouteStoryMap({
   }, [ready, scrollProgress, syncProgress]);
 
   return (
-    <div className="relative mx-auto h-[60vh] w-full max-w-165 overflow-hidden rounded-4xl border border-border bg-[#f4f0ea] shadow-sm">
+    <div className="relative h-[calc(100svh-4.5rem)] min-h-[560px] w-full overflow-hidden bg-[#f4f0ea] lg:min-h-[680px]">
       <div ref={mapRef} className="absolute inset-0" aria-label="Kathmandu Valley route map" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.08),rgba(249,248,247,0.02)_32%,rgba(249,248,247,0.1))]" />
-      <div className="pointer-events-none absolute inset-x-5 top-2 z-1000 flex items-center justify-between gap-4 rounded-2xl border border-border bg-white/90 px-4 py-3 text-slate-900 shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl">
-        <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0">
-          <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-              From
-            </p>
-            <p className="mt-1 truncate text-sm font-semibold">{route.destinationName}</p> {/* reverted as map is reverted too. */}
-          </div>
-          <span className="text-sm font-medium text-slate-400">to</span>
-          <div className="min-w-0 text-right">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-              To
-            </p>
-            <p className="mt-1 truncate text-sm font-semibold">{route.originName}</p>
-          </div>
-        </div>
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(249,248,247,0.22),rgba(249,248,247,0.1)_42%,rgba(249,248,247,0.24))] lg:bg-[linear-gradient(90deg,rgba(249,248,247,0.96),rgba(249,248,247,0.78)_39%,rgba(249,248,247,0.08)_54%,rgba(249,248,247,0)_72%),linear-gradient(180deg,rgba(249,248,247,0.06),rgba(249,248,247,0.02)_42%,rgba(249,248,247,0.12))]" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[500] w-full bg-[#f9f8f7]/48 backdrop-blur-[3px] lg:w-[47%] lg:bg-[#f9f8f7]/78 lg:backdrop-blur-[8px]" />
+      <div className="pointer-events-none absolute top-5 left-1/2 z-[1000] hidden max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/75 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_16px_44px_-30px_rgba(15,23,42,0.48)] backdrop-blur-xl sm:flex sm:px-5 sm:py-3 lg:left-[73.5%]">
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+        <span className="max-w-28 truncate sm:max-w-36">{route.destinationName}</span>
+        <span className="text-base text-slate-400">→</span>
+        <span className="max-w-28 truncate sm:max-w-36">{route.originName}</span>
       </div>
       {!ready ? (
-        <div className="absolute inset-0 z-1001 flex items-center justify-center text-sm font-medium text-slate-500">
+        <div className="absolute inset-0 z-[1001] flex items-center justify-center text-sm font-medium text-slate-500">
           Loading route story
         </div>
       ) : null}
@@ -389,18 +400,12 @@ function RouteStoryMap({
 export function TransitMapStory() {
   const sectionRef = useRef<HTMLElement>(null);
   const route = useSelectedRoute();
-  const reduceMotion = useReducedMotion();
+  useLenisScroll(Boolean(route));
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
-
-  const routeDraw: MotionValue<number> = useTransform(scrollYProgress, [0.08, 0.9], [0, 1]);
-  const infoOpacity = useTransform(scrollYProgress, [0.34, 0.46], [0, 1]);
-  const arrivedOpacity = useTransform(scrollYProgress, [0.78, 0.92], [0, 1]);
-  const infoY = useTransform(infoOpacity, [0, 1], [24, 0]);
-  const arrivedScale = useTransform(arrivedOpacity, [0, 1], [0.96, 1]);
 
   if (!route) {
     return (
@@ -413,33 +418,24 @@ export function TransitMapStory() {
   }
 
   return (
-    <section ref={sectionRef} className="border-b border-border bg-background">
-      <div className="container-x grid items-start gap-10 px-6 md:px-12 lg:grid-cols-[0.78fr_1.22fr]">
-        <div className="relative z-10">
+    <section ref={sectionRef} className="relative border-b border-border bg-background">
+      <div className="sticky top-18 h-[calc(100svh-4.5rem)] overflow-hidden">
+        <RouteStoryMap route={route} scrollProgress={scrollYProgress} />
+      </div>
+
+      <div className="relative z-10 -mt-[calc(100svh-4.5rem)] px-6 md:px-12">
+        <div className="flex min-h-[300vh] w-full max-w-[38rem] flex-col justify-around py-[14vh] sm:py-[18vh] lg:w-[43vw] lg:max-w-none lg:pl-[max(0px,calc((100vw-1280px)/2))]">
           {storySteps.map((step) => (
-            <article key={step.title} className="flex min-h-screen items-center py-24">
-              <div className="max-w-md">
-                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary">
-                  {step.label}
-                </p>
-                <h2 className="mt-5 font-display text-5xl font-bold text-slate-950 md:text-6xl">
-                  {step.title}
-                </h2>
-                <p className="mt-5 text-lg leading-8 text-slate-600">{step.description}</p>
-              </div>
+            <article key={step.title} className="text-slate-950">
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary">
+                {step.label}
+              </p>
+              <h2 className="mt-5 max-w-[10ch] font-display text-4xl font-bold sm:text-5xl md:text-6xl xl:text-7xl">
+                {step.title}
+              </h2>
+              <p className="mt-5 max-w-md text-lg leading-8 text-slate-600">{step.description}</p>
             </article>
           ))}
-        </div>
-
-        <div className="sticky top-24 hidden h-screen items-center justify-center lg:flex">
-          <div className="relative w-full">
-            <RouteStoryMap route={route} scrollProgress={scrollYProgress} />
-          </div>
-        </div>
-
-        <div className="lg:hidden">
-          <RouteStoryMap route={route} scrollProgress={scrollYProgress} />
-          {/* <div className="mt-6 space-y-3"> */}
         </div>
       </div>
     </section>
