@@ -1,6 +1,6 @@
 import { r as reactExports, j as jsxRuntimeExports, R as React } from "../_libs/react.mjs";
-import { n as navLinks, d as downloadActions, D as DASHBOARD_URL, o as operatorBullets, a as faqItems, f as footerColumns, h as heroWords, j as journeyPoints, b as featureItems } from "./router-CYcYAU8O.mjs";
 import { g as gsapWithCSS, S as ScrollTrigger } from "../_libs/gsap.mjs";
+import { n as navLinks, d as downloadActions, D as DASHBOARD_URL, o as operatorBullets, b as faqItems, f as footerCtas, a as footerColumns, h as heroWords, j as journeyPoints, c as featureItems } from "./router-dx0-q5nK.mjs";
 import { L as Lenis } from "../_libs/lenis.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { c as clsx } from "../_libs/clsx.mjs";
@@ -98,7 +98,7 @@ function SiteFooter() {
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-4xl font-bold text-slate-950 md:text-6xl", children: "Your city. Your ride." }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mx-auto mt-6 max-w-2xl text-lg text-slate-600 lg:mx-0", children: "Available for Android. Built for Kathmandu Valley's pilot transit workflow with a cleaner rider and operator experience." }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 flex flex-wrap justify-center gap-4 lg:justify-start", children: downloadActions.map(
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 flex flex-wrap justify-center gap-4 lg:justify-start", children: footerCtas.map(
           (action) => action.variant === "primary" ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
             RippleButton,
             {
@@ -472,6 +472,7 @@ const ROUTE_PREFERRED_NAMES = [
   "Ratna Park - Daksinkali"
 ];
 function useLenisScroll(enabled) {
+  const lenisRef = reactExports.useRef(null);
   reactExports.useEffect(() => {
     if (!enabled) return;
     const lenis = new Lenis({
@@ -480,6 +481,7 @@ function useLenisScroll(enabled) {
       touchMultiplier: 1,
       wheelMultiplier: 0.85
     });
+    lenisRef.current = lenis;
     let frameId = 0;
     function raf(time) {
       lenis.raf(time);
@@ -489,8 +491,45 @@ function useLenisScroll(enabled) {
     return () => {
       cancelAnimationFrame(frameId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, [enabled]);
+  return lenisRef;
+}
+function useStepSnap(lenisRef, sectionRef, enabled) {
+  reactExports.useEffect(() => {
+    if (!enabled) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let settleTimer = 0;
+    const snap = () => {
+      const lenis = lenisRef.current;
+      const section = sectionRef.current;
+      if (!lenis || !section) return;
+      const total = section.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      const progress = (window.scrollY - sectionTop) / total;
+      if (progress < 0.02 || progress > 0.98) return;
+      const count = storySteps.length;
+      const index = clamp(Math.round(progress * count - 0.5), 0, count - 1);
+      const target = sectionTop + (index + 0.5) / count * total;
+      if (Math.abs(target - window.scrollY) > 4) {
+        lenis.scrollTo(target, {
+          duration: 0.85,
+          easing: (t) => 1 - Math.pow(1 - t, 3)
+        });
+      }
+    };
+    const onScroll = () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(snap, 140);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(settleTimer);
+    };
+  }, [enabled, lenisRef, sectionRef]);
 }
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -725,6 +764,7 @@ function StepTextStack({ scrollProgress }) {
   const outerRefs = reactExports.useRef([]);
   const innerRefs = reactExports.useRef([]);
   const activeIndexRef = reactExports.useRef(-1);
+  const timelineRef = reactExports.useRef(null);
   const gsapRef = reactExports.useRef(null);
   reactExports.useEffect(() => {
     let mounted = true;
@@ -761,12 +801,14 @@ function StepTextStack({ scrollProgress }) {
     const currentOuter = outerRefs.current[activeIndex];
     const currentInner = innerRefs.current[activeIndex];
     if (!currentSection || !currentOuter || !currentInner) return;
+    timelineRef.current?.kill();
     const timeline = gsap2.timeline({
       defaults: {
-        duration: 1.05,
+        duration: 0.7,
         ease: "power3.inOut"
       }
     });
+    timelineRef.current = timeline;
     if (previousIndex >= 0) {
       const previousSection = sectionRefs.current[previousIndex];
       const previousOuter = outerRefs.current[previousIndex];
@@ -794,7 +836,7 @@ function StepTextStack({ scrollProgress }) {
     );
   }
   useMotionValueEvent(scrollProgress, "change", applyStack);
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-18 flex h-[calc(100svh-4.5rem)] w-full items-start pt-[8vh] lg:w-[43vw] lg:max-w-none lg:pl-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative h-[34vh] min-h-68 w-full max-w-132 overflow-hidden", children: storySteps.map((step, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-18 flex h-[calc(100svh-4.5rem)] w-full items-start pt-[6vh] lg:w-[43vw] lg:max-w-none lg:pl-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative h-[42vh] min-h-80 w-full max-w-132 overflow-hidden", children: storySteps.map((step, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(
     "article",
     {
       ref: (element) => {
@@ -824,7 +866,7 @@ function StepTextStack({ scrollProgress }) {
                   "h2",
                   {
                     "data-step-item": true,
-                    className: "mt-5 max-w-[11ch] font-display text-4xl font-bold leading-[0.95] text-slate-950 sm:text-5xl md:text-6xl lg:text-6xl xl:text-[4.8rem]",
+                    className: "mt-5 max-w-[13ch] font-display text-4xl font-bold leading-[0.95] text-slate-950 sm:text-5xl md:text-6xl lg:text-6xl xl:text-[4.2rem]",
                     children: step.title
                   }
                 ),
@@ -995,7 +1037,8 @@ function RouteStoryMap({
 function TransitMapStory() {
   const sectionRef = reactExports.useRef(null);
   const route = useSelectedRoute();
-  useLenisScroll(Boolean(route));
+  const lenisRef = useLenisScroll(Boolean(route));
+  useStepSnap(lenisRef, sectionRef, Boolean(route));
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"]
@@ -1003,18 +1046,19 @@ function TransitMapStory() {
   if (!route) {
     return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { ref: sectionRef, className: "border-b border-border bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-x px-6 py-20 md:px-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium text-slate-500", children: "Loading route story" }) }) });
   }
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { ref: sectionRef, className: "relative border-b border-border bg-background", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { ref: sectionRef, className: "relative isolate border-b border-border bg-background", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticky top-18 h-[calc(100svh-4.5rem)] overflow-hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsx(RouteStoryMap, { route, scrollProgress: scrollYProgress }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(
       "div",
       {
         className: "relative z-700 -mt-[calc(100svh-4.5rem)] px-6 md:px-12",
-        style: { minHeight: `${storySteps.length * 135}vh` },
+        style: { minHeight: `${storySteps.length * 100}vh` },
         children: /* @__PURE__ */ jsxRuntimeExports.jsx(StepTextStack, { scrollProgress: scrollYProgress })
       }
     )
   ] });
 }
+gsapWithCSS.registerPlugin(ScrollTrigger);
 function useReveal() {
   reactExports.useEffect(() => {
     const elements = document.querySelectorAll("[data-reveal]");
@@ -1050,9 +1094,33 @@ function useCountUp(target, trigger, duration = 1400) {
   return value;
 }
 function PhoneStackShowcase({ variant = "trio" }) {
+  const rootRef = reactExports.useRef(null);
+  reactExports.useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const sides = root.querySelectorAll('[data-parallax="side"]');
+    const center = root.querySelectorAll('[data-parallax="center"]');
+    if (!sides.length && !center.length) return;
+    const tl = gsapWithCSS.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: root,
+        start: "top 85%",
+        end: "bottom top",
+        scrub: 1
+      }
+    });
+    tl.to(sides, { y: -16 }, 0).to(center, { y: -44 }, 0);
+    return () => {
+      tl.scrollTrigger?.kill();
+      tl.kill();
+    };
+  }, []);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "div",
     {
+      ref: rootRef,
       className: `relative w-full ${variant === "quad" ? "h-108 max-w-210 sm:h-130 lg:h-145" : "h-100 max-w-190 sm:h-125 lg:h-140"}`,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-x-0 bottom-[10%] h-28 bg-[radial-gradient(ellipse_at_center,rgba(91,33,182,0.14),transparent_72%)]" }),
@@ -1078,36 +1146,39 @@ function PhoneStackShowcase({ variant = "trio" }) {
             }
           )
         ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute inset-x-0 top-[6%] bottom-0", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute left-[2%] top-[27%] w-[38%] rotate-[-16deg] opacity-92 sm:left-[7%] sm:w-[36%] md:left-[12%] md:top-[20%] md:w-[35%] md:rotate-[-18deg] md:opacity-95", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
             "img",
             {
               src: qrNfcPhone,
               alt: "Yugo tap to ride screen",
               width: 480,
               height: 960,
-              className: "absolute left-[2%] top-[27%] block w-[38%] rotate-[-16deg] opacity-92 drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] sm:left-[7%] sm:w-[36%] md:left-[12%] md:top-[20%] md:w-[35%] md:rotate-[-18deg] md:opacity-95 md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
+              "data-parallax": "side",
+              className: "w-full drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
             }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
+          ) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute left-1/2 top-[6%] z-10 w-[58%] -translate-x-1/2 sm:top-[3%] sm:w-[54%] md:top-[1%] md:w-[51%]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
             "img",
             {
               src: phonePlanner,
               alt: "Yugo route planner screen",
               width: 580,
               height: 1130,
-              className: "absolute left-1/2 top-[6%] z-10 w-[58%] -translate-x-1/2 drop-shadow-[0_24px_38px_rgba(15,15,15,0.15)] sm:top-[3%] sm:w-[54%] md:top-[1%] md:w-[51%] md:drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
+              "data-parallax": "center",
+              className: "w-full drop-shadow-[0_24px_38px_rgba(15,15,15,0.15)] md:drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
             }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
+          ) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute top-[27%] right-[2%] w-[38%] rotate-16 opacity-92 sm:right-[7%] sm:w-[36%] md:top-[20%] md:right-[12%] md:w-[35%] md:rotate-18 md:opacity-95", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
             "img",
             {
               src: liveTrackingPhone,
               alt: "Yugo live tracking screen",
               width: 480,
               height: 960,
-              className: "absolute top-[27%] right-[2%] block w-[38%] rotate-16 opacity-92 drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] sm:right-[7%] sm:w-[36%] md:top-[20%] md:right-[12%] md:w-[35%] md:rotate-18 md:opacity-95 md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
+              "data-parallax": "side",
+              className: "w-full drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
             }
-          )
+          ) })
         ] })
       ]
     }
@@ -1121,20 +1192,19 @@ function HeroSection() {
       className: "border-b border-border bg-background pt-36 pb-24 md:pt-44 md:pb-28",
       children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x grid items-bottom gap-14 px-6 md:px-12 lg:grid-cols-[1.05fr_0.95fr]", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "word-stagger font-display text-5xl font-bold text-slate-950 sm:text-6xl lg:text-7xl", children: heroWords.map((word, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "span",
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "h1",
             {
-              className: "mr-3 block last:mr-0",
-              style: { animationDelay: `${index * 0.12}s` },
-              children: word
-            },
-            word
-          )) }),
+              className: "font-display text-5xl font-bold text-slate-950 opacity-0 sm:text-6xl lg:text-7xl",
+              style: { animation: "word-fade 0.6s 0.05s ease-out forwards" },
+              children: heroWords.map((word) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mr-3 block last:mr-0", children: word }, word))
+            }
+          ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             "p",
             {
               className: "mt-7 max-w-2xl text-lg leading-8 text-slate-600 opacity-0",
-              style: { animation: "word-fade 0.7s 0.5s ease-out forwards" },
+              style: { animation: "word-fade 0.6s 0.18s ease-out forwards" },
               children: "Yugo replaces cash fares with a phone-based tap system that stays dependable in real transport conditions, from offline operation to live route planning."
             }
           ),
@@ -1142,7 +1212,7 @@ function HeroSection() {
             "div",
             {
               className: "mt-10 flex flex-wrap gap-4 opacity-0",
-              style: { animation: "word-fade 0.7s 0.65s ease-out forwards" },
+              style: { animation: "word-fade 0.6s 0.3s ease-out forwards" },
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(
                   RippleButton,
@@ -1160,7 +1230,14 @@ function HeroSection() {
             }
           )
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative flex justify-center lg:justify-end", children: /* @__PURE__ */ jsxRuntimeExports.jsx(PhoneStackShowcase, {}) })
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "div",
+          {
+            className: "relative flex justify-center opacity-0 lg:justify-end",
+            style: { animation: "word-fade 0.7s 0.25s ease-out forwards" },
+            children: /* @__PURE__ */ jsxRuntimeExports.jsx(PhoneStackShowcase, {})
+          }
+        )
       ] })
     }
   );
@@ -1336,7 +1413,7 @@ function SiteHeader() {
               RippleButton,
               {
                 rippleColor: "rgba(91,33,182,0.18)",
-                className: "min-w-40 border border-primary bg-transparent text-primary transition-colors duration-200 hover:bg-primary hover:text-white",
+                className: "min-w-40 border border-primary bg-transparent text-primary transition-colors duration-300 before:absolute before:inset-0 before:origin-left before:scale-x-0 before:bg-primary before:transition-transform before:duration-300 before:ease-out hover:text-white hover:before:scale-x-100",
                 children: [
                   "Get Started ",
                   /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })

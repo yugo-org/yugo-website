@@ -75,11 +75,17 @@ const createLucideIcon = (iconName, iconNode) => {
   Component.displayName = toPascalCase(iconName);
   return Component;
 };
-const __iconNode$7 = [
+const __iconNode$8 = [
   ["path", { d: "M5 12h14", key: "1ays0h" }],
   ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
 ];
-const ArrowRight = createLucideIcon("arrow-right", __iconNode$7);
+const ArrowRight = createLucideIcon("arrow-right", __iconNode$8);
+const __iconNode$7 = [
+  ["path", { d: "M12 15V3", key: "m9g1x1" }],
+  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
+  ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
+];
+const Download = createLucideIcon("download", __iconNode$7);
 const __iconNode$6 = [
   [
     "path",
@@ -139,6 +145,7 @@ const __iconNode = [
 const X = createLucideIcon("x", __iconNode);
 export {
   ArrowRight as A,
+  Download as D,
   Github as G,
   MapPin as M,
   Route as R,

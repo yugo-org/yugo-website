@@ -52,7 +52,7 @@ export function SiteHeader() {
           <a href={downloadActions[0].href}>
             <RippleButton
               rippleColor="rgba(91,33,182,0.18)"
-              className="min-w-40 border border-primary bg-transparent text-primary transition-colors duration-200 hover:bg-primary hover:text-white"
+              className="min-w-40 border border-primary bg-transparent text-primary transition-colors duration-300 before:absolute before:inset-0 before:origin-left before:scale-x-0 before:bg-primary before:transition-transform before:duration-300 before:ease-out hover:text-white hover:before:scale-x-100"
             >
               Get Started <ArrowRight className="h-4 w-4" />
             </RippleButton>

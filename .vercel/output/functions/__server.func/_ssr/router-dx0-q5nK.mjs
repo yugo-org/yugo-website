@@ -2,7 +2,7 @@ import { Q as QueryClient } from "../_libs/tanstack__query-core.mjs";
 import { Q as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
 import { c as createRouter, a as createRootRouteWithContext, u as useRouter, L as Link, O as Outlet, H as HeadContent, S as Scripts, b as createFileRoute, l as lazyRouteComponent } from "../_libs/tanstack__react-router.mjs";
 import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
-import { U as UserPlus, G as Github, S as ShieldCheck, M as MapPin, R as Route$3 } from "../_libs/lucide-react.mjs";
+import { U as UserPlus, G as Github, D as Download, S as ShieldCheck, M as MapPin, R as Route$3 } from "../_libs/lucide-react.mjs";
 import "../_libs/tanstack__router-core.mjs";
 import "../_libs/tanstack__history.mjs";
 import "../_libs/cookie-es.mjs";
@@ -16,7 +16,7 @@ import "crypto";
 import "async_hooks";
 import "stream";
 import "../_libs/isbot.mjs";
-const appCss = "/assets/styles-DrGgHXZF.css";
+const appCss = "/assets/styles-BWoS9yiC.css";
 const SITE_NAME = "Yugo";
 const SITE_URL = "https://yugoo.online";
 const SITE_TITLE = `${SITE_NAME} - Smart Fare. Smarter Journeys.`;
@@ -224,6 +224,15 @@ const downloadActions = [
     variant: "secondary"
   }
 ];
+const footerCtas = [
+  {
+    label: "Download for Android",
+    href: "https://github.com/mesubash",
+    icon: Download,
+    variant: "primary"
+  },
+  downloadActions[1]
+];
 const footerColumns = [
   {
     heading: "Product",
@@ -241,7 +250,7 @@ const footerColumns = [
     ]
   }
 ];
-const $$splitComponentImporter$1 = () => import("./how-it-works-2KGhHlGC.mjs");
+const $$splitComponentImporter$1 = () => import("./how-it-works-CWO_hywp.mjs");
 const PAGE_TITLE = `How It Works | ${SITE_TITLE}`;
 const PAGE_DESCRIPTION = "Detailed overview of the Yugo rider flow, journey planning, live tracking, and operator workflow.";
 const Route$1 = createFileRoute("/how-it-works")({
@@ -283,7 +292,7 @@ const Route$1 = createFileRoute("/how-it-works")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-const $$splitComponentImporter = () => import("./index-BLb3D3Wx.mjs");
+const $$splitComponentImporter = () => import("./index-DNvQR46m.mjs");
 const Route = createFileRoute("/")({
   head: () => ({
     meta: [{
@@ -339,10 +348,11 @@ const router = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProper
 }, Symbol.toStringTag, { value: "Module" }));
 export {
   DASHBOARD_URL as D,
-  faqItems as a,
-  featureItems as b,
+  footerColumns as a,
+  faqItems as b,
+  featureItems as c,
   downloadActions as d,
-  footerColumns as f,
+  footerCtas as f,
   heroWords as h,
   journeyPoints as j,
   navLinks as n,

@@ -1,5 +1,5 @@
 import { RippleButton } from "../ui/ripple-button";
-import { downloadActions, footerColumns } from "@/content/landing";
+import { footerColumns, footerCtas } from "@/content/landing";
 import phoneScreenAndroid from "@/assets/phone-screen-android.webp";
 import phoneScreen from "@/assets/phone-screen.webp";
 import { BrandLogo } from "./BrandLogo";
@@ -18,7 +18,7 @@ export function SiteFooter() {
               cleaner rider and operator experience.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4 lg:justify-start">
-              {downloadActions.map((action) =>
+              {footerCtas.map((action) =>
                 action.variant === "primary" ? (
                   <RippleButton
                     key={action.label}

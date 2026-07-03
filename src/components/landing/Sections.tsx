@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 import liveTrackingPhone from "@/assets/phone-live-tracking.webp";
 import phoneScreen from "@/assets/phone-screen.webp";
 import phoneScreenAndroid from "@/assets/phone-screen-android.webp";
@@ -19,6 +22,8 @@ import {
 import { HowItWorksHero } from "./HowItWorksHero";
 import { RouteGeoJsonMap } from "./RouteGeoJsonMap";
 import { TransitMapStory } from "./TransitMapStory";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function useReveal() {
   useEffect(() => {
@@ -63,8 +68,39 @@ function useCountUp(target: number, trigger: boolean, duration = 1400) {
 }
 
 export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "quad" }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Depth on scroll: the center (foreground) phone drifts a little faster
+    // than the sides. No pinning, no hijacking.
+    const sides = root.querySelectorAll<HTMLElement>('[data-parallax="side"]');
+    const center = root.querySelectorAll<HTMLElement>('[data-parallax="center"]');
+    if (!sides.length && !center.length) return;
+
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: root,
+        start: "top 85%",
+        end: "bottom top",
+        scrub: 1,
+      },
+    });
+    tl.to(sides, { y: -16 }, 0).to(center, { y: -44 }, 0);
+
+    return () => {
+      tl.scrollTrigger?.kill();
+      tl.kill();
+    };
+  }, []);
+
   return (
     <div
+      ref={rootRef}
       className={`relative w-full ${
         variant === "quad"
           ? "h-108 max-w-210 sm:h-130 lg:h-145"
@@ -93,29 +129,38 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
         </div>
       ) : (
         <div className="absolute inset-x-0 top-[6%] bottom-0">
-          <img
-            src={qrNfcPhone}
-            alt="Yugo tap to ride screen"
-            width={480}
-            height={960}
-            className="absolute left-[2%] top-[27%] block w-[38%] rotate-[-16deg] opacity-92 drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] sm:left-[7%] sm:w-[36%] md:left-[12%] md:top-[20%] md:w-[35%] md:rotate-[-18deg] md:opacity-95 md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
-          />
+          <div className="absolute left-[2%] top-[27%] w-[38%] rotate-[-16deg] opacity-92 sm:left-[7%] sm:w-[36%] md:left-[12%] md:top-[20%] md:w-[35%] md:rotate-[-18deg] md:opacity-95">
+            <img
+              src={qrNfcPhone}
+              alt="Yugo tap to ride screen"
+              width={480}
+              height={960}
+              data-parallax="side"
+              className="w-full drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
+            />
+          </div>
 
-          <img
-            src={phonePlanner}
-            alt="Yugo route planner screen"
-            width={580}
-            height={1130}
-            className="absolute left-1/2 top-[6%] z-10 w-[58%] -translate-x-1/2 drop-shadow-[0_24px_38px_rgba(15,15,15,0.15)] sm:top-[3%] sm:w-[54%] md:top-[1%] md:w-[51%] md:drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
-          />
+          <div className="absolute left-1/2 top-[6%] z-10 w-[58%] -translate-x-1/2 sm:top-[3%] sm:w-[54%] md:top-[1%] md:w-[51%]">
+            <img
+              src={phonePlanner}
+              alt="Yugo route planner screen"
+              width={580}
+              height={1130}
+              data-parallax="center"
+              className="w-full drop-shadow-[0_24px_38px_rgba(15,15,15,0.15)] md:drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
+            />
+          </div>
 
-          <img
-            src={liveTrackingPhone}
-            alt="Yugo live tracking screen"
-            width={480}
-            height={960}
-            className="absolute top-[27%] right-[2%] block w-[38%] rotate-16 opacity-92 drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] sm:right-[7%] sm:w-[36%] md:top-[20%] md:right-[12%] md:w-[35%] md:rotate-18 md:opacity-95 md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
-          />
+          <div className="absolute top-[27%] right-[2%] w-[38%] rotate-16 opacity-92 sm:right-[7%] sm:w-[36%] md:top-[20%] md:right-[12%] md:w-[35%] md:rotate-18 md:opacity-95">
+            <img
+              src={liveTrackingPhone}
+              alt="Yugo live tracking screen"
+              width={480}
+              height={960}
+              data-parallax="side"
+              className="w-full drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
+            />
+          </div>
         </div>
       )}
     </div>
@@ -130,27 +175,26 @@ export function HeroSection() {
     >
       <div className="container-x grid items-bottom gap-14 px-6 md:px-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <h1 className="word-stagger font-display text-5xl font-bold text-slate-950 sm:text-6xl lg:text-7xl">
-            {heroWords.map((word, index) => (
-              <span
-                key={word}
-                className="mr-3 block last:mr-0"
-                style={{ animationDelay: `${index * 0.12}s` }}
-              >
+          <h1
+            className="font-display text-5xl font-bold text-slate-950 opacity-0 sm:text-6xl lg:text-7xl"
+            style={{ animation: "word-fade 0.6s 0.05s ease-out forwards" }}
+          >
+            {heroWords.map((word) => (
+              <span key={word} className="mr-3 block last:mr-0">
                 {word}
               </span>
             ))}
           </h1>
           <p
             className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 opacity-0"
-            style={{ animation: "word-fade 0.7s 0.5s ease-out forwards" }}
+            style={{ animation: "word-fade 0.6s 0.18s ease-out forwards" }}
           >
             Yugo replaces cash fares with a phone-based tap system that stays dependable in real
             transport conditions, from offline operation to live route planning.
           </p>
           <div
             className="mt-10 flex flex-wrap gap-4 opacity-0"
-            style={{ animation: "word-fade 0.7s 0.65s ease-out forwards" }}
+            style={{ animation: "word-fade 0.6s 0.3s ease-out forwards" }}
           >
             <RippleButton
               rippleColor="rgba(255,255,255,0.35)"
@@ -168,7 +212,10 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="relative flex justify-center lg:justify-end">
+        <div
+          className="relative flex justify-center opacity-0 lg:justify-end"
+          style={{ animation: "word-fade 0.7s 0.25s ease-out forwards" }}
+        >
           <PhoneStackShowcase />
         </div>
       </div>

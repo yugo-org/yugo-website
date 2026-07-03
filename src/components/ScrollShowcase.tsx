@@ -394,9 +394,9 @@ function PhoneModel({ children, float }: { children: React.ReactNode; float?: bo
         {children}
       </div>
       {/* side buttons */}
-      <span className="absolute -left-[2px] top-24 h-12 w-[3px] rounded-full bg-[#d8d0c3]" />
-      <span className="absolute -left-[2px] top-40 h-16 w-[3px] rounded-full bg-[#d8d0c3]" />
-      <span className="absolute -right-[2px] top-32 h-20 w-[3px] rounded-full bg-[#d8d0c3]" />
+      <span className="absolute -left-0.5 top-24 h-12 w-0.75 rounded-full bg-[#d8d0c3]" />
+      <span className="absolute -left-0.5 top-40 h-16 w-0.75 rounded-full bg-[#d8d0c3]" />
+      <span className="absolute -right-0.5 top-32 h-20 w-0.75 rounded-full bg-[#d8d0c3]" />
     </motion.div>
   );
 }

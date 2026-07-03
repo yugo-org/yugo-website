@@ -73,6 +73,8 @@ const ROUTE_PREFERRED_NAMES = [
 ];
 
 function useLenisScroll(enabled: boolean) {
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     if (!enabled) return;
 
@@ -82,6 +84,7 @@ function useLenisScroll(enabled: boolean) {
       touchMultiplier: 1,
       wheelMultiplier: 0.85,
     });
+    lenisRef.current = lenis;
     let frameId = 0;
 
     function raf(time: number) {
@@ -94,8 +97,62 @@ function useLenisScroll(enabled: boolean) {
     return () => {
       cancelAnimationFrame(frameId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, [enabled]);
+
+  return lenisRef;
+}
+
+// Snap the story to the nearest step center once scrolling settles, so the
+// section always reads step by step regardless of how fast the user flicks.
+function useStepSnap(
+  lenisRef: React.RefObject<Lenis | null>,
+  sectionRef: React.RefObject<HTMLElement | null>,
+  enabled: boolean,
+) {
+  useEffect(() => {
+    if (!enabled) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let settleTimer = 0;
+
+    const snap = () => {
+      const lenis = lenisRef.current;
+      const section = sectionRef.current;
+      if (!lenis || !section) return;
+
+      const total = section.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      const progress = (window.scrollY - sectionTop) / total;
+      // Only snap while inside the story; never trap entry/exit.
+      if (progress < 0.02 || progress > 0.98) return;
+
+      const count = storySteps.length;
+      const index = clamp(Math.round(progress * count - 0.5), 0, count - 1);
+      const target = sectionTop + ((index + 0.5) / count) * total;
+
+      if (Math.abs(target - window.scrollY) > 4) {
+        lenis.scrollTo(target, {
+          duration: 0.85,
+          easing: (t: number) => 1 - Math.pow(1 - t, 3),
+        });
+      }
+    };
+
+    const onScroll = () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(snap, 140);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(settleTimer);
+    };
+  }, [enabled, lenisRef, sectionRef]);
 }
 
 type LineFeature = Feature<Geometry> & {
@@ -405,6 +462,7 @@ function StepTextStack({ scrollProgress }: { scrollProgress: MotionValue<number>
   const outerRefs = useRef<Array<HTMLDivElement | null>>([]);
   const innerRefs = useRef<Array<HTMLDivElement | null>>([]);
   const activeIndexRef = useRef(-1);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const gsapRef = useRef<Awaited<typeof import("gsap")>["default"] | null>(null);
 
   useEffect(() => {
@@ -449,12 +507,17 @@ function StepTextStack({ scrollProgress }: { scrollProgress: MotionValue<number>
     const currentInner = innerRefs.current[activeIndex];
     if (!currentSection || !currentOuter || !currentInner) return;
 
+    // Kill any in-flight transition so fast boundary crossings can't stack
+    // timelines — that overlap is what made pacing feel random.
+    timelineRef.current?.kill();
+
     const timeline = gsap.timeline({
       defaults: {
-        duration: 1.05,
+        duration: 0.7,
         ease: "power3.inOut",
       },
     });
+    timelineRef.current = timeline;
 
     if (previousIndex >= 0) {
       const previousSection = sectionRefs.current[previousIndex];
@@ -494,8 +557,8 @@ function StepTextStack({ scrollProgress }: { scrollProgress: MotionValue<number>
   useMotionValueEvent(scrollProgress, "change", applyStack);
 
   return (
-    <div className="sticky top-18 flex h-[calc(100svh-4.5rem)] w-full items-start pt-[8vh] lg:w-[43vw] lg:max-w-none lg:pl-0">
-      <div className="relative h-[34vh] min-h-68 w-full max-w-132 overflow-hidden">
+    <div className="sticky top-18 flex h-[calc(100svh-4.5rem)] w-full items-start pt-[6vh] lg:w-[43vw] lg:max-w-none lg:pl-0">
+      <div className="relative h-[42vh] min-h-80 w-full max-w-132 overflow-hidden">
         {storySteps.map((step, index) => (
           <article
             key={step.title}
@@ -524,7 +587,7 @@ function StepTextStack({ scrollProgress }: { scrollProgress: MotionValue<number>
                 </div>
                 <h2
                   data-step-item
-                  className="mt-5 max-w-[11ch] font-display text-4xl font-bold leading-[0.95] text-slate-950 sm:text-5xl md:text-6xl lg:text-6xl xl:text-[4.8rem]"
+                  className="mt-5 max-w-[13ch] font-display text-4xl font-bold leading-[0.95] text-slate-950 sm:text-5xl md:text-6xl lg:text-6xl xl:text-[4.2rem]"
                 >
                   {step.title}
                 </h2>
@@ -728,7 +791,8 @@ function RouteStoryMap({
 export function TransitMapStory() {
   const sectionRef = useRef<HTMLElement>(null);
   const route = useSelectedRoute();
-  useLenisScroll(Boolean(route));
+  const lenisRef = useLenisScroll(Boolean(route));
+  useStepSnap(lenisRef, sectionRef, Boolean(route));
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -746,14 +810,14 @@ export function TransitMapStory() {
   }
 
   return (
-    <section ref={sectionRef} className="relative border-b border-border bg-background">
+    <section ref={sectionRef} className="relative isolate border-b border-border bg-background">
       <div className="sticky top-18 h-[calc(100svh-4.5rem)] overflow-hidden">
         <RouteStoryMap route={route} scrollProgress={scrollYProgress} />
       </div>
 
       <div
         className="relative z-700 -mt-[calc(100svh-4.5rem)] px-6 md:px-12"
-        style={{ minHeight: `${storySteps.length * 135}vh` }}
+        style={{ minHeight: `${storySteps.length * 100}vh` }}
       >
         <StepTextStack scrollProgress={scrollYProgress} />
       </div>

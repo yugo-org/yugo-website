@@ -1,4 +1,4 @@
-import { Github, MapPin, Route as RouteIcon, ShieldCheck, UserPlus } from "lucide-react";
+import { Download, Github, MapPin, Route as RouteIcon, ShieldCheck, UserPlus } from "lucide-react";
 
 export const DASHBOARD_URL = "https://web.yugoo.online";
 
@@ -85,6 +85,18 @@ export const downloadActions = [
     icon: Github,
     variant: "secondary" as const,
   },
+];
+
+// Footer CTA band: app download is the star here, GitHub for credibility.
+// TODO: replace href with the real Play Store / APK release link when live.
+export const footerCtas = [
+  {
+    label: "Download for Android",
+    href: "https://github.com/mesubash",
+    icon: Download,
+    variant: "primary" as const,
+  },
+  downloadActions[1],
 ];
 
 export const footerColumns = [
