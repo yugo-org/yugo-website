@@ -2,19 +2,37 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { HowItWorksPageSections } from "@/components/landing/Sections";
 import { SiteHeader } from "@/components/landing/SiteHeader";
-import { SITE_TITLE } from "@/lib/brand";
+import { faqItems } from "@/content/landing";
+import { SITE_TITLE, SITE_URL } from "@/lib/brand";
+
+const PAGE_TITLE = `How It Works | ${SITE_TITLE}`;
+const PAGE_DESCRIPTION =
+  "Detailed overview of the Yugo rider flow, journey planning, live tracking, and operator workflow.";
 
 export const Route = createFileRoute("/how-it-works")({
   head: () => ({
     meta: [
-      { title: `How It Works | ${SITE_TITLE}` },
+      { title: PAGE_TITLE },
+      { name: "description", content: PAGE_DESCRIPTION },
+      { property: "og:title", content: PAGE_TITLE },
+      { property: "og:description", content: PAGE_DESCRIPTION },
+      { property: "og:url", content: `${SITE_URL}/how-it-works` },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/how-it-works` }],
+    scripts: [
       {
-        name: "description",
-        content:
-          "Detailed overview of the Yugo rider flow, journey planning, live tracking, and operator workflow.",
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqItems.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+          })),
+        }),
       },
     ],
-    links: [{ rel: "canonical", href: "/how-it-works" }],
   }),
   component: HowItWorksPage,
 });

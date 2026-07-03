@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yugoo.online/sitemap.xml

@@ -9,11 +9,10 @@ import Lenis from "lenis";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 
-import liveTrackingPhone from "@/assets/phone-live-tracking.png";
-import phoneScreen from "@/assets/phone-screen.png";
-import phoneScreenAndroid from "@/assets/phone-screen-android.png";
-import phonePlanner from "@/assets/route-planner.png";
-import qrNfcPhone from "@/assets/qr-nfc-screen.png";
+import liveTrackingPhone from "@/assets/phone-live-tracking.webp";
+import phoneScreen from "@/assets/phone-screen.webp";
+import phonePlanner from "@/assets/route-planner.webp";
+import qrNfcPhone from "@/assets/qr-nfc-screen.webp";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { Map as LeafletMap, PathOptions, Polyline } from "leaflet";
 
@@ -22,43 +21,38 @@ const ROUTE_DATA_URL = "/routes/public-transport-routes.geojson";
 const storySteps = [
   {
     label: "01",
-    title: "Start Your Journey",
-    description: "The route comes from the same network data that powers the planner.",
+    title: "Plan The Route",
+    description: "Pick origin and destination — fare and arrival time show before you commit.",
     image: phonePlanner,
     imageAlt: "Yugo route planner screen",
     accent: "#7C3AED",
   },
   {
     label: "02",
-    title: "Choose How To Ride",
-    description: "Tap, route, and fare context stay visible before the trip begins.",
+    title: "Tap In As You Board",
+    description:
+      "One tap on the conductor's reader. Flat fares deduct instantly; distance fares place a small hold.",
     image: qrNfcPhone,
     imageAlt: "Yugo tap to ride screen",
     accent: "#F4B63F",
   },
   {
     label: "03",
-    title: "Live Tracking",
-    description: "The bus moves first, and the completed route follows it.",
+    title: "Ride With Live Tracking",
+    description:
+      "The bus reports its position as it moves. Watch it approach your stop in real time.",
     image: liveTrackingPhone,
     imageAlt: "Yugo live tracking screen",
     accent: "#16A34A",
   },
   {
     label: "04",
-    title: "Stay In Sync",
-    description: "The app keeps the active trip readable while the map carries the route.",
+    title: "Arrived — Fare Settled",
+    description:
+      "Tap out as you alight. The exact fare is charged and your wallet updates instantly.",
     image: phoneScreen,
-    imageAlt: "Yugo home screen",
+    imageAlt: "Yugo wallet home screen",
     accent: "#2563EB",
-  },
-  {
-    label: "05",
-    title: "Arrived",
-    description: "The full route is completed and visible on the map.",
-    image: phoneScreen,
-    imageAlt: "Yugo Android screen",
-    accent: "#EC4899",
   },
 ];
 
@@ -83,10 +77,10 @@ function useLenisScroll(enabled: boolean) {
     if (!enabled) return;
 
     const lenis = new Lenis({
-      lerp: 0.06,
+      lerp: 0.11,
       smoothWheel: true,
-      touchMultiplier: 0.72,
-      wheelMultiplier: 0.42,
+      touchMultiplier: 1,
+      wheelMultiplier: 0.85,
     });
     let frameId = 0;
 
@@ -186,11 +180,10 @@ function storyScrollToBusProgress(value: number) {
   const stepSize = 1 / storySteps.length;
 
   if (progress < stepSize) return mapRange(progress, 0, stepSize, 0, 0.06);
-  if (progress < stepSize * 2) return mapRange(progress, stepSize, stepSize * 2, 0.06, 0.14);
-  if (progress < stepSize * 3) return mapRange(progress, stepSize * 2, stepSize * 3, 0.14, 0.76);
-  if (progress < stepSize * 4) return mapRange(progress, stepSize * 3, stepSize * 4, 0.76, 0.92);
+  if (progress < stepSize * 2) return mapRange(progress, stepSize, stepSize * 2, 0.06, 0.16);
+  if (progress < stepSize * 3) return mapRange(progress, stepSize * 2, stepSize * 3, 0.16, 0.85);
 
-  return mapRange(progress, stepSize * 4, 1, 0.92, 1);
+  return mapRange(progress, stepSize * 3, 1, 0.85, 1);
 }
 
 function routeEndpointNames(routeName: string) {

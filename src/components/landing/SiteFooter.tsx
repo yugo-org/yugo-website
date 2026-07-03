@@ -1,7 +1,7 @@
 import { RippleButton } from "../ui/ripple-button";
 import { downloadActions, footerColumns } from "@/content/landing";
-import phoneScreenAndroid from "@/assets/phone-screen-android.png";
-import phoneScreen from "@/assets/phone-screen.png";
+import phoneScreenAndroid from "@/assets/phone-screen-android.webp";
+import phoneScreen from "@/assets/phone-screen.webp";
 import { BrandLogo } from "./BrandLogo";
 
 export function SiteFooter() {

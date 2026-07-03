@@ -1,13 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 
-import liveTrackingPhone from "@/assets/phone-live-tracking.png";
-import phoneScreen from "@/assets/phone-screen.png";
-import phoneScreenAndroid from "@/assets/phone-screen-android.png";
-import phonePlanner from "@/assets/route-planner.png";
-import qrNfcPhone from "@/assets/qr-nfc-screen.png";
+import liveTrackingPhone from "@/assets/phone-live-tracking.webp";
+import phoneScreen from "@/assets/phone-screen.webp";
+import phoneScreenAndroid from "@/assets/phone-screen-android.webp";
+import phonePlanner from "@/assets/route-planner.webp";
+import qrNfcPhone from "@/assets/qr-nfc-screen.webp";
 import { RippleButton } from "@/components/ui/ripple-button";
 import { SiteFooter } from "./SiteFooter";
-import { downloadActions, featureItems, heroWords, journeyPoints } from "@/content/landing";
+import {
+  DASHBOARD_URL,
+  downloadActions,
+  faqItems,
+  featureItems,
+  heroWords,
+  journeyPoints,
+  operatorBullets,
+} from "@/content/landing";
+import { HowItWorksHero } from "./HowItWorksHero";
 import { RouteGeoJsonMap } from "./RouteGeoJsonMap";
 import { TransitMapStory } from "./TransitMapStory";
 
@@ -94,7 +103,7 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
 
           <img
             src={phonePlanner}
-            alt="Yugo live tracking screen"
+            alt="Yugo route planner screen"
             width={580}
             height={1130}
             className="absolute left-1/2 top-[6%] z-10 w-[58%] -translate-x-1/2 drop-shadow-[0_24px_38px_rgba(15,15,15,0.15)] sm:top-[3%] sm:w-[54%] md:top-[1%] md:w-[51%] md:drop-shadow-[0_28px_42px_rgba(15,15,15,0.16)]"
@@ -102,7 +111,7 @@ export function PhoneStackShowcase({ variant = "trio" }: { variant?: "trio" | "q
 
           <img
             src={liveTrackingPhone}
-            alt="Yugo route planner screen"
+            alt="Yugo live tracking screen"
             width={480}
             height={960}
             className="absolute top-[27%] right-[2%] block w-[38%] rotate-16 opacity-92 drop-shadow-[0_18px_30px_rgba(15,15,15,0.11)] sm:right-[7%] sm:w-[36%] md:top-[20%] md:right-[12%] md:w-[35%] md:rotate-18 md:opacity-95 md:drop-shadow-[0_22px_34px_rgba(15,15,15,0.12)]"
@@ -150,7 +159,7 @@ export function HeroSection() {
                 window.location.href = downloadActions[0].href;
               }}
             >
-              Download App
+              Get Started
             </RippleButton>
 
             <a href="/how-it-works" className="btn-secondary">
@@ -160,27 +169,6 @@ export function HeroSection() {
         </div>
 
         <div className="relative flex justify-center lg:justify-end">
-          <PhoneStackShowcase />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function HowItWorksPageHero() {
-  return (
-    <section className="border-b border-border bg-background pt-32 pb-18 md:pt-40 md:pb-24">
-      <div className="container-x px-6 md:px-12">
-        <div className="mx-auto max-w-3xl text-center">
-          <h1 className="mt-4 font-display text-4xl font-bold text-slate-950 md:text-6xl">
-            The rider flow, operator view, and core product details in one place.
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-slate-600">
-            This page gathers the detailed product story so the landing page can stay focused while
-            the actual system flow remains fully explained.
-          </p>
-        </div>
-        <div className="mt-12 flex justify-center">
           <PhoneStackShowcase />
         </div>
       </div>
@@ -230,11 +218,11 @@ export function JourneySpotlightSection() {
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
           <div data-reveal className="reveal max-w-3xl">
             <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
-              Make the journey planner the part people remember.
+              Plan the whole trip before you board.
             </h2>
             <p className="mt-5 max-w-2xl text-lg text-slate-600">
-              This is the clearest trust signal on the page. Put the route model in front of the
-              rider and let the app explain the trip before they commit.
+              Pick where you are and where you're going. The planner searches real bus routes across
+              the valley and shows fare and arrival time up front.
             </p>
             <ul className="mt-12 space-y-4">
               {journeyPoints.map((point) => (
@@ -250,6 +238,65 @@ export function JourneySpotlightSection() {
             <RouteGeoJsonMap />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function OperatorsSection() {
+  return (
+    <section id="operators" className="section-pad border-b border-border bg-background">
+      <div className="container-x">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div data-reveal className="reveal max-w-xl">
+            <p className="text-sm font-semibold tracking-widest text-primary uppercase">
+              For bus companies
+            </p>
+            <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">
+              Run the fleet from one dashboard.
+            </h2>
+            <p className="mt-5 text-lg text-slate-600">
+              Everything operational lives at the operator dashboard — no spreadsheets, no phone
+              calls to find a bus.
+            </p>
+            <a
+              href={DASHBOARD_URL}
+              className="btn-primary mt-8 inline-flex w-fit items-center gap-2"
+            >
+              Open Dashboard
+            </a>
+          </div>
+
+          <ul data-reveal className="reveal space-y-4">
+            {operatorBullets.map((point) => (
+              <li key={point} className="flex items-start gap-3">
+                <span className="mt-2 text-accent">✓</span>
+                <span className="text-slate-700">{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FaqSection() {
+  return (
+    <section className="section-pad border-b border-border bg-[#f4f0ea]">
+      <div className="container-x">
+        <div data-reveal className="reveal max-w-3xl">
+          <h2 className="mt-4 text-4xl font-bold text-slate-950 md:text-5xl">Common questions.</h2>
+        </div>
+
+        <dl className="mt-14 grid gap-x-16 gap-y-10 md:grid-cols-2">
+          {faqItems.map((item) => (
+            <div key={item.question} data-reveal className="reveal">
+              <dt className="text-lg font-semibold text-slate-950">{item.question}</dt>
+              <dd className="mt-2 leading-7 text-slate-600">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -316,6 +363,8 @@ export function LandingPageSections() {
         .reveal.is-visible { opacity: 1; transform: translateY(0); }
       `}</style>
       <HeroSection />
+      <JourneySpotlightSection />
+      <FeaturesSection />
       <SiteFooter />
     </main>
   );
@@ -330,11 +379,10 @@ export function HowItWorksPageSections() {
         .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
         .reveal.is-visible { opacity: 1; transform: translateY(0); }
       `}</style>
-      <HowItWorksPageHero />
-      <JourneySpotlightSection />
+      <HowItWorksHero />
       <TransitMapStory />
-      <FeaturesSection />
-      {/* <OperatorsSection /> */}
+      <OperatorsSection />
+      <FaqSection />
       <TrustSection />
       <SiteFooter />
     </main>

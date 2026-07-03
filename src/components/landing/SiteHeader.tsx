@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
-import { downloadActions, navLinks } from "@/content/landing";
+import { DASHBOARD_URL, downloadActions, navLinks } from "@/content/landing";
 import { BrandLogo } from "./BrandLogo";
 import { RippleButton } from "../ui/ripple-button";
 
@@ -51,10 +51,10 @@ export function SiteHeader() {
           ))}
           <a href={downloadActions[0].href}>
             <RippleButton
-              rippleColor="rgba(255,255,255,0.32)"
-              className="min-w-47 bg-primary text-white shadow-[0_16px_34px_-20px_rgba(91,33,182,0.7)] hover:-translate-y-0.5 hover:bg-[#4c1d95] hover:shadow-[0_20px_42px_-20px_rgba(91,33,182,0.82)]"
+              rippleColor="rgba(91,33,182,0.18)"
+              className="min-w-40 border border-primary bg-transparent text-primary transition-colors duration-200 hover:bg-primary hover:text-white"
             >
-              Download App <ArrowRight className="h-4 w-4" />
+              Get Started <ArrowRight className="h-4 w-4" />
             </RippleButton>
           </a>
         </nav>
@@ -98,7 +98,7 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               className="btn-primary mt-4 w-fit"
             >
-              Download App
+              Get Started
             </a>
           </nav>
         </div>

@@ -2,6 +2,7 @@ import { Q as QueryClient } from "../_libs/tanstack__query-core.mjs";
 import { Q as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
 import { c as createRouter, a as createRootRouteWithContext, u as useRouter, L as Link, O as Outlet, H as HeadContent, S as Scripts, b as createFileRoute, l as lazyRouteComponent } from "../_libs/tanstack__react-router.mjs";
 import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
+import { U as UserPlus, G as Github, S as ShieldCheck, M as MapPin, R as Route$3 } from "../_libs/lucide-react.mjs";
 import "../_libs/tanstack__router-core.mjs";
 import "../_libs/tanstack__history.mjs";
 import "../_libs/cookie-es.mjs";
@@ -15,7 +16,7 @@ import "crypto";
 import "async_hooks";
 import "stream";
 import "../_libs/isbot.mjs";
-const appCss = "/assets/styles-B0-NO-wf.css";
+const appCss = "/assets/styles-DrGgHXZF.css";
 const SITE_NAME = "Yugo";
 const SITE_URL = "https://yugoo.online";
 const SITE_TITLE = `${SITE_NAME} - Smart Fare. Smarter Journeys.`;
@@ -37,7 +38,7 @@ function NotFoundComponent() {
 }
 function ErrorComponent({ error, reset }) {
   console.error(error);
-  const router = useRouter();
+  const router2 = useRouter();
   reactExports.useEffect(() => {
     console.error("Error boundary caught:", error);
   }, [error]);
@@ -49,7 +50,7 @@ function ErrorComponent({ error, reset }) {
         "button",
         {
           onClick: () => {
-            router.invalidate();
+            router2.invalidate();
             reset();
           },
           className: "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90",
@@ -80,9 +81,16 @@ const Route$2 = createRootRouteWithContext()({
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "Yugo" },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:image", content: `${SITE_URL}/android-chrome-512x512.png` },
+      { property: "og:image:width", content: "512" },
+      { property: "og:image:height", content: "512" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: SITE_TITLE },
-      { name: "twitter:description", content: SITE_DESCRIPTION }
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: `${SITE_URL}/android-chrome-512x512.png` },
+      { name: "robots", content: "index, follow" }
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -93,7 +101,36 @@ const Route$2 = createRootRouteWithContext()({
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" }
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      }
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: "Yugo",
+              url: SITE_URL,
+              logo: `${SITE_URL}/android-chrome-512x512.png`,
+              description: SITE_DESCRIPTION,
+              areaServed: "Kathmandu Valley, Nepal"
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              name: SITE_TITLE,
+              url: SITE_URL,
+              publisher: { "@id": `${SITE_URL}/#organization` }
+            }
+          ]
+        })
+      }
     ]
   }),
   shellComponent: RootShell,
@@ -114,23 +151,139 @@ function RootComponent() {
   const { queryClient } = Route$2.useRouteContext();
   return /* @__PURE__ */ jsxRuntimeExports.jsx(QueryClientProvider, { client: queryClient, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Outlet, {}) });
 }
-const $$splitComponentImporter$1 = () => import("./how-it-works-CmHghnuZ.mjs");
+const DASHBOARD_URL = "https://web.yugoo.online";
+const navLinks = [{ label: "How It Works", href: "/how-it-works" }];
+const faqItems = [
+  {
+    question: "How do I pay for a ride?",
+    answer: "Tap your Yugo card or scan the QR code in the app when you board. The fare comes out of your wallet, which you can top up with Khalti."
+  },
+  {
+    question: "What happens when there is no internet?",
+    answer: "Taps keep working. The app carries signed fare tokens that the conductor's reader verifies offline, and everything syncs once the bus is back online."
+  },
+  {
+    question: "How are fares calculated?",
+    answer: "Flat-fare routes charge the full fare at tap-in. Distance-based routes place a small hold when you board and charge the exact fare when you tap out."
+  },
+  {
+    question: "Are there discounted fares?",
+    answer: "Yes. Student, elderly, and disabled fare categories are built into the system and apply automatically to verified accounts."
+  },
+  {
+    question: "Which buses can I ride?",
+    answer: "Buses on registered Yugo routes across the Kathmandu valley. Routes are fixed, buses run continuously, and you can board or alight at any stop."
+  },
+  {
+    question: "I run a bus company. How do I join?",
+    answer: "Fleet, route, fare, and revenue management all live in the operator dashboard. Sign in or reach out through the dashboard's contact page."
+  }
+];
+const heroWords = ["Tap In.", "Tap Out.", "Move Smarter."];
+const featureItems = [
+  {
+    icon: ShieldCheck,
+    title: "Offline-First Security",
+    body: "Signed fare tokens keep boarding reliable without depending on network quality."
+  },
+  {
+    icon: MapPin,
+    title: "Live Bus Tracking",
+    body: "Track fleet positions in real time instead of relying on static route assumptions."
+  },
+  {
+    icon: Route$3,
+    title: "Multi-Bus Journey Planner",
+    body: "Plan complete trips across multiple buses with route-aware leg transitions."
+  }
+];
+const journeyPoints = [
+  "Graph-based route search across the valley network",
+  "Confidence labels for live, historical, and static arrival estimates",
+  "Combined fare visibility before starting the trip",
+  "Walking transfers included between bus legs"
+];
+const operatorBullets = [
+  "Real-time fleet GPS positions",
+  "Route and stop management",
+  "Fare rate configuration",
+  "Trip audit logs and revenue reports",
+  "Field trial evaluation metrics"
+];
+const downloadActions = [
+  {
+    label: "Get Started",
+    href: DASHBOARD_URL,
+    icon: UserPlus,
+    variant: "primary"
+  },
+  {
+    label: "View on GitHub",
+    href: "https://github.com/mesubash",
+    icon: Github,
+    variant: "secondary"
+  }
+];
+const footerColumns = [
+  {
+    heading: "Product",
+    links: [
+      { label: "How It Works", href: "/how-it-works" },
+      { label: "Get Started", href: downloadActions[0].href }
+    ]
+  },
+  {
+    heading: "For Operators",
+    links: [
+      { label: "Dashboard", href: DASHBOARD_URL },
+      { label: "Support", href: `${DASHBOARD_URL}/support` },
+      { label: "Contact", href: `${DASHBOARD_URL}/contact` }
+    ]
+  }
+];
+const $$splitComponentImporter$1 = () => import("./how-it-works-2KGhHlGC.mjs");
+const PAGE_TITLE = `How It Works | ${SITE_TITLE}`;
+const PAGE_DESCRIPTION = "Detailed overview of the Yugo rider flow, journey planning, live tracking, and operator workflow.";
 const Route$1 = createFileRoute("/how-it-works")({
   head: () => ({
     meta: [{
-      title: `How It Works | ${SITE_TITLE}`
+      title: PAGE_TITLE
     }, {
       name: "description",
-      content: "Detailed overview of the Yugo rider flow, journey planning, live tracking, and operator workflow."
+      content: PAGE_DESCRIPTION
+    }, {
+      property: "og:title",
+      content: PAGE_TITLE
+    }, {
+      property: "og:description",
+      content: PAGE_DESCRIPTION
+    }, {
+      property: "og:url",
+      content: `${SITE_URL}/how-it-works`
     }],
     links: [{
       rel: "canonical",
-      href: "/how-it-works"
+      href: `${SITE_URL}/how-it-works`
+    }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqItems.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer
+          }
+        }))
+      })
     }]
   }),
   component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-const $$splitComponentImporter = () => import("./index-DdRWApkb.mjs");
+const $$splitComponentImporter = () => import("./index-BLb3D3Wx.mjs");
 const Route = createFileRoute("/")({
   head: () => ({
     meta: [{
@@ -144,10 +297,13 @@ const Route = createFileRoute("/")({
     }, {
       property: "og:description",
       content: SITE_DESCRIPTION
+    }, {
+      property: "og:url",
+      content: `${SITE_URL}/`
     }],
     links: [{
       rel: "canonical",
-      href: "/"
+      href: `${SITE_URL}/`
     }]
   }),
   component: lazyRouteComponent($$splitComponentImporter, "component")
@@ -169,14 +325,27 @@ const rootRouteChildren = {
 const routeTree = Route$2._addFileChildren(rootRouteChildren)._addFileTypes();
 const getRouter = () => {
   const queryClient = new QueryClient();
-  const router = createRouter({
+  const router2 = createRouter({
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0
   });
-  return router;
+  return router2;
 };
-export {
+const router = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
   getRouter
+}, Symbol.toStringTag, { value: "Module" }));
+export {
+  DASHBOARD_URL as D,
+  faqItems as a,
+  featureItems as b,
+  downloadActions as d,
+  footerColumns as f,
+  heroWords as h,
+  journeyPoints as j,
+  navLinks as n,
+  operatorBullets as o,
+  router as r
 };

@@ -81,12 +81,6 @@ const __iconNode$7 = [
 ];
 const ArrowRight = createLucideIcon("arrow-right", __iconNode$7);
 const __iconNode$6 = [
-  ["path", { d: "M12 15V3", key: "m9g1x1" }],
-  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
-  ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
-];
-const Download = createLucideIcon("download", __iconNode$6);
-const __iconNode$5 = [
   [
     "path",
     {
@@ -96,8 +90,8 @@ const __iconNode$5 = [
   ],
   ["path", { d: "M9 18c-4.51 2-5-2-7-2", key: "9comsn" }]
 ];
-const Github = createLucideIcon("github", __iconNode$5);
-const __iconNode$4 = [
+const Github = createLucideIcon("github", __iconNode$6);
+const __iconNode$5 = [
   [
     "path",
     {
@@ -107,20 +101,20 @@ const __iconNode$4 = [
   ],
   ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
 ];
-const MapPin = createLucideIcon("map-pin", __iconNode$4);
-const __iconNode$3 = [
+const MapPin = createLucideIcon("map-pin", __iconNode$5);
+const __iconNode$4 = [
   ["path", { d: "M4 5h16", key: "1tepv9" }],
   ["path", { d: "M4 12h16", key: "1lakjw" }],
   ["path", { d: "M4 19h16", key: "1djgab" }]
 ];
-const Menu = createLucideIcon("menu", __iconNode$3);
-const __iconNode$2 = [
+const Menu = createLucideIcon("menu", __iconNode$4);
+const __iconNode$3 = [
   ["circle", { cx: "6", cy: "19", r: "3", key: "1kj8tv" }],
   ["path", { d: "M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15", key: "1d8sl" }],
   ["circle", { cx: "18", cy: "5", r: "3", key: "gq8acd" }]
 ];
-const Route = createLucideIcon("route", __iconNode$2);
-const __iconNode$1 = [
+const Route = createLucideIcon("route", __iconNode$3);
+const __iconNode$2 = [
   [
     "path",
     {
@@ -130,7 +124,14 @@ const __iconNode$1 = [
   ],
   ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
 ];
-const ShieldCheck = createLucideIcon("shield-check", __iconNode$1);
+const ShieldCheck = createLucideIcon("shield-check", __iconNode$2);
+const __iconNode$1 = [
+  ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
+  ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }],
+  ["line", { x1: "19", x2: "19", y1: "8", y2: "14", key: "1bvyxn" }],
+  ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
+];
+const UserPlus = createLucideIcon("user-plus", __iconNode$1);
 const __iconNode = [
   ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
@@ -138,11 +139,11 @@ const __iconNode = [
 const X = createLucideIcon("x", __iconNode);
 export {
   ArrowRight as A,
-  Download as D,
   Github as G,
-  Menu as M,
+  MapPin as M,
   Route as R,
   ShieldCheck as S,
+  UserPlus as U,
   X,
-  MapPin as a
+  Menu as a
 };

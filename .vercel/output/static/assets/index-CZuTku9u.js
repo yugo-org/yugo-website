@@ -1,1 +1,0 @@
-import{j as n}from"./index-xSBjgGvN.js";import{S as e,L as r}from"./SiteHeader-DGmuTXHR.js";function o(){return n.jsxs(n.Fragment,{children:[n.jsx(e,{}),n.jsx(r,{})]})}export{o as component};
