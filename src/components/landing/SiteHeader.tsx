@@ -33,7 +33,7 @@ export function SiteHeader() {
     >
       <div className="container-x flex h-18 items-center justify-between px-6 py-4 md:px-12">
         <Link to="/" aria-label="Yugo home">
-          <BrandLogo className="h-8 w-auto md:h-9" />
+          <BrandLogo priority className="h-8 w-auto md:h-9" />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,10 +20,54 @@ import {
   operatorBullets,
 } from "@/content/landing";
 import { HowItWorksHero } from "./HowItWorksHero";
-import { RouteGeoJsonMap } from "./RouteGeoJsonMap";
 import { TransitMapStory } from "./TransitMapStory";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Leaflet is heavy; keep it out of the critical path. The map chunk loads
+// only when the section approaches the viewport, with a skeleton until then.
+const RouteGeoJsonMap = lazy(() =>
+  import("./RouteGeoJsonMap").then((m) => ({ default: m.RouteGeoJsonMap })),
+);
+
+function MapSkeleton() {
+  return (
+    <div className="h-full min-h-110 animate-pulse rounded-4xl border border-border bg-[#f4f0ea] sm:min-h-140 lg:min-h-160" />
+  );
+}
+
+function LazyRouteMap() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="h-full">
+      {inView ? (
+        <Suspense fallback={<MapSkeleton />}>
+          <RouteGeoJsonMap />
+        </Suspense>
+      ) : (
+        <MapSkeleton />
+      )}
+    </div>
+  );
+}
 
 function useReveal() {
   useEffect(() => {
@@ -282,7 +326,7 @@ export function JourneySpotlightSection() {
           </div>
 
           <div data-reveal className="reveal lg:w-full lg:max-w-215 lg:justify-self-center">
-            <RouteGeoJsonMap />
+            <LazyRouteMap />
           </div>
         </div>
       </div>

@@ -16,7 +16,7 @@ import "crypto";
 import "async_hooks";
 import "stream";
 import "../_libs/isbot.mjs";
-const appCss = "/assets/styles-BWoS9yiC.css";
+const appCss = "/assets/styles-IZnprGE3.css";
 const SITE_NAME = "Yugo";
 const SITE_URL = "https://yugoo.online";
 const SITE_TITLE = `${SITE_NAME} - Smart Fare. Smarter Journeys.`;
@@ -98,13 +98,7 @@ const Route$2 = createRootRouteWithContext()({
       { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
       { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
-      { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      }
+      { rel: "manifest", href: "/site.webmanifest" }
     ],
     scripts: [
       {
@@ -250,7 +244,7 @@ const footerColumns = [
     ]
   }
 ];
-const $$splitComponentImporter$1 = () => import("./how-it-works-CWO_hywp.mjs");
+const $$splitComponentImporter$1 = () => import("./how-it-works-B6L75sdC.mjs");
 const PAGE_TITLE = `How It Works | ${SITE_TITLE}`;
 const PAGE_DESCRIPTION = "Detailed overview of the Yugo rider flow, journey planning, live tracking, and operator workflow.";
 const Route$1 = createFileRoute("/how-it-works")({
@@ -292,7 +286,7 @@ const Route$1 = createFileRoute("/how-it-works")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-const $$splitComponentImporter = () => import("./index-DNvQR46m.mjs");
+const $$splitComponentImporter = () => import("./index-X57KPv8B.mjs");
 const Route = createFileRoute("/")({
   head: () => ({
     meta: [{

@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/syne";
+@import "@fontsource-variable/dm-sans";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -25,9 +27,9 @@
   --color-border: var(--border);
   --color-success: var(--success);
 
-  --font-display: "Syne", sans-serif;
-  --font-sans: "DM Sans", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Syne Variable", sans-serif;
+  --font-sans: "DM Sans Variable", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
   --animate-float: float 4s ease-in-out infinite;

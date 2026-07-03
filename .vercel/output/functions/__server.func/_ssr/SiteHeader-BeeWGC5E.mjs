@@ -1,6 +1,6 @@
 import { r as reactExports, j as jsxRuntimeExports, R as React } from "../_libs/react.mjs";
 import { g as gsapWithCSS, S as ScrollTrigger } from "../_libs/gsap.mjs";
-import { n as navLinks, d as downloadActions, D as DASHBOARD_URL, o as operatorBullets, b as faqItems, f as footerCtas, a as footerColumns, h as heroWords, j as journeyPoints, c as featureItems } from "./router-dx0-q5nK.mjs";
+import { n as navLinks, d as downloadActions, D as DASHBOARD_URL, o as operatorBullets, b as faqItems, f as footerCtas, a as footerColumns, h as heroWords, j as journeyPoints, c as featureItems } from "./router-Bz2itpvJ.mjs";
 import { L as Lenis } from "../_libs/lenis.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { c as clsx } from "../_libs/clsx.mjs";
@@ -89,8 +89,22 @@ const RippleButton = React.forwardRef(
 );
 RippleButton.displayName = "RippleButton";
 const phoneScreenAndroid = "/assets/phone-screen-android-B2KhtUDE.webp";
-function BrandLogo({ className, alt = "Yugo" }) {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: "/logo-full.svg", alt, className });
+function BrandLogo({
+  className,
+  alt = "Yugo",
+  priority = false
+}) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "img",
+    {
+      src: "/logo-full.svg",
+      alt,
+      width: 644,
+      height: 276,
+      fetchPriority: priority ? "high" : void 0,
+      className
+    }
+  );
 }
 function SiteFooter() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { className: "bg-[#f2ede6] px-6 pt-18 pb-10 text-slate-600 md:px-12", children: [
@@ -307,126 +321,6 @@ function HowItWorksHero() {
           ] })
         ] }) })
       ] })
-    }
-  );
-}
-const ROUTE_DATA_URL$1 = "/routes/public-transport-routes.geojson";
-const ROUTE_COLORS = ["#6d28d9", "#b45309", "#d59f0f", "#2563eb", "#0f766e"];
-function featureColor(feature) {
-  const ref = feature?.properties?.ref;
-  const seed = typeof ref === "string" ? ref.charCodeAt(0) : 0;
-  return ROUTE_COLORS[seed % ROUTE_COLORS.length];
-}
-function routeStyle(feature) {
-  return {
-    color: featureColor(feature),
-    lineCap: "round",
-    lineJoin: "round",
-    className: "yugo-route-path",
-    opacity: 0.88,
-    weight: 4
-  };
-}
-function bindRouteLabel(feature, layer) {
-  const name = feature.properties?.name;
-  if (typeof name !== "string" || !("bindTooltip" in layer)) return;
-  layer.bindTooltip(name, {
-    direction: "top",
-    opacity: 0.92,
-    sticky: true
-  });
-}
-function RouteGeoJsonMap() {
-  const mapRef = reactExports.useRef(null);
-  const wrapperRef = reactExports.useRef(null);
-  const [loadState, setLoadState] = reactExports.useState("loading");
-  const fitTimeoutRef = reactExports.useRef(null);
-  reactExports.useEffect(() => {
-    if (!mapRef.current) return;
-    let mounted = true;
-    let mapCleanup;
-    let resizeObserver;
-    async function renderMap() {
-      try {
-        const [L, response] = await Promise.all([import("../_libs/leaflet.mjs").then(function(n) {
-          return n.l;
-        }), fetch(ROUTE_DATA_URL$1)]);
-        if (!mounted || !mapRef.current) return;
-        if (!response.ok) {
-          setLoadState("error");
-          return;
-        }
-        const routeData = await response.json();
-        const map = L.map(mapRef.current, {
-          attributionControl: true,
-          center: [27.6742, 85.33719],
-          boxZoom: false,
-          doubleClickZoom: false,
-          dragging: false,
-          keyboard: false,
-          inertia: false,
-          scrollWheelZoom: false,
-          touchZoom: false,
-          zoom: 12,
-          zoomControl: false,
-          zoomSnap: 0.25
-        });
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: "&copy; OpenStreetMap",
-          keepBuffer: 8,
-          maxZoom: 19,
-          updateWhenIdle: true,
-          updateWhenZooming: false
-        }).addTo(map);
-        const routeLayer = L.geoJSON(routeData, {
-          onEachFeature: bindRouteLabel,
-          pointToLayer: (_feature, latlng) => L.circleMarker(latlng, {
-            color: "#ffffff",
-            fillColor: "#6d28d9",
-            fillOpacity: 0.92,
-            radius: 5,
-            weight: 2
-          }),
-          style: routeStyle
-        }).addTo(map);
-        const bounds = routeLayer.getBounds();
-        if (bounds.isValid()) {
-          map.fitBounds(bounds, { padding: [0, 0], maxZoom: 21 });
-          fitTimeoutRef.current = window.setTimeout(() => {
-            if (!mounted) return;
-            map.setZoom(Math.min(map.getZoom() + 4.25, 21));
-          }, 0);
-        }
-        resizeObserver = new ResizeObserver(() => {
-          map.invalidateSize({ debounceMoveend: true });
-        });
-        resizeObserver.observe(mapRef.current);
-        mapCleanup = () => map.remove();
-        setLoadState("ready");
-      } catch (error) {
-        console.error("Route map failed to render", error);
-        if (mounted) setLoadState("error");
-      }
-    }
-    void renderMap();
-    return () => {
-      mounted = false;
-      if (fitTimeoutRef.current !== null) {
-        window.clearTimeout(fitTimeoutRef.current);
-      }
-      resizeObserver?.disconnect();
-      mapCleanup?.();
-    };
-  }, []);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    "div",
-    {
-      ref: wrapperRef,
-      className: "relative h-full min-h-110 overflow-hidden rounded-4xl border border-border bg-[#f4f0ea] shadow-sm sm:min-h-140 lg:min-h-160",
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: mapRef, className: "absolute inset-0 z-0", "aria-label": "Kathmandu Valley route map" }),
-        loadState !== "ready" ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 z-20 flex items-center justify-center bg-transparent text-sm font-medium text-slate-500", children: loadState === "loading" ? "Loading route map" : "Route map unavailable" }) : null
-      ]
     }
   );
 }
@@ -1059,6 +953,32 @@ function TransitMapStory() {
   ] });
 }
 gsapWithCSS.registerPlugin(ScrollTrigger);
+const RouteGeoJsonMap = reactExports.lazy(
+  () => import("./RouteGeoJsonMap-KJiYiRTF.mjs").then((m) => ({ default: m.RouteGeoJsonMap }))
+);
+function MapSkeleton() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-full min-h-110 animate-pulse rounded-4xl border border-border bg-[#f4f0ea] sm:min-h-140 lg:min-h-160" });
+}
+function LazyRouteMap() {
+  const ref = reactExports.useRef(null);
+  const [inView, setInView] = reactExports.useState(false);
+  reactExports.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref, className: "h-full", children: inView ? /* @__PURE__ */ jsxRuntimeExports.jsx(reactExports.Suspense, { fallback: /* @__PURE__ */ jsxRuntimeExports.jsx(MapSkeleton, {}), children: /* @__PURE__ */ jsxRuntimeExports.jsx(RouteGeoJsonMap, {}) }) : /* @__PURE__ */ jsxRuntimeExports.jsx(MapSkeleton, {}) });
+}
 function useReveal() {
   reactExports.useEffect(() => {
     const elements = document.querySelectorAll("[data-reveal]");
@@ -1274,7 +1194,7 @@ function JourneySpotlightSection() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-slate-700", children: point })
       ] }, point)) })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal lg:w-full lg:max-w-215 lg:justify-self-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(RouteGeoJsonMap, {}) })
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { "data-reveal": true, className: "reveal lg:w-full lg:max-w-215 lg:justify-self-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(LazyRouteMap, {}) })
   ] }) }) });
 }
 function OperatorsSection() {
@@ -1395,7 +1315,7 @@ function SiteHeader() {
       className: `fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${scrolled ? "border-border/90 bg-background/92 shadow-sm backdrop-blur-md" : "border-transparent bg-background/80 backdrop-blur-sm"}`,
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-x flex h-18 items-center justify-between px-6 py-4 md:px-12", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/", "aria-label": "Yugo home", children: /* @__PURE__ */ jsxRuntimeExports.jsx(BrandLogo, { className: "h-8 w-auto md:h-9" }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/", "aria-label": "Yugo home", children: /* @__PURE__ */ jsxRuntimeExports.jsx(BrandLogo, { priority: true, className: "h-8 w-auto md:h-9" }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("nav", { className: "hidden items-center gap-8 md:flex", children: [
             navLinks.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx(
               Link,
