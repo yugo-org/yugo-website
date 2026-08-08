@@ -108,11 +108,17 @@ export const footerColumns = [
     ],
   },
   {
+    heading: "Legal",
+    links: [
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+    ],
+  },
+  {
     heading: "For Operators",
     links: [
       { label: "Dashboard", href: DASHBOARD_URL },
-      { label: "Support", href: `${DASHBOARD_URL}/support` },
-      { label: "Contact", href: `${DASHBOARD_URL}/contact` },
+      { label: "Support", href: "mailto:support@yugoo.online" },
     ],
   },
 ];
