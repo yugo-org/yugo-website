@@ -8,6 +8,8 @@ The public landing site for Yugo, smart fares and live bus tracking for Kathmand
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+[Yugo overview](https://github.com/yugo-org) · [Architecture](https://github.com/yugo-org#architecture) · [Run the platform](https://github.com/yugo-org/yugo-infra)
+
 ## What it does
 
 A server-rendered marketing site that explains how Yugo works to riders and bus operators. It does not call the Yugo backend; its "get started" links point to the web dashboard. The platform code lives at [github.com/yugo-org](https://github.com/yugo-org).
