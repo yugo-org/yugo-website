@@ -81,7 +81,7 @@ export const downloadActions = [
   },
   {
     label: "View on GitHub",
-    href: "https://github.com/mesubash",
+    href: "https://github.com/yugo-org",
     icon: Github,
     variant: "secondary" as const,
   },
@@ -92,7 +92,7 @@ export const downloadActions = [
 export const footerCtas = [
   {
     label: "Download for Android",
-    href: "https://github.com/mesubash",
+    href: "https://github.com/yugo-org",
     icon: Download,
     variant: "primary" as const,
   },
